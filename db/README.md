@@ -12,4 +12,4 @@ The practice list, question counts, topics, quiz page, login return, and account
 
 Each question needs a unique `id`, `topic`, `subtopic`, `q`, five `opts`, an `ans` from A–E, `exp`, `type`, and `level` from 1–3. The quiz also supports `concept`, five `why` explanations, `code`, `work`, and `tip`.
 
-The original four subjects retain compatibility metadata in `practice-legacy.ts` so their existing topic keys, account saves, public notes, and source annotations remain intact. That file does not control which subjects are published; new subjects need no entry there.
+The original four subjects retain compatibility metadata in `practice-legacy.ts` so their existing topic keys, account saves, public notes, and source annotations remain intact. That file does not control which subjects are published; new subjects need an entry there only for a custom title or a notes link, as General Science has.

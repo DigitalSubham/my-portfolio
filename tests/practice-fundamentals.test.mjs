@@ -14,12 +14,12 @@ for (const [position, q] of bank.entries()) {
 }
 const [subject] = buildPracticeCatalog([...groups.values()]);
 
-test("the 263-question bank discovers its subject and topics entirely from question rows", () => {
+test("the 282-question bank discovers its subject and topics entirely from question rows", () => {
   assert.equal(validateQuestionBank(bank), bank);
-  assert.equal(bank.length, 263);
+  assert.equal(bank.length, 282);
   assert.equal(subject.title, "Computer Fundamentals");
   assert.equal(subject.topics.length, 2);
-  assert.equal(subject.topics.find((topic) => topic.key === "pyq").count, 13);
+  assert.equal(subject.topics.find((topic) => topic.key === "pyq").count, 32);
   assert.equal(subject.topics.find((topic) => topic.name === "Computer Fundamentals").count, 250);
 });
 

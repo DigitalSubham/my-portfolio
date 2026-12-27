@@ -283,7 +283,8 @@
       "C — Wrong. The function adds an element (offer inserts at the rear) and never removes anything, so it cannot be pop().",
       "D — Wrong. Only B is true; 'More than one of the above' needs at least two of A–C to be true.",
       "E — Wrong. B is a true statement, so 'None of the above' cannot be the answer."
-    ]
+    ],
+    "tip": "BPSC deleted this question (TRE 1, Q84): the final answer key prints 'Deleted', so it carried no answer. For the question as written here B is correct. The words '(q1 is a queue used to implement a stack)' were added; the paper gave only the code and did not say what q1 is. Remember: only an offer (enqueue) → push is cheap, so pop is the costlier operation."
   },
   {
     "id": "PYQ-12",
@@ -730,16 +731,17 @@
       "More than one of the above",
       "None of the above"
     ],
-    "ans": "A",
-    "exp": "A linear array queue overflows when rear = MAX_SIZE − 1, the last valid index.",
-    "concept": "In a linear queue stored in an array of size MAX_SIZE, the valid indices are 0 to MAX_SIZE − 1. The usual convention starts with rear = −1 and increases rear before each insertion. When rear = MAX_SIZE − 1, the last slot is already used, so another insertion would overflow.",
+    "ans": "D",
+    "exp": "The answer depends on what rear stores. If rear is the index of the last element, the queue is full when rear = MAX_SIZE − 1. If rear is the next free position, it is full when rear = MAX_SIZE. The question does not say which one is used, so A and B can both be right, and the answer is D.",
+    "concept": "In a linear queue stored in an array of size MAX_SIZE, the valid indices are 0 to MAX_SIZE − 1. Convention 1: rear starts at −1 and is increased before each insertion; full when rear = MAX_SIZE − 1. Convention 2: rear starts at 0 and is increased after each insertion, so it shows the next free place; full when rear = MAX_SIZE. In both cases the last cell is already used, and one more insertion is an overflow.",
     "why": [
-      "A — Correct. rear = MAX_SIZE − 1 means the last valid index is filled, so the queue is full (the overflow condition).",
-      "B — Wrong. With indices starting at 0, rear = MAX_SIZE would point outside the array. (It is used only in a different convention where rear stores the next free position; the standard exam answer is rear = MAX_SIZE − 1.)",
-      "C — Wrong. rear = front + 1 simply means the queue holds two elements (at front and front + 1); it says nothing about the queue being full.",
-      "D — Wrong. Only A is true; 'More than one of the above' needs at least two of A–C to be true.",
-      "E — Wrong. A is a true statement, so 'None of the above' cannot be the answer."
-    ]
+      "A — Wrong. This statement is TRUE, but it is not the answer by itself; since more than one of A–C is true, the answer is D. This is the overflow condition when rear is the index of the last element (rear starts at −1).",
+      "B — Wrong. This statement is TRUE, but it is not the answer by itself; since more than one of A–C is true, the answer is D. This is the overflow condition when rear is the next free position (rear starts at 0).",
+      "C — Wrong. rear = front + 1 only compares the two ends. It does not tell that the last cell of the array is used.",
+      "D — Correct. A and B are both overflow conditions, each for its own convention, so more than one of A–C is true.",
+      "E — Wrong. A and B are true, so 'None of the above' cannot be the answer."
+    ],
+    "tip": "Asked in TRE 2 (Class 9–10 paper, 8 December 2023), Q120. BPSC's final answer key: D. Trap: the most common textbook condition is rear = MAX_SIZE − 1, so A alone looks right, but this question does not say how rear is used. If the question says that rear starts at −1, or that rear points to the last element, mark rear = MAX_SIZE − 1."
   },
   {
     "id": "PYQ-30",
@@ -848,7 +850,7 @@
     "subtopic": "TRE 3 Q91 · Stacks & expressions",
     "type": "trace",
     "level": 2,
-    "q": "The result of evaluating the postfix expression 10 5 + 60 6 / * 8 − is (the '−' at the end was missing in the printed paper)",
+    "q": "The result evaluating the postfix expression 10 5 + 60 6 / * 8",
     "opts": [
       "142",
       "213",
@@ -856,18 +858,18 @@
       "More than one of the above",
       "None of the above"
     ],
-    "ans": "A",
-    "exp": "(10 + 5) × (60 / 6) − 8 = 15 × 10 − 8 = 142.",
-    "concept": "A postfix expression is evaluated with a stack. Read from left to right: push every number; when an operator comes, pop the top two numbers (the first one popped is the RIGHT operand), apply the operator and push the result. At the end the single value left on the stack is the answer. (The printed paper missed the final '−'; without it two values, 150 and 8, would be left on the stack.)",
-    "work": "10 → push → [10]\n5 → push → [10, 5]\n+ → pop 5, 10 → 10 + 5 = 15 → [15]\n60 → push → [15, 60]\n6 → push → [15, 60, 6]\n/ → pop 6, 60 → 60 / 6 = 10 → [15, 10]\n* → pop 10, 15 → 15 × 10 = 150 → [150]\n8 → push → [150, 8]\n− → pop 8, 150 → 150 − 8 = 142 → [142]\nAnswer: 142",
+    "ans": "E",
+    "exp": "The printed expression has five numbers but only three operators; it needs four. After the last step two values, 150 and 8, are left on the stack, so there is no single result. None of A–C is correct, and the answer is E.",
+    "concept": "A postfix expression is evaluated with a stack. Read from left to right: push every number; when an operator comes, pop the top two numbers (the first one popped is the RIGHT operand), apply the operator and push the result. At the end exactly one value must be left. Quick check: a valid postfix expression with n numbers has exactly n − 1 binary operators.",
+    "work": "10 → push → [10]\n5 → push → [10, 5]\n+ → pop 5, 10 → 10 + 5 = 15 → [15]\n60 → push → [15, 60]\n6 → push → [15, 60, 6]\n/ → pop 6, 60 → 60 / 6 = 10 → [15, 10]\n* → pop 10, 15 → 15 × 10 = 150 → [150]\n8 → push → [150, 8]\nEnd: two values are left, so the expression is not valid.\nCount: 5 numbers need 4 operators; only 3 are given.",
     "why": [
-      "A — Correct. Evaluating step by step with a stack gives 142.",
-      "B — Wrong. 213 does not come from any correct evaluation of this expression; the value is 142.",
-      "C — Wrong. 284 is exactly twice the correct value; it does not come from a correct evaluation. The value is 142.",
-      "D — Wrong. Only A is true; 'More than one of the above' needs at least two of A–C to be true.",
-      "E — Wrong. A is a true statement, so 'None of the above' cannot be the answer."
+      "A — Wrong. 142 needs one more operator, a '−' at the end: 150 − 8 = 142. The printed expression has no such operator.",
+      "B — Wrong. 213 does not come from this expression.",
+      "C — Wrong. 284 does not come from this expression.",
+      "D — Wrong. None of A–C is the result, so 'More than one of the above' is wrong.",
+      "E — Correct. The expression is not complete, so none of the values in A–C is its result."
     ],
-    "tip": "In postfix, the first number popped is the RIGHT operand — it matters for − and /."
+    "tip": "Asked in TRE 3, Q91. BPSC's final answer key: E. Trap: do not add a missing operator yourself. If the question is printed with '−' at the end (10 5 + 60 6 / * 8 −), the answer is 142. In postfix, the first number popped is the RIGHT operand; this matters for − and /."
   },
   {
     "id": "PYQ-35",
@@ -1204,6 +1206,137 @@
       "E — Wrong. A satisfies the stem, so 'None of the above' cannot be the answer."
     ],
     "tip": "Basic operations: Traverse, Insert, Delete, Search, Sort, Merge."
+  },
+  {
+    "id": "PYQ-48",
+    "topic": "Past Papers (TRE 1-3)",
+    "subtopic": "TRE 2 (Class 11–12) Q91 · Prefix to postfix",
+    "type": "trace",
+    "level": 2,
+    "q": "The postfix expression equivalent of the prefix expression * + ab - cd is",
+    "opts": [
+      "ab+cd-*",
+      "abcd+-*",
+      "ab+cd*-",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": "A",
+    "exp": "* + ab - cd means (a + b) * (c - d). Its postfix form is ab+cd-*.",
+    "concept": "Prefix: operator, first operand, second operand. Postfix: first operand, second operand, operator. To change prefix to postfix, scan from right to left: push operands; on an operator, pop two items (the first popped is the left operand) and push 'left right operator'.",
+    "why": [
+      "A — Correct. (a + b) gives ab+, (c - d) gives cd-, and * joins them: ab+cd-*.",
+      "B — Wrong. abcd+-* means a * (b - (c + d)), which is a different expression.",
+      "C — Wrong. ab+cd*- means (a + b) - (c * d); the operators - and * are in the wrong places.",
+      "D — Wrong. Only A is correct, so 'More than one of the above' is wrong.",
+      "E — Wrong. A is correct, so 'None of the above' is wrong."
+    ],
+    "work": "Scan * + a b - c d from right to left. d → push; c → push; '-' → pop c, pop d → push cd-; b → push; a → push; '+' → pop a, pop b → push ab+; '*' → pop ab+, pop cd- → push ab+cd-*. Check with a=2, b=3, c=9, d=5: (2+3)×(9−5) = 20, and 2 3 + 9 5 - * = 5 × 4 = 20.",
+    "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q91. BPSC's final answer key also gives A. The first symbol of the prefix form is the last symbol of the postfix form; here it is *, so option C (ending in -) is out at once. Options A and B both end in *, so check the grouping. STK-049 has the same pattern: (W + X) * (Y - Z) → WX+YZ-*."
+  },
+  {
+    "id": "PYQ-49",
+    "topic": "Past Papers (TRE 1-3)",
+    "subtopic": "TRE 2 (Class 11–12) Q92 · Stack in infix to postfix",
+    "type": "concept",
+    "level": 1,
+    "q": "Which data structure is used to convert infix notation to postfix notation?",
+    "opts": [
+      "Stack",
+      "Queue",
+      "Tree",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": "A",
+    "exp": "The standard method uses a stack: operands go straight to the output, while operators and '(' wait in a stack until it is their turn.",
+    "concept": "Infix to postfix rules: operand → output; '(' → push; ')' → pop to the output until '('; operator → first pop operators of higher precedence (or equal precedence if left-associative), then push it; at the end pop everything. The last operator that waits is the first to come out, which is LIFO, so a stack is needed.",
+    "why": [
+      "A — Correct. The operators and '(' are kept in a stack during the conversion.",
+      "B — Wrong. A queue is FIFO; it would give the waiting operators in the wrong order.",
+      "C — Wrong. An expression tree can show an expression, and its postorder walk gives the postfix form, but the standard conversion method uses a stack.",
+      "D — Wrong. Only A is correct, so 'More than one of the above' is wrong.",
+      "E — Wrong. A is correct, so 'None of the above' is wrong."
+    ],
+    "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q92. BPSC's final answer key also gives A. Stack is the answer for infix → postfix, infix → prefix (PYQ-17), postfix evaluation and bracket matching."
+  },
+  {
+    "id": "PYQ-50",
+    "topic": "Past Papers (TRE 1-3)",
+    "subtopic": "TRE 2 (Class 11–12) Q93 · Queue: rear and front",
+    "type": "concept",
+    "level": 1,
+    "q": "The data structure in which data are added at the rear and deleted from front is called",
+    "opts": [
+      "stack",
+      "queue",
+      "linked list",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": "B",
+    "exp": "A queue adds data (enqueue) at the rear and deletes data (dequeue) from the front.",
+    "concept": "Queue: insertion at the rear, deletion at the front, so FIFO. Stack: both at one end, called the top, so LIFO. Linked list: insertion and deletion can be done at any position. A deque allows both operations at both ends.",
+    "why": [
+      "A — Wrong. In a stack, insertion and deletion are both done at one end, the top.",
+      "B — Correct. In a queue, data enter at the rear and leave from the front.",
+      "C — Wrong. A general linked list allows insertion and deletion at any place; it has no such fixed rule.",
+      "D — Wrong. Only B is correct, so 'More than one of the above' is wrong.",
+      "E — Wrong. B is correct, so 'None of the above' is wrong."
+    ],
+    "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q93. BPSC's final answer key also gives B. The words 'rear' and 'front' point to a queue; the word 'top' points to a stack. See QUE-002."
+  },
+  {
+    "id": "PYQ-51",
+    "topic": "Past Papers (TRE 1-3)",
+    "subtopic": "TRE 2 (Class 11–12) Q94 · Queue: FIFO and LILO",
+    "type": "property",
+    "level": 2,
+    "q": "Queue data structure uses",
+    "opts": [
+      "FIFO",
+      "LIFO",
+      "LILO",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": "D",
+    "exp": "A queue is FIFO (First In, First Out). In the same order, the last element to enter is the last to leave, which is LILO (Last In, Last Out). So A and C are both true and the answer is D.",
+    "concept": "FIFO and LILO are two names for the same order: if items leave in the order they came, the first in is first out and the last in is last out. LIFO and FILO are likewise two names for the stack order.",
+    "why": [
+      "A — Wrong. This statement is TRUE, but it is not the answer by itself; since more than one of A–C is true, the answer is D. The first element inserted is the first one deleted.",
+      "B — Wrong. LIFO (Last In, First Out) is the rule of a stack, not of a queue.",
+      "C — Wrong. This statement is TRUE, but it is not the answer by itself; since more than one of A–C is true, the answer is D. The last element inserted is the last one deleted, which is the same order as FIFO.",
+      "D — Correct. A (FIFO) and C (LILO) are both true for a queue.",
+      "E — Wrong. A and C are true, so 'None of the above' is wrong."
+    ],
+    "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q94. BPSC's final answer key also gives D. Trap: most students mark only FIFO. Queue = FIFO = LILO; stack = LIFO = FILO. QUE-004 lists other names of the stack and the queue."
+  },
+  {
+    "id": "PYQ-52",
+    "topic": "Past Papers (TRE 1-3)",
+    "subtopic": "TRE 2 (Class 11–12) Q95 · Stack: LIFO",
+    "type": "property",
+    "level": 1,
+    "q": "Stack data structure uses",
+    "opts": [
+      "FIFO",
+      "LIFO",
+      "LILO",
+      "More than one of the above",
+      "None of the above"
+    ],
+    "ans": "B",
+    "exp": "A stack is LIFO (Last In, First Out): the element pushed last is popped first.",
+    "concept": "In a stack, push and pop are both done at the top, so the newest element always leaves first. LIFO is the same as FILO (First In, Last Out). FIFO and LILO both describe a queue.",
+    "why": [
+      "A — Wrong. FIFO is the rule of a queue.",
+      "B — Correct. The last element pushed is the first one popped.",
+      "C — Wrong. LILO (Last In, Last Out) is the same as FIFO, so it describes a queue, not a stack.",
+      "D — Wrong. Only B is correct, so 'More than one of the above' is wrong.",
+      "E — Wrong. B is correct, so 'None of the above' is wrong."
+    ],
+    "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q95. BPSC's final answer key also gives B. Compare with Q94 (PYQ-51): for a queue two options (FIFO and LILO) are true, so the answer was D; for a stack only LIFO is true here, because FILO is not among the options. See STK-001."
   },
   {
     "id": "ARR-001",

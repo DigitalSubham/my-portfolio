@@ -1,7 +1,7 @@
 import type { PracticeQuestion, PracticeSnapshot } from "./practice-state";
 
 export const topics = [
-  { key: "pyq", name: "Past Papers (TRE 1-3)", label: "Past papers: TRE 1\u20133", note: "The 47 DSA questions BPSC actually asked" },
+  { key: "pyq", name: "Past Papers (TRE 1-3)", label: "Past papers: TRE 1\u20133", note: "The 52 DSA questions BPSC actually asked" },
   { key: "arrays", name: "Arrays & Basics", label: "Arrays & basics" },
   { key: "lists", name: "Linked Lists", label: "Linked lists" },
   { key: "stacks", name: "Stacks & Expressions", label: "Stacks & expressions" },

@@ -7210,10 +7210,10 @@
    "None of the above"
   ],
   "ans": "B",
-  "exp": "Characters typed on a PC keyboard are represented by ASCII codes (for example 'A' = 65 = 1000001 in binary), so ASCII is the expected answer.",
+  "exp": "Characters typed on a PC keyboard are represented by ASCII codes (for example 'A' = 65 = 1000001 in binary), so the correct answer is ASCII.",
   "concept": "ASCII (American Standard Code for Information Interchange, 1963) is a 7-bit code for 128 characters: letters, digits, punctuation and control codes. PCs store typed characters as ASCII or Unicode, whose first 128 codes are the same as ASCII. NCERT Class 11 Computer Science (Chapter 2) uses this very example: pressing the key 'A' gives the code 65, which is its ASCII value. EBCDIC is an 8-bit code used mainly on IBM mainframes. ANSI (American National Standards Institute) is a standards organisation, not a character code itself.",
   "why": [
-   "A — Wrong. ANSI is the American National Standards Institute, an organisation that publishes standards; ASCII was developed under its predecessor body, but the character code itself is ASCII.",
+   "A — Wrong. ANSI is the American National Standards Institute, an organisation that publishes standards. The character code itself is ASCII. (BPSC keyed this option; see the tip.)",
    "B — Correct. ASCII gives each typed character its binary code.",
    "C — Wrong. EBCDIC (Extended Binary Coded Decimal Interchange Code) is used mainly on IBM mainframes, not for ordinary keyboard input on PCs.",
    "D — Wrong. Only ASCII is the standard used for PC keystrokes, so 'More than one' does not apply.",
@@ -7221,7 +7221,7 @@
   ],
   "code": "",
   "work": "",
-  "tip": "Honest note: the wording is loose. Strictly, the keyboard first sends a scan code, which the computer then maps to a character code. A few online answer pages key ANSI, because 'ANSI' is also used loosely for Windows code pages, but ANSI is a standards body, not a character code. Most solution sites key ASCII for this question (it also appeared in the IB ACIO 2013 paper), and NCERT supports it.The examiner most likely intended B (ASCII)."
+  "tip": "Asked in TRE 2 (Class 9–10 paper, 8 December 2023), Q72. BPSC's final answer key: A. As a fact, ASCII is the correct answer: ANSI is a standards body, not a character code, and NCERT also gives ASCII for this example. (ANSI did publish ASCII as its standard X3.4; BPSC gave no reason for its key.) What to mark: if exactly this question with the same options comes again, BPSC's own key is the official guide, so mark ANSI; for any other question on character codes, ASCII is the code. Strictly, the keyboard first sends a scan code, which the computer then changes into a character code."
  },
  {
   "id": "FPQ-009",
@@ -7237,19 +7237,19 @@
    "More than one of the above",
    "None of the above"
   ],
-  "ans": "A",
-  "exp": "Each generation is defined by its technology, and the fifth generation is marked by new technology such as ULSI chips, parallel processing and artificial intelligence; so 'technological advancement' is the intended answer.",
-  "concept": "Computer generations are separated by their main technology: vacuum tubes (1st), transistors (2nd), ICs (3rd), VLSI microprocessors (4th), and ULSI, parallel processing and AI (5th). Fifth-generation computers aim to understand natural language, learn and reason. Programming styles such as OOP do not define a generation.",
+  "ans": "D",
+  "exp": "The question is loose. The fifth generation differs by technological advancement (ULSI chips, parallel processing, artificial intelligence). Common study notes also link it with object-oriented languages such as C++ and Java. So A and B are both accepted, and the answer is D.",
+  "concept": "Computer generations are separated mainly by their technology: vacuum tubes (1st), transistors (2nd), ICs (3rd), VLSI microprocessors (4th), and ULSI, parallel processing and AI (5th). Fifth-generation computers aim to understand natural language, learn and reason. Many notes also write the programming languages of each generation: machine language (1st), assembly, FORTRAN and COBOL (2nd), high-level languages (3rd and 4th), and object-oriented languages such as C++ and Java (5th).",
   "why": [
-   "A — Correct. The fifth generation differs by its technology: ULSI, parallel processing and AI.",
-   "B — Wrong. Object-oriented programming is a programming style (Simula 1967, Smalltalk, C++) used on fourth-generation machines too; it does not define the fifth generation.",
-   "C — Wrong. 'Scientific code' is not a feature of any generation; scientific programs have been written since the earliest computers (for example in FORTRAN).",
-   "D — Wrong. Only A fits, so 'More than one of the above' does not apply.",
-   "E — Wrong. A is correct, so 'None of the above' is wrong."
+   "A — Wrong. This statement is TRUE, but it is not the answer by itself; since more than one of A–C is true, the answer is D. The fifth generation brought new technology: ULSI, parallel processing and AI.",
+   "B — Wrong. This statement is TRUE, but it is not the answer by itself; since more than one of A–C is true, the answer is D. Common notes list object-oriented languages (C++, Java) with the fifth generation. Strictly, OOP began earlier (Simula, 1967), so this point is loose.",
+   "C — Wrong. 'Scientific code' is not special to the fifth generation; scientific programs have been written since the earliest computers (for example in FORTRAN).",
+   "D — Correct. A and B are both accepted, so more than one of A–C is true.",
+   "E — Wrong. A and B are accepted, so 'None of the above' is wrong."
   ],
   "code": "",
   "work": "",
-  "tip": "Honest note: the question is vague, because every generation was a technological advance over the one before. It comes from an old online question bank (the same options plus 'All of the above'), and the widely accepted answer is 'Technological advancement', the only option that names what separates the generations. Neither object-oriented programming nor 'scientific code' defines the fifth generation (the Japanese fifth-generation project was built on logic programming and AI). The examiner most likely intended A."
+  "tip": "Asked in TRE 2 (Class 9–10 paper, 8 December 2023), Q73. BPSC's final answer key: D. The wording is loose: A alone looks enough, because technology is what separates the generations, but BPSC accepted more than one option. If a question asks for the ONE main feature of the fifth generation, choose artificial intelligence (or ULSI and parallel processing)."
  },
  {
   "id": "FPQ-010",
@@ -7362,5 +7362,537 @@
   "code": "",
   "work": "",
   "tip": "Honest note: option C is loosely worded, but it means the compiler is not needed while the compiled program runs, which is true. The classic source of this question keys 'All of the above', which is D in the TRE format."
+ },
+ {
+  "id": "FPQ-014",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q71 · CPU",
+  "type": "concept",
+  "level": 1,
+  "q": "The brain of computer is",
+  "opts": [
+   "CPU",
+   "memory",
+   "I/O device",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "A",
+  "exp": "The CPU (Central Processing Unit) is called the brain of the computer because it carries out all instructions and controls every other part.",
+  "concept": "CPU = ALU (does arithmetic and logic) + Control Unit (directs the other parts) + registers (tiny fast storage). Memory only stores programs and data; I/O devices only bring data in and send results out.",
+  "why": [
+   "A — Correct. The CPU executes the instructions and controls the whole computer, so it is called the brain.",
+   "B — Wrong. Memory stores data and instructions, but it does not process them or control other parts.",
+   "C — Wrong. I/O devices such as the keyboard and monitor only take data in or show results; they do not think or control.",
+   "D — Wrong. Only A is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. A is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q71. BPSC's final answer key also gives A. The same idea is asked in FPQ-007 with the options in another order, so read the options and do not remember only the letter."
+ },
+ {
+  "id": "FPQ-015",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q72 · Generation of the Intel 8085",
+  "type": "concept",
+  "level": 2,
+  "q": "Intel 8085 microprocessor is of _____ generation.",
+  "opts": [
+   "first",
+   "second",
+   "third",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "The Intel 8085 (1976) is an 8-bit microprocessor. In the usual textbook grouping, 8-bit microprocessors such as the 8080 and 8085 belong to the second generation.",
+  "concept": "Usual textbook generations of microprocessors: 1st (about 1971–73) — 4-bit and early 8-bit chips such as Intel 4004 and 8008; 2nd (about 1974–78) — 8-bit chips such as Intel 8080, 8085, Motorola 6800 and Zilog Z80; 3rd (about 1978–80) — 16-bit chips such as Intel 8086 and Motorola 68000 (80286 is usually grouped here too); 4th (from the 1980s) — 32-bit chips such as Intel 80386; 5th — 64-bit chips. Do not mix these with the generations of computers (valves, transistors, ICs, VLSI).",
+  "why": [
+   "A — Wrong. The first generation had the Intel 4004, 4040 and 8008 (1971–73), which came before the 8085.",
+   "B — Correct. The 8085 (1976) is an 8-bit microprocessor, and 8-bit chips like the 8080 and 8085 form the second generation.",
+   "C — Wrong. The third generation is the 16-bit group, such as the Intel 8086; the 8085 is only 8-bit.",
+   "D — Wrong. Only B is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. B is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q72. BPSC's final answer key also gives B. Memory: 4-bit = 1st, 8-bit (8085) = 2nd, 16-bit (8086) = 3rd, 32-bit (80386) = 4th. The 8085 has 16 address lines, so it can address 64 KB (see FUN-084)."
+ },
+ {
+  "id": "FPQ-016",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q73 · Maximum memory of a third-generation microprocessor",
+  "type": "concept",
+  "level": 3,
+  "q": "The maximum memory size of third generation microprocessor is",
+  "opts": [
+   "4 GB",
+   "16 MB",
+   "16 GB",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "Third-generation microprocessors are the 16-bit chips. The largest address bus among them is 24 bits (Intel 80286 and Motorola 68000), and 2^24 bytes = 16 MB. So 16 MB is the correct maximum. BPSC's key says 4 GB, which is the limit of 32-bit (fourth-generation) chips such as the 80386.",
+  "concept": "Maximum memory = 2^(number of address lines) bytes. 8085 (2nd generation): 16 lines → 64 KB. 8086 (3rd generation, 16-bit): 20 lines → 1 MB. 80286 and Motorola 68000 (usually grouped with the 3rd generation): 24 lines → 16 MB. 80386 (4th generation, 32-bit): 32 lines → 4 GB.",
+  "why": [
+   "A — Wrong. 4 GB = 2^32 bytes needs 32 address lines, as in the 32-bit 80386, which books place in the fourth generation. (BPSC's key gives this option.)",
+   "B — Correct. The third generation is the 16-bit group; its largest members, the 80286 and the 68000, have 24 address lines, so the maximum is 2^24 bytes = 16 MB.",
+   "C — Wrong. 16 GB = 2^34 bytes needs 34 address lines; no third-generation microprocessor has that many.",
+   "D — Wrong. Only B fits the third generation; A belongs to 32-bit chips and C to none of these chips.",
+   "E — Wrong. B is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "Memory = 2^(address lines) bytes. 20 lines (8086): 2^20 = 1 MB. 24 lines (80286, 68000): 2^24 = 2^4 × 2^20 = 16 MB. 32 lines (80386): 2^32 = 2^2 × 2^30 = 4 GB. The largest third-generation (16-bit) value is 16 MB.",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q73. BPSC's final answer key gives A (4 GB). We key B (16 MB) because the same paper's Q72 counts the 8085 as second generation, and in that grouping the third generation is 16-bit (8086, 80286, 68000), not 32-bit. 4 GB fits only if the 80386 is called 'third generation' (it is the third step in Intel's 8086 → 80286 → 80386 line). Exam advice: if this exact question is repeated with 4 GB as an option, remember that BPSC's official answer was A. Related: FUN-085 (8086 → 1 MB) and FUN-086 (32 lines → 4 GB)."
+ },
+ {
+  "id": "FPQ-017",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q74 · Microprocessor",
+  "type": "concept",
+  "level": 1,
+  "q": "CPU on a single chip is called",
+  "opts": [
+   "microprocessor",
+   "microcontroller",
+   "solid-state device",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "A",
+  "exp": "A microprocessor is a complete CPU (ALU, control unit and registers) made on one integrated-circuit chip.",
+  "concept": "Microprocessor = only the CPU on one chip; RAM, ROM and I/O ports are separate chips (examples: Intel 4004, 8085, 8086). Microcontroller = CPU + RAM + ROM + I/O ports + timers on one chip (example: Intel 8051).",
+  "why": [
+   "A — Correct. A microprocessor is the whole CPU built on a single chip.",
+   "B — Wrong. A microcontroller has more than the CPU: it also holds memory, I/O ports and timers on the same chip.",
+   "C — Wrong. 'Solid-state device' is a general name for any semiconductor component, such as a diode or transistor; it is not the name of a CPU on one chip.",
+   "D — Wrong. Only A is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. A is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q74. BPSC's final answer key also gives A. Pair to remember: CPU on a chip = microprocessor (this question); computer on a chip = microcontroller (the next question, FPQ-018). Intel's first microprocessor was the 4004 (FUN-016)."
+ },
+ {
+  "id": "FPQ-018",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q75 · Microcontroller",
+  "type": "concept",
+  "level": 1,
+  "q": "Computer on a single chip is called",
+  "opts": [
+   "microcontroller",
+   "microprocessor",
+   "assembler",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "A",
+  "exp": "A microcontroller has a CPU, memory (RAM and ROM), I/O ports and timers on one chip, so it is called a 'computer on a single chip'.",
+  "concept": "A computer needs a CPU, memory and I/O. A microcontroller puts all three on one chip, so it can run a small device by itself (washing machine, microwave oven, remote control). Examples: Intel 8051, PIC, AVR (used in Arduino boards). A microprocessor has only the CPU and needs outside memory and I/O chips.",
+  "why": [
+   "A — Correct. A microcontroller has the CPU, memory and I/O on the same chip, which makes a complete small computer.",
+   "B — Wrong. A microprocessor is only the CPU on a chip; it needs separate memory and I/O chips to become a computer.",
+   "C — Wrong. An assembler is a program that translates assembly language into machine language; it is not a chip.",
+   "D — Wrong. Only A is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. A is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q75. BPSC's final answer key also gives A. CPU on a chip = microprocessor (FPQ-017); computer on a chip = microcontroller. Embedded systems (FUN-049) are usually built with microcontrollers."
+ },
+ {
+  "id": "FPQ-019",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q76 · Devices used for video games",
+  "type": "concept",
+  "level": 2,
+  "q": "Which one of the following is used for playing video games?",
+  "opts": [
+   "Mouse",
+   "Trackball",
+   "Joystick",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "D",
+  "exp": "All three are pointing/input devices that can control a video game: joysticks are made mainly for games, computer games are commonly played with a mouse, and trackballs are used in arcade games. So the answer is D.",
+  "concept": "Pointing and control devices send movement and button presses to the computer. Joystick: a stick that tilts in any direction, common in games and flight simulators. Mouse: moved on a flat surface, used in many PC games. Trackball: a ball rolled with the hand while the device stays still, used in arcade games and CAD.",
+  "why": [
+   "A — Wrong. This statement is TRUE, but it is not the answer by itself; since more than one of A–C is true, the answer is D. PC games, such as shooting and strategy games, are played with a mouse.",
+   "B — Wrong. This statement is TRUE, but it is not the answer by itself; since more than one of A–C is true, the answer is D. Trackballs were used in arcade games such as Centipede.",
+   "C — Wrong. This statement is TRUE, but it is not the answer by itself; since more than one of A–C is true, the answer is D. The joystick is the best-known game controller.",
+   "D — Correct. The mouse, the trackball and the joystick are all used for playing video games.",
+   "E — Wrong. A, B and C are all used for games, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q76. BPSC's final answer key also gives D. Trap: many people mark only 'Joystick' because it is the most famous game device. With 'More than one of the above' as an option, check every device. FUN-144 also lists the joystick and the trackball as input devices."
+ },
+ {
+  "id": "FPQ-020",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q77 · ROM stores fixed software",
+  "type": "concept",
+  "level": 1,
+  "q": "_____ is used to store softwares that does not update.",
+  "opts": [
+   "SRAM",
+   "DRAM",
+   "ROM",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "C",
+  "exp": "ROM (Read Only Memory) keeps its contents without power and is not changed in normal use, so it holds software that does not need updating, such as the start-up program (firmware).",
+  "concept": "ROM is non-volatile: its contents stay when the power is off. It holds firmware, for example the start-up program. SRAM and DRAM are both RAM: they are volatile and are written again and again while programs run. SRAM is used for cache, DRAM for main memory.",
+  "why": [
+   "A — Wrong. SRAM is volatile and is used for cache; its contents change all the time and are lost when the power is off.",
+   "B — Wrong. DRAM is volatile main memory; its contents change all the time and are lost when the power is off.",
+   "C — Correct. ROM is non-volatile and is not normally rewritten, so it suits software that stays the same.",
+   "D — Wrong. Only C is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. C is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q77. BPSC's final answer key also gives C. Printed wording kept: 'softwares that does not update' means software that is not changed. Such software is called firmware (FUN-167). Modern PCs keep it in flash memory, which can be updated (FUN-118), but the exam answer is ROM."
+ },
+ {
+  "id": "FPQ-021",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q78 · CD drive uses a laser",
+  "type": "concept",
+  "level": 1,
+  "q": "Which of the following contains a laser?",
+  "opts": [
+   "CD Drive",
+   "RAM",
+   "Hard Disk Drive",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "A",
+  "exp": "A CD drive reads the disc with a laser beam: it shines the beam on the disc and senses the reflected light. RAM uses electronic circuits, and an ordinary hard disk uses magnetism.",
+  "concept": "Storage by technology: Optical (laser) — CD, DVD, Blu-ray. Magnetic — hard disk, floppy disk, magnetic tape. Semiconductor (electronic) — RAM, ROM, SSD, pen drive. On a CD, the drive's laser reads small pits and flat areas (lands).",
+  "why": [
+   "A — Correct. A CD drive is an optical drive; a laser reads the pits and lands on the disc.",
+   "B — Wrong. RAM is made of semiconductor circuits; it has no laser.",
+   "C — Wrong. An ordinary hard disk drive reads and writes with a magnetic read/write head, not a laser.",
+   "D — Wrong. Only A is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. A is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q78. BPSC's final answer key also gives A. Extra fact: a few very new high-capacity hard disks (HAMR type) have a tiny laser to heat the disk while writing, but exam questions mean the ordinary magnetic hard disk. Laser colour of Blu-ray is asked in FUN-119; the hard disk as a non-optical device is in FUN-121."
+ },
+ {
+  "id": "FPQ-022",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q79 · Assembler",
+  "type": "concept",
+  "level": 1,
+  "q": "A computer program that converts an assembly language program into equivalent machine language program is called",
+  "opts": [
+   "compiler",
+   "assembler",
+   "linker",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "An assembler translates an assembly language program (mnemonics such as MOV, ADD) into the equivalent machine language program (0s and 1s).",
+  "concept": "Three translators: assembler — assembly language to machine language; compiler — high-level language to machine language, whole program at once; interpreter — high-level language, one statement at a time. Linker and loader are not translators: the linker joins object files, the loader puts the program in main memory.",
+  "why": [
+   "A — Wrong. A compiler translates a high-level language program, not an assembly language program.",
+   "B — Correct. An assembler converts assembly language into machine language.",
+   "C — Wrong. A linker joins object files and library code into one executable file; it does not translate assembly language.",
+   "D — Wrong. Only B is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. B is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q79. BPSC's final answer key also gives B. Match the name: ASSEMBLer ↔ ASSEMBLy language. See also FUN-184."
+ },
+ {
+  "id": "FPQ-023",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q80 · Compiler",
+  "type": "concept",
+  "level": 1,
+  "q": "A computer program that converts a high-level language program into an equivalent machine language program is called",
+  "opts": [
+   "assembler",
+   "compiler",
+   "loader",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "A compiler converts a complete high-level language program (such as a C program) into an equivalent machine language program.",
+  "concept": "A compiler reads the whole source program, reports the errors, and produces object (machine) code that can be run many times without translating again. An assembler does the same job for assembly language. A loader only copies a ready program into main memory.",
+  "why": [
+   "A — Wrong. An assembler translates assembly language, which is a low-level language.",
+   "B — Correct. A compiler translates a high-level language program into machine language.",
+   "C — Wrong. A loader brings an executable program from the disk into main memory; it does not translate.",
+   "D — Wrong. Only B is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. B is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q80. BPSC's final answer key also gives B. An interpreter also handles high-level programs, but one statement at a time (next question). Here it is not among the options, so compiler is the only choice. See also FPQ-013 (compiler) and FUN-188 (loader)."
+ },
+ {
+  "id": "FPQ-024",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q81 · Interpreter",
+  "type": "concept",
+  "level": 1,
+  "q": "A computer program that translates high-level language program into machine language program statement-by-statement is called",
+  "opts": [
+   "compiler",
+   "loader",
+   "interpreter",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "C",
+  "exp": "An interpreter translates and runs a high-level language program one statement at a time. 'Statement-by-statement' is the key phrase.",
+  "concept": "Compiler: translates the whole program before running, gives an object file, and the program then runs faster. Interpreter: translates and executes one statement at a time, stops at the first statement with an error, and does not normally give a separate object file. So interpreted programs usually run slower but are easy to test.",
+  "why": [
+   "A — Wrong. A compiler translates the whole program at once, not statement by statement.",
+   "B — Wrong. A loader only places a program in main memory; it does not translate.",
+   "C — Correct. An interpreter translates and executes the program one statement at a time.",
+   "D — Wrong. Only C is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. C is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q81. BPSC's final answer key also gives C. Whole program at once = compiler; line by line (statement by statement) = interpreter. See also FUN-185 and FUN-186."
+ },
+ {
+  "id": "FPQ-025",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q86 · Main components of a computer",
+  "type": "concept",
+  "level": 1,
+  "q": "The three main components of a digital computer system are",
+  "opts": [
+   "memory, I/O, DMA",
+   "ALU, CPU, memory",
+   "memory, CPU, I/O",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "C",
+  "exp": "A digital computer has three main parts: the CPU (processes), the memory (stores) and the I/O devices (bring data in and send results out).",
+  "concept": "Functional parts of a computer: CPU (ALU + control unit + registers), memory, and input/output. They are joined by the system bus. The ALU is a part inside the CPU, and DMA (Direct Memory Access) is a method for moving data between I/O devices and memory without the CPU handling each byte.",
+  "why": [
+   "A — Wrong. DMA is only a data-transfer method, and the CPU, the most important part, is missing.",
+   "B — Wrong. The ALU is already inside the CPU, so it is counted twice, and I/O is missing.",
+   "C — Correct. Memory, CPU and I/O are the three main components.",
+   "D — Wrong. Only C is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. C is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q86. BPSC's final answer key also gives C. Trap in B: the ALU is not separate from the CPU. FUN-075 asks which parts are inside the CPU."
+ },
+ {
+  "id": "FPQ-026",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q87 · Last address FFFF and memory size",
+  "type": "numerical",
+  "level": 2,
+  "q": "FFFF will be the last memory location in a memory of size",
+  "opts": [
+   "16K",
+   "32K",
+   "64K",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "C",
+  "exp": "FFFF in hexadecimal is 65,535. Addresses start at 0000, so there are 65,536 locations = 64 × 1024 = 64K.",
+  "concept": "One hex digit = 4 bits, so a 4-digit hex address has 16 bits. With n address bits there are 2^n locations, from 0 to 2^n − 1. Last address = size − 1, so size = last address + 1.",
+  "why": [
+   "A — Wrong. A 16K memory has 16,384 locations; its last address is 3FFF.",
+   "B — Wrong. A 32K memory has 32,768 locations; its last address is 7FFF.",
+   "C — Correct. A 64K memory has 65,536 locations, 0000 to FFFF, so its last address is FFFF.",
+   "D — Wrong. Only C is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. C is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "FFFF (hex) = 15×4096 + 15×256 + 15×16 + 15 = 61440 + 3840 + 240 + 15 = 65,535. Number of locations = 65,535 + 1 = 65,536 = 65,536 ÷ 1024 = 64K. Check: 16K − 1 = 16,383 = 3FFF; 32K − 1 = 32,767 = 7FFF.",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q87. BPSC's final answer key also gives C. Shortcut: last address 3FFF → 16K, 7FFF → 32K, FFFF → 64K (addresses start at 0000). Related: FUN-084 (16 address lines give 64 KB)."
+ },
+ {
+  "id": "FPQ-027",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q88 · Cost per bit",
+  "type": "property",
+  "level": 1,
+  "q": "The cost of storing a bit is minimum in",
+  "opts": [
+   "cache",
+   "register",
+   "magnetic tape",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "C",
+  "exp": "In the memory hierarchy, cost per bit falls as we go down from registers to magnetic tape. Magnetic tape is at the bottom, so it is the cheapest per bit.",
+  "concept": "Memory hierarchy (top to bottom): registers → cache → main memory → disk → magnetic tape. Going down: speed falls, capacity rises, cost per bit falls. Tape is slow and sequential, but very cheap, so it is used for backup.",
+  "why": [
+   "A — Wrong. Cache is made of fast SRAM, which costs much more per bit than tape.",
+   "B — Wrong. Registers are inside the CPU; they are the fastest and the costliest per bit.",
+   "C — Correct. Magnetic tape has the lowest cost per bit of the three.",
+   "D — Wrong. Only C is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. C is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q88. BPSC's final answer key also gives C. Costliest per bit = register (top); cheapest per bit = magnetic tape (bottom). See FUN-097."
+ },
+ {
+  "id": "FPQ-028",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q89 · Value of tera",
+  "type": "concept",
+  "level": 1,
+  "q": "Tera means",
+  "opts": [
+   "2^20",
+   "2^40",
+   "2^30",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "In computer memory units, tera (T) means 2^40. For example, 1 TB = 1024 GB = 2^40 bytes.",
+  "concept": "Each step up multiplies by 1024 = 2^10: Kilo 2^10, Mega 2^20, Giga 2^30, Tera 2^40, Peta 2^50. In the decimal (SI) system, tera = 10^12; the strict name for 2^40 is tebi (Ti). Computer exam books normally use the binary value.",
+  "why": [
+   "A — Wrong. 2^20 is mega (M).",
+   "B — Correct. 2^40 is tera (T): kilo, mega, giga, tera are 2^10, 2^20, 2^30, 2^40.",
+   "C — Wrong. 2^30 is giga (G).",
+   "D — Wrong. Only B is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. B is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q89. BPSC's final answer key also gives B. Count in tens: K-M-G-T-P = 10-20-30-40-50. If the options had powers of 10, the answer would be 10^12. FUN-135 uses the difference between the two systems. In the question paper the options are printed with superscripts."
+ },
+ {
+  "id": "FPQ-029",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q106 · Meaning of cout",
+  "type": "concept",
+  "level": 1,
+  "q": "cout in C++ stands for",
+  "opts": [
+   "class output",
+   "character output",
+   "common output",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "cout stands for 'character output'. It is the standard output stream object, which sends a stream of characters to the screen.",
+  "concept": "cout is an object of class ostream, declared in <iostream> in the namespace std, and used with the insertion operator <<. cin is the matching input object (character input) and uses the extraction operator >>. Bjarne Stroustrup, who made C++, says that the 'c' stands for 'character', because these streams change values to and from characters.",
+  "why": [
+   "A — Wrong. cout is an object of a class (ostream), but the letter c does not stand for 'class'.",
+   "B — Correct. The c in cout means 'character', so cout = character output.",
+   "C — Wrong. 'Common output' is not the meaning of cout.",
+   "D — Wrong. Only B is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. B is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q106. BPSC's final answer key also gives B. Many websites say 'console output'. That is not among the options here, and the meaning given by the maker of C++ is 'character output'."
+ },
+ {
+  "id": "FPQ-030",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q107 · Program",
+  "type": "concept",
+  "level": 1,
+  "q": "Group of instructions that directs a computer is called",
+  "opts": [
+   "memory",
+   "storage",
+   "program",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "C",
+  "exp": "A program is a set of instructions that tells a computer what to do, step by step.",
+  "concept": "Program = an ordered set of instructions for doing a task. Software = programs together with their data and documents. Memory and storage only hold programs and data; they are hardware, not instructions.",
+  "why": [
+   "A — Wrong. Memory holds instructions and data while the computer works; it is not the group of instructions itself.",
+   "B — Wrong. Storage (such as a hard disk) keeps programs and data for a long time; it does not direct the computer.",
+   "C — Correct. A program is the group of instructions that directs the computer.",
+   "D — Wrong. Only C is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. C is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q107. BPSC's final answer key also gives C. Set (group) of instructions = program; set of programs = software."
+ },
+ {
+  "id": "FPQ-031",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q108 · What a program consists of",
+  "type": "concept",
+  "level": 2,
+  "q": "A computer program consists of",
+  "opts": [
+   "system flowchart",
+   "program flowchart",
+   "algorithms written in computer language",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "C",
+  "exp": "A computer program is an algorithm written in a computer (programming) language so that the computer can run it. Flowcharts are drawings made while planning; they are not part of the program.",
+  "concept": "Order of work: problem → algorithm (steps in plain words) → flowchart (picture of the steps) → program (the steps coded in a language such as C or Python). A system flowchart shows how data moves through a whole system; a program flowchart shows the steps of one program. The computer cannot run a flowchart directly.",
+  "why": [
+   "A — Wrong. A system flowchart is a drawing of the whole system's data flow; it is a design aid, not a part of the program.",
+   "B — Wrong. A program flowchart is a drawing of the program's logic, made before coding; it is not the program itself.",
+   "C — Correct. A program is an algorithm coded in a computer language.",
+   "D — Wrong. Only C is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. C is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q108. BPSC's final answer key also gives C. Algorithm + programming language = program. An algorithm by itself needs no programming language (FUN-209)."
+ },
+ {
+  "id": "FPQ-032",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q119 · Software piracy",
+  "type": "concept",
+  "level": 1,
+  "q": "Copying computer program/software without the permission of its authors is called",
+  "opts": [
+   "larceny",
+   "software piracy",
+   "highway robbery",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "Copying, using or sharing software without the permission of its author or owner is called software piracy. It breaks copyright law.",
+  "concept": "Software is protected by copyright; in India, computer programs are covered by the Copyright Act, 1957. Forms of piracy: installing one licence on many computers, selling copied discs, sharing software and licence keys illegally online. Open-source software may be copied because its licence gives permission.",
+  "why": [
+   "A — Wrong. Larceny is a legal word for theft of someone's goods; it is not the name for copying software.",
+   "B — Correct. Software piracy is the unauthorised copying, use or sale of software.",
+   "C — Wrong. Highway robbery means robbing travellers on the road; it has nothing to do with software.",
+   "D — Wrong. Only B is correct, so 'More than one of the above' is wrong.",
+   "E — Wrong. B is correct, so 'None of the above' is wrong."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q119. BPSC's final answer key also gives B. The key words are 'without the permission'. Copying open-source software as its licence allows is not piracy (see FPQ-010)."
  }
 ]

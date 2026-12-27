@@ -73,7 +73,7 @@ try {
   assert.equal(new URL(guest.url()).searchParams.get('next'), '/practice/computer-fundamentals');
   assert.equal(await guest.locator('.ledger').count(), 0);
   assert.deepEqual(errors, []);
-  console.log('Passed: exact 263-question DB bank, 2 topics, explanations, no per-question requests, wrong-answer saving, mobile navigation, cross-device resume, Previous, past-paper timed tests, isolated progress and sign-in return.');
+  console.log('Passed: exact 282-question DB bank, 2 topics, explanations, no per-question requests, wrong-answer saving, mobile navigation, cross-device resume, Previous, past-paper timed tests, isolated progress and sign-in return.');
 } finally {
   if (browser) await browser.close();
   await sql`DELETE FROM admins WHERE id = ${admin.id} AND email = ${email}`;

@@ -17541,19 +17541,19 @@
    "More than one of the above",
    "None of the above"
   ],
-  "ans": "A",
-  "exp": "Backup, loading and file (re)organization are standard DBMS utilities; process organization is not. The options are lists of the genuine utilities, so the intended answer is A (I, II and IV), leaving III as the one that is not a utility.",
+  "ans": "E",
+  "exp": "Backup, loading and file (re)organization are DBMS utilities. Process organization is not. The question asks what is NOT a utility, so the answer should be 'III only'. No option says this, so the answer is E.",
   "concept": "DBMS utilities are helper programs that the database administrator (DBA) uses to maintain the database (Elmasri–Navathe). The usual ones are: loading (bulk-loading data from files into the database), backup (copying the database, e.g. to tape or another disk, so it can be recovered after a failure), file reorganization (rearranging stored files and indexes to improve performance) and performance monitoring. 'Process organization' is not a DBMS utility; organizing and scheduling processes is the work of the operating system.",
   "why": [
-   "A — Correct. I (backup), II (loading) and IV (file organization/reorganization) are the genuine DBMS utilities, and III (process organization) is the odd one out. Every option lists three items, so the examiner is asking you to separate the three real utilities from the one that is not, and A is that set.",
-   "B — Wrong. This set includes III, process organization, which is not a DBMS utility (process management is an operating-system job), and leaves out file organization, which is one.",
-   "C — Wrong. This set includes III (not a utility) and leaves out II, loading, one of the most common DBMS utilities.",
-   "D — Wrong. Only set A correctly separates the utilities from the non-utility, so 'More than one of the above' cannot be right.",
-   "E — Wrong. On the intended reading A is the matching set. (Read word for word, the stem asks for the non-utility, which is III alone, and no option says 'III only'; that literal reading is the only argument for E — see the tip.)"
+   "A — Wrong. I, II and IV are all genuine DBMS utilities, so this is the exact opposite of what is asked.",
+   "B — Wrong. III is not a utility, but I (backup) and II (loading) are utilities.",
+   "C — Wrong. III is not a utility, but I (backup) and IV (file organization) are utilities.",
+   "D — Wrong. None of the sets in A–C is correct, so 'More than one of the above' is wrong.",
+   "E — Correct. Only III is not a utility, and 'III only' is not given in A–C."
   ],
   "code": "",
   "work": "",
-  "tip": "The wording is loose: the stem says 'NOT the utility', yet every option is a list of three items and only III is not a utility, so the examiner most likely meant 'Which ARE the utilities?' and the intended answer is A. A strictly literal reading would point to E. Learn the fact itself: utilities = loading, backup, file reorganization, performance monitoring; process organization is not one."
+  "tip": "Asked in TRE 2 (Class 9–10 paper, 8 December 2023), Q136. BPSC's final answer key: E. Trap: read the word NOT. A student in a hurry marks A, which is the list of real utilities. If the question asks which ARE utilities, the answer is I, II and IV. Learn: utilities = loading, backup, file reorganization, performance monitoring."
  },
  {
   "id": "DPQ-028",
@@ -17778,5 +17778,285 @@
   "code": "",
   "work": "",
   "tip": "The wording is loose: textbooks speak of 'difficulty in maintaining consistency of replicated data' rather than plain 'data inconsistency', but that is what the examiner means, so the intended answer is C."
+ },
+ {
+  "id": "DPQ-036",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q121 · Foreign key",
+  "type": "concept",
+  "level": 1,
+  "q": "An attribute of one table matching the primary key of another table is called as",
+  "opts": [
+   "foreign key",
+   "secondary key",
+   "candidate key",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "A",
+  "exp": "A foreign key is an attribute (or a set of attributes) in one table whose values match the primary key of another table. It links the two tables.",
+  "concept": "Example: DEPT(DeptID, DName) and EMP(EmpID, Name, DeptID). EMP.DeptID is a foreign key that refers to DEPT.DeptID. Referential integrity: each foreign key value must exist in the referred table, or be NULL if NULL is allowed. A foreign key may repeat values.",
+  "why": [
+   "A — Correct. It refers to the primary key of another table and joins the two tables.",
+   "B — Wrong. A secondary key is an attribute used for searching or indexing other than the primary key; it does not refer to another table.",
+   "C — Wrong. A candidate key is a minimal set of attributes that uniquely identifies the rows of its own table.",
+   "D — Wrong. Only A is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. A is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q121. BPSC's final answer key also gives A. Extra points: a foreign key may also refer to the primary key of its own table (for example ManagerID in EMP) and may be NULL unless declared NOT NULL. Related: KEY-035."
+ },
+ {
+  "id": "DPQ-037",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q122 · Full dependency and 2NF",
+  "type": "concept",
+  "level": 1,
+  "q": "If every non-key attribute is fully dependent on the primary key, then the relation will be in",
+  "opts": [
+   "First Normal Form (1NF)",
+   "Second Normal Form (2NF)",
+   "Third Normal Form (3NF)",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "'Every non-key attribute is fully dependent on the primary key' means there is no partial dependency. A relation in 1NF with this property is in 2NF; this is the definition of 2NF.",
+  "concept": "1NF: every value is atomic. 2NF: 1NF + no partial dependency (no non-key attribute depends on only a part of a composite key). 3NF: 2NF + no transitive dependency (no non-key attribute depends on another non-key attribute). BCNF: for every non-trivial dependency X → Y, X is a super key.",
+  "why": [
+   "A — Wrong. 1NF only asks for atomic values; it says nothing about full dependency.",
+   "B — Correct. Full dependency on the whole primary key is the rule that defines 2NF.",
+   "C — Wrong. 3NF needs one more condition, no transitive dependency, and the question does not give it.",
+   "D — Wrong. Only B is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. B is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q122. BPSC's final answer key also gives B. Keywords: atomic → 1NF; fully dependent / no partial dependency → 2NF; no transitive dependency → 3NF. A relation in 2NF is also in 1NF, but the question asks which form the rule defines. BPSC asked the same idea in TRE 3: see DPQ-033; also NRM-028."
+ },
+ {
+  "id": "DPQ-038",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q123 · Domain of an attribute",
+  "type": "concept",
+  "level": 1,
+  "q": "In relational database, the data type of values in each column of a table is called",
+  "opts": [
+   "attribute",
+   "domain",
+   "relation",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "The domain of a column is the set of values the column is allowed to hold, and it is described by a data type. For example, the domain of Age may be the whole numbers from 0 to 120.",
+  "concept": "Relational terms: table → relation, row → tuple, column heading → attribute, data type / set of allowed values of a column → domain, number of columns → degree, number of rows → cardinality.",
+  "why": [
+   "A — Wrong. An attribute is the column itself (its name), not the type of its values.",
+   "B — Correct. Each attribute takes its values from its domain, which is described by a data type.",
+   "C — Wrong. A relation is the whole table.",
+   "D — Wrong. Only B is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. B is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q123. BPSC's final answer key also gives B. Strictly, a domain is a set of atomic values and the data type describes it; the exam treats the two as the same. Related: KEY-006 and KEY-031 (domain constraint)."
+ },
+ {
+  "id": "DPQ-039",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q124 · Degree of a relation",
+  "type": "concept",
+  "level": 1,
+  "q": "In relational database, the number of attributes of a relation is called the _____ of relation.",
+  "opts": [
+   "domain",
+   "degree",
+   "cardinality",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "The degree of a relation is the number of its attributes (columns). The number of its tuples (rows) is the cardinality.",
+  "concept": "Degree = number of columns; it changes only when the structure changes (ALTER TABLE). Cardinality = number of rows; it changes with INSERT and DELETE. For example, STUDENT with 5 columns and 40 rows has degree 5 and cardinality 40.",
+  "why": [
+   "A — Wrong. A domain is the set of allowed values of one attribute.",
+   "B — Correct. Degree = the number of attributes (columns).",
+   "C — Wrong. Cardinality = the number of tuples (rows).",
+   "D — Wrong. Only B is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. B is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q124. BPSC's final answer key also gives B. Memory aid: Degree → columns (attributes); Cardinality → rows (tuples). The same paper uses both words again in Q129. Related: KEY-002."
+ },
+ {
+  "id": "DPQ-040",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q125 · UPDATE command",
+  "type": "concept",
+  "level": 1,
+  "q": "Which of the following SQL commands is used to change the attribute values of one or more rows in a table?",
+  "opts": [
+   "Update",
+   "Insert",
+   "Alter",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "A",
+  "exp": "UPDATE changes values in rows that already exist: UPDATE student SET marks = 80 WHERE roll = 5;. The WHERE clause chooses the rows; without WHERE every row is changed.",
+  "concept": "DML works on rows: INSERT adds rows, UPDATE changes values in rows, DELETE removes rows. DDL works on structure: CREATE, ALTER, DROP, TRUNCATE.",
+  "why": [
+   "A — Correct. UPDATE … SET … WHERE … changes values in the chosen rows.",
+   "B — Wrong. INSERT adds new rows; it does not change the old ones.",
+   "C — Wrong. ALTER changes the structure of the table (its columns and constraints), not the values in the rows.",
+   "D — Wrong. Only A is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. A is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q125. BPSC's final answer key also gives A. UPDATE → data (DML); ALTER → structure (DDL). Q127 of the same paper asks the other half. Related: SQD-006 and DPQ-034."
+ },
+ {
+  "id": "DPQ-041",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q126 · SELECT command",
+  "type": "concept",
+  "level": 1,
+  "q": "To retrieve information from a database, which of the following SQL commands is used?",
+  "opts": [
+   "Display",
+   "Show",
+   "Select",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "C",
+  "exp": "SELECT is the SQL command that reads (retrieves) data: SELECT name, marks FROM student WHERE marks > 60;.",
+  "concept": "Order of writing the clauses: SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY …. SELECT only reads the data and does not change it. Some books put it in DML and others call it DQL (Data Query Language).",
+  "why": [
+   "A — Wrong. DISPLAY is not an SQL command.",
+   "B — Wrong. SHOW is not a standard SQL query command. In MySQL, SHOW TABLES or SHOW DATABASES lists names, but it cannot query the rows of a table.",
+   "C — Correct. SELECT retrieves rows and columns from tables.",
+   "D — Wrong. Only C is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. C is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q126. BPSC's final answer key also gives C. Do not be misled by SHOW: it exists in MySQL, but only for information about the server and its objects (SHOW TABLES;)."
+ },
+ {
+  "id": "DPQ-042",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q127 · ALTER command",
+  "type": "concept",
+  "level": 1,
+  "q": "Which of the following SQL commands is used to modify the structure of a table?",
+  "opts": [
+   "Alter",
+   "Modify",
+   "Update",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "A",
+  "exp": "ALTER TABLE changes the structure of an existing table: it adds, drops or changes columns and constraints. Example: ALTER TABLE student ADD phone VARCHAR(10);.",
+  "concept": "DDL commands: CREATE (make), ALTER (change the structure), DROP (remove), TRUNCATE (empty the table). Common forms: ALTER TABLE t ADD …, ALTER TABLE t DROP COLUMN …, and, for changing a type, MODIFY in Oracle and MySQL but ALTER COLUMN in SQL Server and PostgreSQL.",
+  "why": [
+   "A — Correct. ALTER TABLE is the DDL command for changing a table's structure.",
+   "B — Wrong. MODIFY is not a command by itself; it is a clause used inside ALTER TABLE in Oracle and MySQL.",
+   "C — Wrong. UPDATE changes the values in the rows, not the structure.",
+   "D — Wrong. Only A is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. A is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q127. BPSC's final answer key also gives A. Trap: MODIFY looks right because of the word 'modify' in the question, but it works only inside ALTER TABLE. Related: SQD-006 and SQD-009."
+ },
+ {
+  "id": "DPQ-043",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q128 · LIKE and patterns",
+  "type": "concept",
+  "level": 1,
+  "q": "Which of the following SQL keywords is used to display data from a table based on certain pattern?",
+  "opts": [
+   "IN",
+   "LIKE",
+   "BETWEEN",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "LIKE compares text with a pattern. Example: SELECT name FROM student WHERE name LIKE 'A%'; shows the names that start with A.",
+  "concept": "Wildcards with LIKE: % = zero or more characters, _ = exactly one character. Examples: 'A%' starts with A, '%a' ends with a, '%ra%' contains ra, '_a%' has a as the second letter. IN checks a list of values; BETWEEN checks a range (both ends included).",
+  "why": [
+   "A — Wrong. IN checks whether a value is in a given list, for example city IN ('Patna', 'Gaya').",
+   "B — Correct. LIKE matches a pattern made with % and _.",
+   "C — Wrong. BETWEEN checks a range, for example marks BETWEEN 50 AND 60.",
+   "D — Wrong. Only B is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. B is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q128. BPSC's final answer key also gives B. Keywords: pattern → LIKE; list → IN; range → BETWEEN; missing value → IS NULL. Practise with SQQ-015 and SQQ-016."
+ },
+ {
+  "id": "DPQ-044",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q129 · New degree and cardinality",
+  "type": "numerical",
+  "level": 1,
+  "q": "Degree and cardinality of a relation in relational database are 4 and 3 respectively. If 3 attributes and 4 tuples are added to the relation, what will be its new cardinality and degree?",
+  "opts": [
+   "7, 6",
+   "7, 7",
+   "8, 6",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "Degree counts attributes: 4 + 3 = 7. Cardinality counts tuples: 3 + 4 = 7. So the new cardinality and degree are 7 and 7.",
+  "concept": "Degree = number of attributes (columns); cardinality = number of tuples (rows). Adding columns changes only the degree; adding rows changes only the cardinality.",
+  "why": [
+   "A — Wrong. The degree is 4 + 3 = 7, not 6.",
+   "B — Correct. Cardinality 3 + 4 = 7 and degree 4 + 3 = 7.",
+   "C — Wrong. The cardinality is 3 + 4 = 7, not 8, and the degree is 7, not 6.",
+   "D — Wrong. Only B is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. B is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "Old degree = 4, old cardinality = 3.\n3 attributes added → degree = 4 + 3 = 7.\n4 tuples added → cardinality = 3 + 4 = 7.\nNew (cardinality, degree) = (7, 7).\nVerified: a test table in SQLite went from 4 columns and 3 rows to 7 columns and 7 rows.",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q129. BPSC's final answer key also gives B. Trap: the question gives 'degree and cardinality' but asks for 'cardinality and degree' (reversed order). Here both are 7, so the order does not matter; next time it may. Related: KEY-002 and KEY-005."
+ },
+ {
+  "id": "DPQ-045",
+  "topic": "Past Papers (TRE 1-3)",
+  "subtopic": "TRE 2 (Class 11–12) Q130 · DROP command",
+  "type": "concept",
+  "level": 1,
+  "q": "Which SQL command is used to remove a table from a database?",
+  "opts": [
+   "DELETE",
+   "DROP",
+   "ERASE",
+   "More than one of the above",
+   "None of the above"
+  ],
+  "ans": "B",
+  "exp": "DROP TABLE student; removes the table itself: its structure and all its data. After that the table no longer exists.",
+  "concept": "DELETE (DML) removes chosen rows, or all rows without WHERE, and keeps the table. TRUNCATE (DDL) removes all rows quickly and keeps the empty table. DROP (DDL) removes the rows and the table definition.",
+  "why": [
+   "A — Wrong. DELETE removes rows; the table stays even when all its rows are deleted.",
+   "B — Correct. DROP TABLE removes the table and its data from the database.",
+   "C — Wrong. ERASE is not a standard SQL command.",
+   "D — Wrong. Only B is true; 'More than one of the above' needs at least two of A–C to be true.",
+   "E — Wrong. B is true, so 'None of the above' is not the answer."
+  ],
+  "code": "",
+  "work": "",
+  "tip": "Asked in TRE 2 (Class 11–12 paper, 15 December 2023), Q130. BPSC's final answer key also gives B. Rows go → DELETE; all rows go, table stays → TRUNCATE; table goes → DROP. Related: SQD-014, SQD-017 and DPQ-022."
  }
 ]

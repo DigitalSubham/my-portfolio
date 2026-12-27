@@ -8,7 +8,7 @@ import type { PracticeSubject } from "./practice-catalog";
 export const legacyPracticeSubjects: PracticeSubject[] = [
   {
     slug: "dbms", title: "TRE DBMS Question Bank", eyebrow: "BPSC TRE · Computer Science · Database Management Systems",
-    description: "Database fundamentals, SQL, normalization, transactions, indexing and more, including 35 past-paper questions.",
+    description: "Database fundamentals, SQL, normalization, transactions, indexing and more, including 45 past-paper questions.",
     topics: dbmsTopics,
     sourceNote: "Questions, answers and explanations are preserved from the supplied DBMS question bank. Past-paper labels follow that file; this is a practice resource, not an official answer key.",
   },
@@ -23,7 +23,7 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   },
   {
     slug: "dsa", title: "TRE DSA Question Bank", eyebrow: "BPSC TRE 4.0 · Computer Science · Class 11–12",
-    description: "Questions from arrays to P vs NP, including the 47 DSA questions from TRE 1–3.", topics: dsaTopics,
+    description: "Questions from arrays to P vs NP, including the 52 DSA questions from TRE 1–3.", topics: dsaTopics,
   },
   {
     slug: "history", title: "Bihar History & Indian National Movement", eyebrow: "BPSC · History · 24 chapters",
@@ -31,5 +31,10 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
     topics: chapters.map((chapter) => ({ key: chapter.key, name: chapter.name, label: chapter.name })),
     notesHref: "/practice/history/notes",
     formatNote: "These questions use the supplied practice format: A–C are substantive choices, D means more than one, and E means none. This is not an official OMR simulation. Check the latest exam instructions for answer and skip options.",
+  },
+  {
+    slug: "general-science", title: "General Science", eyebrow: "BPSC TRE · General Studies · Physics / Chemistry / Biology",
+    description: "Physics, Chemistry, Biology and past-paper questions, with a 34-chapter notes book in simple English.",
+    topics: [], notesHref: "/study/general-science/notes.pdf", notesLabel: "Read notes (PDF, 6 MB)",
   },
 ];

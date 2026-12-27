@@ -80,7 +80,7 @@ export default async function PracticePage() {
                 </p>
                 <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{subject.questionCount} questions · {subject.topics.length} topics</p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                {subject.notesHref && <Link href={subject.notesHref} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 px-5 text-sm font-semibold dark:border-gray-700">Read notes <ArrowRight className="h-4 w-4" /></Link>}
+                {subject.notesHref && <Link href={subject.notesHref} prefetch={false} target={subject.notesHref.endsWith(".pdf") ? "_blank" : undefined} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 px-5 text-sm font-semibold dark:border-gray-700">Read notes <ArrowRight className="h-4 w-4" /></Link>}
                 <Link
                   href={`/practice/${subject.slug}`}
                   className="inline-flex min-h-11 items-center gap-2 rounded-md bg-gray-950 px-5 text-sm font-semibold text-white dark:bg-white dark:text-gray-950"

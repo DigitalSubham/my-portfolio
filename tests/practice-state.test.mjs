@@ -15,8 +15,8 @@ const snapshot = () => ({
 });
 
 test("the database seed keeps all original question content and explanations", () => {
-  assert.equal(questions.length, 1044);
-  assert.equal(new Set(questions.map((q) => q.id)).size, 1044);
+  assert.equal(questions.length, 1049);
+  assert.equal(new Set(questions.map((q) => q.id)).size, 1049);
   for (const q of questions) {
     assert.ok(q.q && q.topic && q.exp && q.concept, q.id);
     assert.equal(q.opts.length, 5, q.id);
