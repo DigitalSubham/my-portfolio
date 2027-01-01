@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpenCheck } from "lucide-react";
+import { ArrowRight, BookOpenCheck, ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/common/Footer";
@@ -63,9 +63,12 @@ export default async function PracticePage() {
             </p>
           </header>
 
-          {groupPracticeSubjects(practiceSubjects).map((group) => (
-          <section key={group.key} className="mt-14" aria-labelledby={`${group.key}-subjects`}>
-            <h2 id={`${group.key}-subjects`} className="text-3xl font-semibold tracking-tight text-gray-950 dark:text-white">{group.title}</h2>
+          {groupPracticeSubjects(practiceSubjects).map((group, groupIndex) => (
+          <details key={group.key} open={groupIndex === 0} className="group mt-10 border-t border-gray-200 pt-6 dark:border-gray-800">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
+            <h2 id={`${group.key}-subjects`} className="min-w-0 flex-1 scroll-mt-28 text-3xl font-semibold tracking-tight text-gray-950 dark:text-white">{group.title}<span className="mt-1 block text-sm font-normal tracking-normal text-gray-500 dark:text-gray-400">{group.subjects.length} subjects</span></h2>
+              <ChevronDown className="h-6 w-6 shrink-0 text-gray-500 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
             <p className="mt-2 text-gray-600 dark:text-gray-400">{group.note}</p>
             {"videosHref" in group && <Link href={group.videosHref!} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 bg-white px-5 text-sm font-semibold dark:border-gray-700 dark:bg-gray-900">Watch GS videos <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
             <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -99,7 +102,7 @@ export default async function PracticePage() {
               </article>
             ))}
             </div>
-          </section>
+          </details>
           ))}
         </div>
       </main>
