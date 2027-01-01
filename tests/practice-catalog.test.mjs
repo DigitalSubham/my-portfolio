@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildPracticeCatalog, practiceTopicKey, isPracticeSubjectSlug } from "../src/lib/practice-catalog.ts";
+import { buildPracticeCatalog, groupPracticeSubjects, practiceTopicKey, isPracticeSubjectSlug } from "../src/lib/practice-catalog.ts";
 import { validateQuestionBank } from "../scripts/import-practice.mjs";
 
 const rows = [
@@ -46,4 +46,12 @@ test("generic imports preserve content and reject malformed or duplicate questio
   for (const invalid of [[], null, [question, question], [{ ...question, ans: "Z" }], [{ ...question, opts: ["A"] }], [{ ...question, why: [] }], [{ ...question, topic: "" }], [{ ...question, level: 9 }]]) {
     assert.throws(() => validateQuestionBank(invalid));
   }
+});
+
+test("subjects split into Computer Science in study order and General Studies, and unknown ones stay visible", () => {
+  const groups = groupPracticeSubjects(["brand-new", "dbms", "history", "computer-fundamentals", "general-science"].map((slug) => ({ slug })));
+  assert.deepEqual(groups.map((group) => [group.key, group.subjects.map((subject) => subject.slug)]), [
+    ["computer", ["computer-fundamentals", "dbms", "brand-new"]],
+    ["gs", ["general-science", "history"]],
+  ]);
 });

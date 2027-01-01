@@ -4,6 +4,7 @@ import Link from "next/link";
 import Footer from "@/components/common/Footer";
 import Navbar from "@/components/common/Navbar";
 import { getPortfolioData } from "@/lib/db";
+import { groupPracticeSubjects } from "@/lib/practice-catalog";
 import { getPracticeSubjects } from "@/lib/practice-subjects";
 import { toPageNavItems } from "@/lib/nav";
 
@@ -62,8 +63,12 @@ export default async function PracticePage() {
             </p>
           </header>
 
-          <section className="mt-12 grid gap-6 md:grid-cols-2" aria-label="Practice subjects">
-            {practiceSubjects.map((subject) => (
+          {groupPracticeSubjects(practiceSubjects).map((group) => (
+          <section key={group.key} className="mt-14" aria-labelledby={`${group.key}-subjects`}>
+            <h2 id={`${group.key}-subjects`} className="text-3xl font-semibold tracking-tight text-gray-950 dark:text-white">{group.title}</h2>
+            <p className="mt-2 text-gray-600 dark:text-gray-400">{group.note}</p>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {group.subjects.map((subject, index) => (
               <article
                 key={`/practice/${subject.slug}`}
                 className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
@@ -72,9 +77,9 @@ export default async function PracticePage() {
                   <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
                   {subject.notesHref ? "Notes & practice" : "Question bank"}
                 </p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-950 dark:text-white">
-                  {subject.title}
-                </h2>
+                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-gray-950 dark:text-white">
+                  {group.key === "computer" && <span aria-hidden="true" className="mr-2 text-gray-400 dark:text-gray-500">{index + 1}.</span>}{subject.title}
+                </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-gray-600 dark:text-gray-400">
                   {subject.description}
                 </p>
@@ -91,7 +96,9 @@ export default async function PracticePage() {
                 </div>
               </article>
             ))}
+            </div>
           </section>
+          ))}
         </div>
       </main>
       <Footer site={site} socials={socials} />

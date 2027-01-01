@@ -46,3 +46,19 @@ export function buildPracticeCatalog(rows: PracticeTopicRow[], legacy: readonly 
     description: subject.description || `${subject.questionCount} questions across ${subject.topics.length} ${subject.topics.length === 1 ? "topic" : "topics"}, with explanations, timed tests and saved progress.`,
   }));
 }
+
+const gsOrder = ["general-science", "history"];
+const computerOrder = [
+  "computer-fundamentals", "digital-logic", "computer-organisation", "operating-system",
+  "c-language", "oops", "cpp-oop", "java", "dsa", "dbms", "computer-networks", "software-engineering",
+];
+
+// Subjects missing from both lists appear at the end of Computer Science, so an import is never hidden.
+export function groupPracticeSubjects(subjects: readonly PracticeSubject[]) {
+  const pick = (order: string[]) => order.flatMap((slug) => subjects.filter((subject) => subject.slug === slug));
+  const known = new Set([...gsOrder, ...computerOrder]);
+  return [
+    { key: "computer", title: "Computer Science", note: "In study order. Start with number 1.", subjects: [...pick(computerOrder), ...subjects.filter((subject) => !known.has(subject.slug))] },
+    { key: "gs", title: "General Studies", note: "For the GS paper.", subjects: pick(gsOrder) },
+  ].filter((group) => group.subjects.length > 0);
+}
