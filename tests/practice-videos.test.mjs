@@ -4,7 +4,7 @@ import test from "node:test";
 
 const load = (subject) => JSON.parse(readFileSync(new URL(`../src/content/${subject}/videos.json`, import.meta.url), "utf8"));
 
-for (const subject of ["computer-fundamentals", "digital-logic", "computer-organisation", "cpp-oop", "dsa", "dbms", "computer-networks"]) test(`${subject} video list has valid, unique links in every section`, () => {
+for (const subject of ["computer-fundamentals", "digital-logic", "computer-organisation", "cpp-oop", "dsa", "dbms", "computer-networks", "general-studies"]) test(`${subject} video list has valid, unique links in every section`, () => {
   const sections = load(subject);
   const videos = sections.flatMap((section) => section.videos);
   assert.equal(new Set(sections.map((section) => section.key)).size, sections.length);

@@ -59,6 +59,6 @@ export function groupPracticeSubjects(subjects: readonly PracticeSubject[]) {
   return [
     { key: "important", title: "Most important", note: "About 83% of the computer questions in the TRE 1–3 papers. Start with number 1.", subjects: pick(importantOrder) },
     { key: "computer", title: "Other computer subjects", note: "In study order, after the most important ones.", subjects: [...pick(computerOrder), ...subjects.filter((subject) => !known.has(subject.slug))] },
-    { key: "gs", title: "General Studies", note: "For the GS paper.", subjects: pick(gsOrder) },
+    { key: "gs", title: "General Studies", note: "For the GS paper.", videosHref: "/practice/general-studies/videos", subjects: pick(gsOrder) },
   ].filter((group) => group.subjects.length > 0);
 }

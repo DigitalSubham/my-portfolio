@@ -10,8 +10,9 @@ import cppOop from "@/content/cpp-oop/videos.json";
 import dbms from "@/content/dbms/videos.json";
 import digitalLogic from "@/content/digital-logic/videos.json";
 import dsa from "@/content/dsa/videos.json";
+import generalStudies from "@/content/general-studies/videos.json";
 
-const courses = new Map<string, { title: string; sections: VideoSection[]; note?: string }>([
+const courses = new Map<string, { title: string; sections: VideoSection[]; note?: string; intro?: string; practiceHref?: string }>([
   ["computer-fundamentals", { title: "Computer Fundamentals", sections: computerFundamentals }],
   ["digital-logic", { title: "Digital Logic", sections: digitalLogic }],
   ["computer-organisation", { title: "Computer Organisation", sections: computerOrganisation, note: "Finish Digital Logic first." }],
@@ -19,6 +20,7 @@ const courses = new Map<string, { title: string; sections: VideoSection[]; note?
   ["dsa", { title: "Data Structures and Algorithms", sections: dsa }],
   ["dbms", { title: "DBMS", sections: dbms }],
   ["computer-networks", { title: "Computer Networks", sections: computerNetworks }],
+  ["general-studies", { title: "General Studies", sections: generalStudies, practiceHref: "/practice#gs-subjects", intro: "Use the General Science and Bihar History question banks for the other GS topics." }],
 ]);
 
 type Props = { params: Promise<{ subject: string }> };
@@ -48,11 +50,11 @@ export default async function SubjectVideos({ params }: Props) {
     <div className="mx-auto max-w-3xl">
       <nav aria-label={course.title} className="flex flex-wrap justify-between gap-3">
         <Link href="/practice" className={button}><ArrowLeft className="h-4 w-4" aria-hidden="true" />Practice subjects</Link>
-        <Link href={`/practice/${subject}`} prefetch={false} className={button}>Question bank<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link href={course.practiceHref ?? `/practice/${subject}`} prefetch={false} className={button}>Question bank<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </nav>
       <header className="mt-10">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{course.title} videos</h1>
-        <p className="mt-4 text-lg leading-8 text-gray-600 dark:text-gray-400">{count} videos in study order. {course.note} Gate Smashers comes first; other channels fill the topics it doesn&apos;t cover. Each link opens YouTube in a new tab.</p>
+        <p className="mt-4 text-lg leading-8 text-gray-600 dark:text-gray-400">{count} videos in study order. {course.note} {course.intro ?? "Gate Smashers comes first; other channels fill the topics it doesn't cover."} Each link opens YouTube in a new tab.</p>
       </header>
       <VideoList subject={subject} sections={course.sections} />
     </div>

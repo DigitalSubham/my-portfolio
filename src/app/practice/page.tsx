@@ -67,6 +67,7 @@ export default async function PracticePage() {
           <section key={group.key} className="mt-14" aria-labelledby={`${group.key}-subjects`}>
             <h2 id={`${group.key}-subjects`} className="text-3xl font-semibold tracking-tight text-gray-950 dark:text-white">{group.title}</h2>
             <p className="mt-2 text-gray-600 dark:text-gray-400">{group.note}</p>
+            {"videosHref" in group && <Link href={group.videosHref!} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 bg-white px-5 text-sm font-semibold dark:border-gray-700 dark:bg-gray-900">Watch GS videos <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
             <div className="mt-6 grid gap-6 md:grid-cols-2">
             {group.subjects.map((subject, index) => (
               <article
