@@ -1,0 +1,59 @@
+[
+  { "key": "history", "title": "History and types of computers", "videos": [
+    {"id": "Mefcns2mkwY", "title": "Introduction to the computer system", "channel": "Gate Smashers", "seconds": 727},
+    {"id": "w6yB_694opM", "title": "History of computers", "channel": "Gate Smashers", "seconds": 561},
+    {"id": "zzMm2PaVUpQ", "title": "Invention of the computer", "channel": "Vichitra 4u", "seconds": 795},
+    {"id": "EXPa-AGp5zY", "title": "Generations of computers", "channel": "My Computer Course", "seconds": 348},
+    {"id": "JgqtoxqYAKs", "title": "Analog, digital and hybrid computers", "channel": "Student Notes", "seconds": 377},
+    {"id": "D9YAznABOAg", "title": "Micro, mini, mainframe and supercomputers", "channel": "LEARN AND GROW", "seconds": 710}
+  ] },
+  { "key": "processor", "title": "Processor, buses and registers", "videos": [
+    {"id": "SsPp_CenDNE", "title": "CPU, ALU and control unit", "channel": "Learn Coding", "seconds": 246},
+    {"id": "SBh6dJMM6AI", "title": "Microprocessor and microcontroller", "channel": "Gate Smashers", "seconds": 404},
+    {"id": "j8NnE1YeSN0", "title": "Von Neumann architecture", "channel": "Gate Smashers", "seconds": 580},
+    {"id": "2mowjC3dCqk", "title": "CPU registers", "channel": "Gate Smashers", "seconds": 911},
+    {"id": "xBYhHC8_A6o", "title": "Address, data and control buses", "channel": "Gate Smashers", "seconds": 479},
+    {"id": "qac610sLsso", "title": "Instruction cycle", "channel": "CS Engineering Gyan", "seconds": 461}
+  ] },
+  { "key": "memory", "title": "Memory and storage", "videos": [
+    {"id": "vh8PSxhJiZ4", "title": "Memory units: bit to yottabyte", "channel": "Student Notes", "seconds": 315},
+    {"id": "rzVdTHLdC44", "title": "Primary, cache and secondary memory", "channel": "Gate Smashers", "seconds": 852},
+    {"id": "zwovvWfkuSg", "title": "Memory hierarchy", "channel": "Gate Smashers", "seconds": 452},
+    {"id": "qDc8ucAPao0", "title": "RAM and its types", "channel": "Gate Smashers", "seconds": 495},
+    {"id": "tX_jf7hA-lM", "title": "Types of ROM", "channel": "Tech Sikho", "seconds": 397},
+    {"id": "tRNIHqzNEvU", "title": "Magnetic tape, magnetic disk and optical disc", "channel": "Student Notes", "seconds": 873},
+    {"id": "sveZw_GG_cs", "title": "Hard disk architecture", "channel": "Gate Smashers", "seconds": 695}
+  ] },
+  { "key": "input-output", "title": "Input and output devices", "videos": [
+    {"id": "aQ2GEMrxywU", "title": "Input and output devices", "channel": "Study Point With KK", "seconds": 928},
+    {"id": "wKdfNAJM1mM", "title": "OCR, OMR, MICR and barcode", "channel": "T For Technical", "seconds": 374},
+    {"id": "deqQ5W_tBLE", "title": "Impact and non-impact printers", "channel": "Explore - The Knowledge Tv", "seconds": 625},
+    {"id": "UK8WKPHoxo8", "title": "Keyboard keys", "channel": "Kushal Gyan", "seconds": 383},
+    {"id": "lPied7jsfkQ", "title": "ASCII, ISCII and Unicode", "channel": "Gate Smashers", "seconds": 435},
+    {"id": "fkCDXw4NzX8", "title": "Computer ports", "channel": "Byte Sized Explainer", "seconds": 587, "english": true}
+  ] },
+  { "key": "software", "title": "Software and operating systems", "videos": [
+    {"id": "jPjimIJ-Mr8", "title": "Types of software", "channel": "Gate Smashers", "seconds": 638},
+    {"id": "ieSXY36oSKQ", "title": "Open source, proprietary, freeware and shareware", "channel": "TECH Queen", "seconds": 319},
+    {"id": "H40F9xBsSrU", "title": "Software piracy", "channel": "Learn to Know (Dr. Pawan Mishra)", "seconds": 401},
+    {"id": "WJ-UaAaumNA", "title": "Operating system and its functions", "channel": "Gate Smashers", "seconds": 1139},
+    {"id": "povNcHSasgs", "title": "Batch operating system", "channel": "Gate Smashers", "seconds": 432},
+    {"id": "YQZbIT9FcUk", "title": "Real-time, distributed, clustered and embedded OS", "channel": "Gate Smashers", "seconds": 495},
+    {"id": "wFvTossdD00", "title": "Booting", "channel": "Aman Jat", "seconds": 379}
+  ] },
+  { "key": "languages", "title": "Programming languages and translators", "videos": [
+    {"id": "TRCt9OpuHdY", "title": "Machine, assembly and high-level languages", "channel": "Zoom Education", "seconds": 572},
+    {"id": "Q9ygOwJIuvA", "title": "Assembler, compiler and interpreter", "channel": "DWIVEDI GUIDANCE", "seconds": 671},
+    {"id": "j7VU5A8ajSA", "title": "Linker and loader", "channel": "Gate Smashers", "seconds": 594},
+    {"id": "05Ufu2HpU8k", "title": "Programming languages and their creators", "channel": "Pankaj Panjwani", "seconds": 467},
+    {"id": "78tH6gH_rls", "title": "Flowchart symbols", "channel": "Dr. Kapil Govil", "seconds": 289}
+  ] },
+  { "key": "internet", "title": "Internet, security and abbreviations", "videos": [
+    {"id": "H7bDwI5nUl8", "title": "WWW, URL, client and server", "channel": "Technology Gyan", "seconds": 594},
+    {"id": "KqycWogup0U", "title": "Web browser", "channel": "Quick Support", "seconds": 539},
+    {"id": "eaVBvrhwbk0", "title": "Virus, worm, Trojan and other malware", "channel": "5 Minutes Engineering", "seconds": 548},
+    {"id": "fMVpOPiVmCU", "title": "Emerging technologies", "channel": "Gate Smashers", "seconds": 822},
+    {"id": "6Pfh5Z_kW7M", "title": "File extensions", "channel": "KeyPoints Education", "seconds": 1177},
+    {"id": "E3TpoIP4vkk", "title": "Computer abbreviations", "channel": "KeyPoints Education", "seconds": 1551}
+  ] }
+]

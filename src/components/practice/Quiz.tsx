@@ -115,6 +115,7 @@ function Home({ quiz, open, setOpen }: { quiz: QuizController; open: string | nu
   return <>
     <header className="top"><div className="brand"><span className="eyebrow">{quiz.subject.eyebrow}</span><h1>{quiz.subject.title}</h1><p className="muted">{bank.length} questions. {quiz.subject.description}</p></div><SaveControls quiz={quiz} /></header>
     {quiz.subject.notesHref && <nav className="actions" aria-label="Study views"><Link className="btn" href={quiz.subject.notesHref} prefetch={false} target={quiz.subject.notesHref.endsWith(".pdf") ? "_blank" : undefined}>{quiz.subject.notesLabel || "Read Hindi notes"}</Link><span className="chip">Practice questions</span></nav>}
+    {quiz.subject.videosHref && <nav className="actions" aria-label="Video lessons"><Link className="btn" href={quiz.subject.videosHref}>Watch videos</Link></nav>}
     {quiz.subject.formatNote && <aside className="tip">{quiz.subject.formatNote} <Link href={`${quiz.subject.notesHref}/sources`}>Source notes and corrections</Link></aside>}
     <section className="summary" aria-label="Your progress"><Stat value={all.done}>of {all.total} questions tried</Stat><Stat value={percent(all.acc)}>accuracy overall</Stat><Stat value={`${ready}/${topics.length}`}>topics ready (85%+ on last 50)</Stat><Stat value={all.wrong}>questions to redo</Stat></section>
     <section className="actions"><Button className="btn primary" action="setup" data-key="test" onClick={() => toggle("test")}>Timed test</Button>

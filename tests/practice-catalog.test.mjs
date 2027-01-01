@@ -48,10 +48,11 @@ test("generic imports preserve content and reject malformed or duplicate questio
   }
 });
 
-test("subjects split into Computer Science in study order and General Studies, and unknown ones stay visible", () => {
-  const groups = groupPracticeSubjects(["brand-new", "dbms", "history", "computer-fundamentals", "general-science"].map((slug) => ({ slug })));
+test("important subjects come first, then other computer subjects and General Studies, and unknown ones stay visible", () => {
+  const groups = groupPracticeSubjects(["brand-new", "java", "dsa", "dbms", "history", "computer-organisation", "general-science"].map((slug) => ({ slug })));
   assert.deepEqual(groups.map((group) => [group.key, group.subjects.map((subject) => subject.slug)]), [
-    ["computer", ["computer-fundamentals", "dbms", "brand-new"]],
+    ["important", ["dbms", "dsa"]],
+    ["computer", ["computer-organisation", "java", "brand-new"]],
     ["gs", ["general-science", "history"]],
   ]);
 });

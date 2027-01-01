@@ -4,7 +4,7 @@ export type PracticeTopic = { key: string; name: string; label: string; note?: s
 export type PracticeSubject = {
   slug: string; title: string; eyebrow: string; description: string;
   topics: PracticeTopic[]; notesHref?: string; formatNote?: string;
-  notesLabel?: string; optionsNote?: string; sourceNote?: string;
+  notesLabel?: string; videosHref?: string; optionsNote?: string; sourceNote?: string;
   questionCount?: number;
 };
 export type PracticeTopicRow = { subject: string; topic: string; count: number | string; position: number };
@@ -48,17 +48,17 @@ export function buildPracticeCatalog(rows: PracticeTopicRow[], legacy: readonly 
 }
 
 const gsOrder = ["general-science", "history"];
-const computerOrder = [
-  "computer-fundamentals", "digital-logic", "computer-organisation", "operating-system",
-  "c-language", "oops", "cpp-oop", "java", "dsa", "dbms", "computer-networks", "software-engineering",
-];
+// These six hold 256 of the 310 computer questions in the TRE 1-3 papers.
+const importantOrder = ["dbms", "digital-logic", "dsa", "cpp-oop", "computer-networks", "computer-fundamentals"];
+const computerOrder = ["computer-organisation", "operating-system", "c-language", "oops", "java", "software-engineering"];
 
-// Subjects missing from both lists appear at the end of Computer Science, so an import is never hidden.
+// Subjects missing from every list appear at the end of the other computer subjects, so an import is never hidden.
 export function groupPracticeSubjects(subjects: readonly PracticeSubject[]) {
   const pick = (order: string[]) => order.flatMap((slug) => subjects.filter((subject) => subject.slug === slug));
-  const known = new Set([...gsOrder, ...computerOrder]);
+  const known = new Set([...gsOrder, ...importantOrder, ...computerOrder]);
   return [
-    { key: "computer", title: "Computer Science", note: "In study order. Start with number 1.", subjects: [...pick(computerOrder), ...subjects.filter((subject) => !known.has(subject.slug))] },
+    { key: "important", title: "Most important", note: "About 83% of the computer questions in the TRE 1–3 papers. Start with number 1.", subjects: pick(importantOrder) },
+    { key: "computer", title: "Other computer subjects", note: "In study order, after the most important ones.", subjects: [...pick(computerOrder), ...subjects.filter((subject) => !known.has(subject.slug))] },
     { key: "gs", title: "General Studies", note: "For the GS paper.", subjects: pick(gsOrder) },
   ].filter((group) => group.subjects.length > 0);
 }

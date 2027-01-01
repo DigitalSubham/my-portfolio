@@ -9,7 +9,7 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   {
     slug: "dbms", title: "TRE DBMS Question Bank", eyebrow: "BPSC TRE · Computer Science · Database Management Systems",
     description: "Database fundamentals, SQL, normalization, transactions, indexing and more, including 45 past-paper questions.",
-    topics: dbmsTopics,
+    topics: dbmsTopics, videosHref: "/practice/dbms/videos",
     sourceNote: "Questions, answers and explanations are preserved from the supplied DBMS question bank. Past-paper labels follow that file; this is a practice resource, not an official answer key.",
   },
   {
@@ -23,7 +23,7 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   },
   {
     slug: "dsa", title: "TRE DSA Question Bank", eyebrow: "BPSC TRE 4.0 · Computer Science · Class 11–12",
-    description: "Questions from arrays to P vs NP, including the 52 DSA questions from TRE 1–3.", topics: dsaTopics,
+    description: "Questions from arrays to P vs NP, including the 52 DSA questions from TRE 1–3.", topics: dsaTopics, videosHref: "/practice/dsa/videos",
   },
   {
     slug: "history", title: "Bihar History & Indian National Movement", eyebrow: "BPSC · History · 24 chapters",
@@ -36,5 +36,30 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
     slug: "general-science", title: "General Science", eyebrow: "BPSC TRE · General Studies · Physics / Chemistry / Biology",
     description: "Physics, Chemistry, Biology and past-paper questions, with a 34-chapter notes book in simple English.",
     topics: [], notesHref: "/study/general-science/notes.pdf", notesLabel: "Read notes (PDF, 6 MB)",
+  },
+  {
+    slug: "digital-logic", title: "Digital Logic", eyebrow: "BPSC TRE · Computer Science · Digital Logic",
+    description: "Number systems, Boolean algebra, circuits and memory, with video lessons in study order.",
+    topics: [], videosHref: "/practice/digital-logic/videos",
+  },
+  {
+    slug: "computer-organisation", title: "Computer Organisation", eyebrow: "BPSC TRE · Computer Science · Computer Organisation",
+    description: "Instructions, control unit, memory, pipelining and input/output, with video lessons in study order.",
+    topics: [], videosHref: "/practice/computer-organisation/videos",
+  },
+  {
+    slug: "computer-fundamentals", title: "Computer Fundamentals", eyebrow: "BPSC TRE · Computer Science · Computer Fundamentals",
+    description: "History, hardware, memory, software and the internet, with video lessons in study order.",
+    topics: [], videosHref: "/practice/computer-fundamentals/videos",
+  },
+  {
+    slug: "cpp-oop", title: "C++ / OOP", eyebrow: "BPSC TRE · Computer Science · C++ and OOP",
+    description: "C++ basics, classes, inheritance, polymorphism, templates and files, with video lessons in study order.",
+    topics: [], videosHref: "/practice/cpp-oop/videos",
+  },
+  {
+    slug: "computer-networks", title: "Computer Networks", eyebrow: "BPSC TRE · Computer Science · Computer Networks",
+    description: "OSI layers, IP addressing, TCP/UDP, applications and security, with video lessons in study order.",
+    topics: [], videosHref: "/practice/computer-networks/videos",
   },
 ];
