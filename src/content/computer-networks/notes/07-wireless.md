@@ -1,6 +1,14 @@
 # Wireless & mobile networks
 
+**Our story.** The cables are done. Now Meena wants to use her tablet under the tree in the playground. No cable can go there. Imran puts an access point on the wall and the school goes wireless.
+
 ## Wi-Fi (IEEE 802.11)
+
+![2.4 GHz goes farther but is slower. 5 GHz is faster but shorter.](img/wifi-bands.svg)
+
+![Two access points joined by a wired LAN. Each one makes a BSS, and together they make an ESS.](img/bss-ess.svg)
+
+![With an access point it is infrastructure mode. Without it, it is ad hoc mode.](img/adhoc-infra.svg)
 
 A wireless LAN. Access method: **CSMA/CA**. Bands: **2.4 GHz, 5 GHz and 6 GHz** (free bands, no licence needed).
 
@@ -23,7 +31,21 @@ A wireless LAN. Access method: **CSMA/CA**. Bands: **2.4 GHz, 5 GHz and 6 GHz** 
 
 Wi-Fi security (WEP, WPA, WPA2, WPA3) is in the security topic.
 
+> Q: The Wi-Fi must reach the far playground. 2.4 GHz or 5 GHz?
+>
+> **2.4 GHz.** It goes farther.
+
+> Q: Two phones join directly without an access point. What is this mode?
+>
+> **Ad hoc (IBSS).**
+
+> Q: Which standard is Wi-Fi 6?
+>
+> **802.11ax.**
+
 ## Bluetooth
+
+![A piconet has one primary and up to seven secondaries. A scatternet joins two piconets with a shared device.](img/piconet.svg)
 
 Short range, low power, **2.4 GHz**. First standard: **IEEE 802.15.1**. Uses **frequency hopping (FHSS)**: 1,600 hops per second, so each slot = 1 ÷ 1,600 = **625 µs**.
 
@@ -48,7 +70,19 @@ BLE also works in **2.4 GHz** (40 channels). It saves battery in watches and sen
 
 > **Past paper (TRE 3):** Maximum data rate of **Bluetooth LE in version 5.0 = 2 Mbps**. Short-range, low-power PAN technology used in IoT = **Bluetooth**.
 
+> Q: How many devices can be active in one piconet?
+>
+> 1 + 7 = **8**.
+
+> Q: Why is one Bluetooth slot 625 µs?
+>
+> There are 1,600 hops in a second: 1 ÷ 1,600 = **625 µs**.
+
 ## Zigbee, NFC, infrared and others
+
+![From short to long range: NFC, Bluetooth, Zigbee, Wi-Fi, WiMAX.](img/wireless-range.svg)
+
+![One coordinator, two routers and four end devices.](img/zigbee-mesh.svg)
 
 | Technology | Facts |
 |---|---|
@@ -62,10 +96,32 @@ BLE also works in **2.4 GHz** (40 channels). It saves battery in watches and sen
 
 ### Sensor networks and IoT
 
+![Sensors pass data from one to another until it reaches the sink, and then the Internet.](img/sensor-sink.svg)
+
 - **Wireless sensor network (WSN):** many small, cheap, battery nodes. They send data hop by hop to a **sink** (base station).
 - **LPWAN** = long range (kilometres), very low power, few bytes: **LoRaWAN, NB-IoT, Sigfox**. Good for farms. Zigbee is **not** LPWAN, as its range is short.
 
+> Q: Meena taps her phone on a machine to pay. Which technology?
+>
+> **NFC.**
+
+> Q: 50 smart bulbs need very little power and low speed. Which technology?
+>
+> **Zigbee** (802.15.4).
+
+> Q: A farm sensor sends 10 bytes a day to a tower 5 km away. Zigbee or LoRaWAN?
+>
+> **LoRaWAN.** Zigbee has short range.
+
 ## Cellular networks
+
+**Problem:** there are only 840 channels, but lakhs of people want to talk. How is it possible?
+
+![Two groups of seven cells use the same seven sets of channels.](img/frequency-reuse.svg)
+
+![Phone to BTS to BSC to MSC to the telephone network.](img/call-path.svg)
+
+![Hard handoff breaks first and then connects. Soft handoff connects first and then breaks.](img/handoff.svg)
 
 The area is divided into **cells**. Each cell has a **base station**. Base stations connect to the **MSC (Mobile Switching Centre)**, which sets up calls, keeps billing records and joins to the telephone network. In GSM the base station is the **BTS** and its controller is the **BSC**.
 
@@ -77,6 +133,8 @@ The area is divided into **cells**. Each cell has a **base station**. Base stati
 
 ### Generations
 
+![Each generation adds something: voice, SMS, video call, all-IP and IoT.](img/generations.svg)
+
 | | Time | Technology | Access | Main use |
 |---|---|---|---|---|
 | **1G** | 1980s | **AMPS**, **analog** | FDMA | Voice only, **no SMS** |
@@ -87,12 +145,26 @@ The area is divided into **cells**. Each cell has a **base station**. Base stati
 | **4G** | 2009 | **LTE** | **OFDMA** | Fast, **all-IP** |
 | **5G** | 2019 | **NR** (New Radio) | OFDMA | Very fast, very low delay, IoT |
 
+> Q: In which generation did SMS start?
+>
+> **2G.**
+
+> Q: Which was the first digital generation?
+>
+> **2G.** 1G was analog.
+
 ### 2G and 2.5G
+
+![One carrier is divided into 8 time slots. Your call uses one of them.](img/gsm-slots.svg)
 
 - **GSM:** carrier of **200 kHz** with **8 time slots** (TDMA + FDMA). Uses a SIM.
 - **CDMA (IS-95):** all users share **1.25 MHz** at the same time with different codes.
 - **GPRS** is **packet-switched**, "always on". You pay for **data**, not for minutes.
 - **SMS** = 140 bytes = 1,120 bits → 1,120 ÷ 7 = **160 characters**. For Hindi (16-bit) it is 70.
+
+> Q: You write an SMS with 200 English letters. How many messages are needed?
+>
+> One SMS has 160, so **2**.
 
 ### 4G
 
@@ -100,7 +172,13 @@ The area is divided into **cells**. Each cell has a **base station**. Base stati
 - **VoLTE = Voice over LTE:** the call goes as IP packets.
 - Uses **OFDMA** for download, **SC-FDMA** for upload, and **MIMO** (many antennas).
 
+> Q: What is special about a VoLTE call?
+>
+> The voice goes as **IP packets**. There is no circuit switching.
+
 ### 5G
+
+![Three uses of 5G: eMBB for speed, URLLC for tiny delay and mMTC for many devices.](img/five-g.svg)
 
 | Use | Meaning |
 |---|---|
@@ -110,10 +188,30 @@ The area is divided into **cells**. Each cell has a **base station**. Base stati
 
 Bands: below 6 GHz, and **millimetre wave** (very fast, but short range and blocked by walls). So many **small cells** are needed. **Network slicing** makes many virtual networks on one 5G network.
 
+> Q: You talk in a moving train and the tower changes. What is this called?
+>
+> **Handoff** (handover).
+
+> Q: 420 channels with reuse factor 7. How many in each cell?
+>
+> 420 ÷ 7 = **60**.
+
+> Q: A doctor does an operation from another city through a robot. Which 5G use?
+>
+> **URLLC.**
+
+> Q: Why does 5G millimetre wave need many small cells?
+>
+> It has **short range** and walls block it.
+
 ## Wireless local loop and satellites
 
 - **WLL (Wireless Local Loop):** joins a home to the telephone exchange by **radio, not copper wire**.
 - **GPS = MEO**, **Starlink = LEO**, **DTH TV = GEO**.
+
+> Q: A village has no telephone wires. How can homes join the exchange?
+>
+> By **WLL**, that is, by radio.
 
 ## Quick revision
 

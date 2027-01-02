@@ -1,6 +1,10 @@
 # Network security & cryptography
 
+**Our story.** One morning the school website is closed, a strange e-mail asks Mr. Das for his password, and somebody has changed Amit's marks from 64 to 94. Imran must find out what happened and lock the doors.
+
 ## Security goals: CIA
+
+![Confidentiality, integrity and availability at the three corners of a triangle.](img/cia.svg)
 
 | Goal | Meaning | Broken by |
 |---|---|---|
@@ -16,7 +20,23 @@ Other services:
 
 > **Past paper (TRE 1):** **Full access rights for all users** breaks **integrity**, because anyone can change data.
 
+> Q: (1) Marks were changed. (2) Salary list was read by a student. (3) The website is closed. Which goal is broken in each?
+>
+> (1) **Integrity**, (2) **confidentiality**, (3) **availability**.
+
+> Q: Ravi says, "I never sent that mail," but he did. Which service stops this?
+>
+> **Non-repudiation.**
+
 ## Attacks
+
+![A passive thief only listens. An active thief changes Rs 100 to Rs 900.](img/passive-active.svg)
+
+![The thief sits between Ravi and the bank.](img/man-in-middle.svg)
+
+![Many infected computers fill the school website, and the real user cannot open it.](img/ddos.svg)
+
+![Many SYNs come but the last ACK never comes.](img/syn-flood.svg)
 
 | Passive attack | Active attack |
 |---|---|
@@ -50,7 +70,27 @@ A **sniffer** (Wireshark, tcpdump) captures packets. Normally a card accepts onl
 
 > **Past paper (TRE 2):** Sniffers can be prevented by a **switched network**.
 
+> Q: Somebody copies your packets but changes nothing. Passive or active?
+>
+> **Passive.**
+
+> Q: An old "pay Rs 500" message is sent again by a thief. Which attack?
+>
+> **Replay.**
+
+> Q: How do we stop SQL injection?
+>
+> With **parameterised queries**.
+
+> Q: In which mode does a card take every frame it sees?
+>
+> **Promiscuous mode.**
+
 ## Tricking people (social engineering)
+
+**Problem:** Mr. Das gets a mail: "Your account will close today! Click here." Should he click?
+
+![A fake mail with a strange address, a hurry and a request for the OTP.](img/phishing.svg)
 
 | Name | Meaning |
 |---|---|
@@ -64,7 +104,17 @@ A **sniffer** (Wireshark, tcpdump) captures packets. Normally a card accepts onl
 | **Tailgating** | Following someone through a locked door |
 | **Dumpster diving** | Searching the waste |
 
+> Q: A call comes: "I am from the bank, tell me your OTP." What is this attack?
+>
+> **Vishing** (voice).
+
+> Q: You type the right address but a fake site opens. What is it?
+>
+> **Pharming.**
+
 ## Malware
+
+![A virus joins a file, a worm goes by itself through the network, and a Trojan looks useful.](img/malware-types.svg)
 
 | Type | Meaning |
 |---|---|
@@ -88,7 +138,21 @@ Famous: **Creeper** (first, 1971), **Morris worm** (1988), **ILOVEYOU** (2000, a
 
 **Hackers:** **white hat** (ethical, with permission), **black hat** (criminal), **grey hat** (no permission, but not to harm).
 
+> Q: A "free game" secretly steals passwords but does not copy itself. What is it?
+>
+> A **Trojan horse**.
+
+> Q: All your files are locked and money is asked. What is it?
+>
+> **Ransomware.**
+
+> Q: A program deletes all files on 1 April. What is it?
+>
+> A **logic bomb**.
+
 ## Cryptography
+
+![HELLO becomes KHOOR with a key, and becomes HELLO again with a key.](img/encryption.svg)
 
 - **Plaintext** → **encryption** → **ciphertext** → **decryption** → plaintext.
 - **Cryptography** = making ciphers. **Cryptanalysis** = breaking them. **Cryptology** = both.
@@ -97,13 +161,33 @@ Famous: **Creeper** (first, 1971), **Morris worm** (1988), **ILOVEYOU** (2000, a
 
 ### Old ciphers
 
+![Each letter of ZEBRA goes 3 steps ahead: CHEUD.](img/caesar.svg)
+
+![SECURITY is written up and down and read row by row.](img/rail-fence.svg)
+
 | Cipher | Type | Example |
 |---|---|---|
 | **Caesar (key 3)** | **Substitution** (letter changes) | ZEBRA → **CHEUD** |
 | **Playfair, Vigenère** | Substitution | |
 | **Rail fence** | **Transposition** (place changes) | SECURITY → S C R T + E U I Y = **SCRTEUIY** |
 
+> Q: Encrypt CAT with Caesar, key 3.
+>
+> **FDW**
+
+> Q: Encrypt NETWORK with a rail fence of 2 rows.
+>
+> N T O K + E W R = **NTOKEWR**
+
 ### Symmetric and asymmetric
+
+**Problem:** Ravi and Meena want one secret key. But how can he send the key to her? If a thief sees the key, everything is open.
+
+![Symmetric has one key for both. Asymmetric has a public key and a private key.](img/two-key-types.svg)
+
+![Ravi locks with Meena's public key. Meena opens with her private key.](img/public-key-secret.svg)
+
+![Ravi signs with his private key. Everybody checks with his public key.](img/signature-keys.svg)
 
 | | Symmetric (secret key) | Asymmetric (public key) |
 |---|---|---|
@@ -124,7 +208,19 @@ The private key cannot be worked out from the public key.
 
 > **Past paper (TRE 1):** For a secret message, the private key that decrypts it is kept by the **receiver**.
 
+> Q: 10 people, one secret key for each pair. How many keys? And with key pairs?
+>
+> 10 × 9 ÷ 2 = **45**. With pairs: **20**.
+
+> Q: Meena wants to send a secret to Ravi. Which key does she use?
+>
+> **Ravi's public key.**
+
 ### DES and AES
+
+![DES has 56 bits, 3DES up to 168 and AES up to 256.](img/aes-des.svg)
+
+![ECB gives the same result for the same block. CBC gives a different result each time.](img/ecb-cbc.svg)
 
 | | Block | Key | Rounds |
 |---|---|---|---|
@@ -137,7 +233,17 @@ The private key cannot be worked out from the public key.
 - **Block cipher** works on blocks (DES, AES). **Stream cipher** works bit by bit or byte by byte (**RC4**). IDEA has a 128-bit key.
 - **Modes:** **ECB** gives the same output for the same block (weak). **CBC** mixes each block with the one before.
 
+> Q: AES with a 192-bit key. How many rounds?
+>
+> **12.**
+
+> Q: What is the block size of AES? And of DES?
+>
+> **128** and **64** bits.
+
 ### RSA
+
+![p = 7, q = 11, n = 77, φ = 60, e = 13, d = 37.](img/rsa-steps.svg)
 
 Safe because it is very hard to **factor a big number** into two primes.
 
@@ -154,7 +260,17 @@ Safe because it is very hard to **factor a big number** into two primes.
 
 **Example 3:** e = 3, n = 55, M = 8 → 512 mod 55 = **17**.
 
+> Q: p = 3, q = 11, e = 7. Find n, φ and d.
+>
+> n = **33**, φ = 2 × 10 = **20**. 7 × 3 = 21 = 20 + 1 → d = **3**.
+
+> Q: With the same key, encrypt M = 2.
+>
+> 2^7 = 128. 128 mod 33 = **29**.
+
 ### Diffie–Hellman
+
+![Alice and Bob send 8 and 5, and both calculate the same key, 4.](img/diffie-hellman.svg)
 
 Two people make the **same secret key** over an open line. The key itself is **never sent**. It is for **key exchange**, not for encrypting messages. It does **not check identity**, so a man in the middle is possible.
 
@@ -162,7 +278,19 @@ Two people make the **same secret key** over an open line. The key itself is **n
 
 **ECC** gives the same safety as RSA with a **much smaller key** (256-bit ECC ≈ 3072-bit RSA). Good for phones.
 
+> Q: Ravi hides a message inside a photo. Cryptography or steganography?
+>
+> **Steganography.**
+
+> Q: p = 7, g = 3, a = 2, b = 4. Find the shared key.
+>
+> A = 9 mod 7 = 2, B = 81 mod 7 = 4. Key = 4^2 mod 7 = **2**, and 2^4 mod 7 = **2**.
+
 ## Hash, MAC and digital signature
+
+![Fees 500 and Fees 600 give totally different digests.](img/hash.svg)
+
+![A certificate shows the owner, the public key and the signature of the CA.](img/certificate.svg)
 
 **Hash function:** makes a **fixed-size** digest from any message. **One way**: you cannot get the message back. No key. Two different messages should not give the same digest (**collision resistant**).
 
@@ -185,7 +313,23 @@ For both secrecy and signature: **sign with your own private key, encrypt with t
 
 **Digital certificate (X.509):** joins a **public key with its owner**, signed by a **CA (Certifying Authority)**. It **never** has the private key. In India, CAs get a licence from the **CCA (Controller of Certifying Authorities)**.
 
+> Q: Can we get the password back from its hash?
+>
+> **No.** A hash is one way.
+
+> Q: Does a digital signature hide the message?
+>
+> **No.** It gives authentication, integrity and non-repudiation, not secrecy.
+
+> Q: Which key is never inside a certificate?
+>
+> The **private** key.
+
 ## Authentication
+
+![You know: password. You have: phone. You are: finger.](img/two-factor.svg)
+
+![The user gets a TGT from the AS, a service ticket from the TGS, and shows it to the server.](img/kerberos.svg)
 
 | Factor | Example |
 |---|---|
@@ -196,6 +340,14 @@ For both secrecy and signature: **sign with your own private key, encrypt with t
 **Two-factor** = two **different** kinds. Password + PIN is not two-factor.
 
 **Kerberos:** login with tickets. **AS** checks you and gives a **TGT** → show it to the **TGS** → get a service ticket → show it to the server.
+
+> Q: ATM card + PIN. Is this two-factor?
+>
+> **Yes.** Card = have, PIN = know.
+
+> Q: Fingerprint + face. Is this two-factor?
+>
+> **No.** Both are "something you are".
 
 ## Security protocols
 
@@ -208,7 +360,11 @@ For both secrecy and signature: **sign with your own private key, encrypt with t
 
 **TLS handshake:** ClientHello → ServerHello → certificate → key exchange → encrypted data. The public key is used only to make a shared key. After that, fast symmetric encryption is used.
 
+![ClientHello, ServerHello with certificate, key exchange, and then locked data.](img/tls-handshake.svg)
+
 ### IPsec
+
+![Transport mode protects only the data. Tunnel mode protects the whole packet and adds a new IP header.](img/ipsec-modes.svg)
 
 | | AH | ESP |
 |---|---|---|
@@ -220,9 +376,23 @@ For both secrecy and signature: **sign with your own private key, encrypt with t
 | **Transport** | Only the data. Host to host |
 | **Tunnel** | The **whole packet**, with a new header. **Gateway to gateway (VPN)** |
 
+> Q: You need encryption. AH or ESP?
+>
+> **ESP.**
+
+> Q: Two offices are joined through the Internet. Which mode?
+>
+> **Tunnel** mode.
+
 ### VPN
 
+![An encrypted tunnel goes through the public Internet from Patna to Gaya.](img/vpn.svg)
+
 A safe tunnel through the Internet. **Site-to-site:** joins two offices. **Remote access:** joins one user. Protocols: **IPsec, L2TP, PPTP (old), OpenVPN, WireGuard**. SNMP is **not** a VPN protocol. L2TP has no encryption of its own.
+
+> Q: One teacher works from home and joins the school network. Which type of VPN?
+>
+> **Remote access.**
 
 ### Wi-Fi security
 
@@ -233,7 +403,23 @@ A safe tunnel through the Internet. **Site-to-site:** joins two offices. **Remot
 | **WPA2** | **AES (CCMP)** |
 | **WPA3** | AES + **SAE**, which stops offline password guessing |
 
+> Q: Why does TLS use both kinds of encryption?
+>
+> Public key to **share a key safely**, then symmetric because it is **fast**.
+
+> Q: Put from weak to strong: WPA2, WEP, WPA3, WPA.
+>
+> **WEP → WPA → WPA2 → WPA3.**
+
 ## Firewall
+
+**Problem:** the school has a gate and a guard. The guard has a list: who can come in and who cannot. What is the guard of a network?
+
+![The firewall lets outsiders go to the DMZ, but not to the LAN.](img/firewall-dmz.svg)
+
+![A forward proxy works for the users. A reverse proxy works for the servers.](img/two-proxies.svg)
+
+![IDS only warns. IPS stands in the path and stops the traffic.](img/ids-ips.svg)
 
 A **firewall** allows or blocks traffic by rules, between the inside network and the Internet.
 
@@ -256,6 +442,18 @@ It **cannot** stop an attack between two computers **inside** the LAN, or traffi
 
 **nmap SYN scan:** SYN + ACK = port **open**. RST = **closed**. No reply = **filtered**.
 
+> Q: A student's computer attacks another computer in the same lab. Can the firewall at the gate stop it?
+>
+> **No.** The traffic does not pass through it.
+
+> Q: ACL: 1. deny 10.0.0.5, 2. permit all. What happens to 10.0.0.5?
+>
+> It is **denied**. The first match is used.
+
+> Q: Where should the school web server be: LAN or DMZ?
+>
+> **DMZ.**
+
 ## Cyber crime and law
 
 - **Cyber stalking** = following and threatening someone online again and again. **Cyber bullying, identity theft** are others.
@@ -275,6 +473,14 @@ It **cannot** stop an attack between two computers **inside** the LAN, or traffi
 | **67** | Obscene material |
 
 **CERT-In** handles cyber incidents in India.
+
+> Q: Somebody uses your password and name. Which section of the IT Act?
+>
+> **66C** (identity theft).
+
+> Q: A bank officer asks for your OTP on the phone. What do you do?
+>
+> **Never tell it.** Report at **1930**.
 
 ## Quick revision
 

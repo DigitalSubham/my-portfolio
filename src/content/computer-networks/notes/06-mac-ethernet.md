@@ -1,8 +1,12 @@
 # MAC protocols, Ethernet & LAN
 
+**Our story.** Imran asks a question, and the whole class answers together. Nobody can hear anything. So the class needs a rule: raise your hand, or wait for your turn. Computers on one shared line have the same problem.
+
 When many devices share one line, **MAC (Media Access Control)** decides who sends.
 
 ## Three groups
+
+![Random access, controlled access and channelization, with their protocols.](img/mac-groups.svg)
 
 | Group | Protocols | Idea |
 |---|---|---|
@@ -10,7 +14,21 @@ When many devices share one line, **MAC (Media Access Control)** decides who sen
 | **Controlled access** | Reservation, polling, token passing | A station sends only when allowed. No collision |
 | **Channelization** | FDMA, TDMA, CDMA | The channel is divided |
 
+> Q: In which group can collisions happen?
+>
+> **Random access.**
+
+> Q: Token passing is in which group?
+>
+> **Controlled access.**
+
 ## ALOHA
+
+**Problem:** two people start to speak at any time they want. How often do they disturb each other?
+
+![In pure ALOHA a frame can be hit by the one before and the one after. In slotted ALOHA only by a frame in the same slot.](img/aloha-vulnerable.svg)
+
+![Slotted ALOHA reaches 36.8% at G = 1. Pure ALOHA reaches 18.4% at G = 0.5.](img/aloha-curve.svg)
 
 Made at the **University of Hawaii** (Norman Abramson) to join islands by radio.
 
@@ -27,7 +45,19 @@ Tfr = time to send one frame. G = average number of frames tried in one frame ti
 
 **Example:** slotted, G = 2 → S = 2 × e^(−2) ≈ **27.1%**.
 
+> Q: Frames of 200 bits at 200 kbps. Find the vulnerable time in pure and in slotted ALOHA.
+>
+> Tfr = 1 ms. Pure = **2 ms**, slotted = **1 ms**.
+
+> Q: In slotted ALOHA, when may a station send?
+>
+> Only at the **start of a slot**.
+
 ## CSMA: listen before sending
+
+![A has started, but its signal has not reached B. B hears silence and also sends.](img/csma-collision.svg)
+
+![1-persistent sends at once, non-persistent waits a random time, and p-persistent sends with a chance p.](img/persistence.svg)
 
 A station checks if the line is free (**carrier sense**). Collisions can **still** happen, because of **propagation delay**: another station's signal may not have reached yet.
 
@@ -38,6 +68,10 @@ A station checks if the line is free (**carrier sense**). Collisions can **still
 | **p-persistent** | Sends with **probability p**, waits for the next slot with 1 − p |
 
 ### CSMA/CD (collision detection): wired Ethernet
+
+![Listen, send, and if a collision comes: stop, jam, wait a random time and listen again.](img/csma-cd-flow.svg)
+
+![The frame needs 5 microseconds to go and the collision news needs 5 more to come back.](img/min-frame.svg)
 
 1. Listen. If free, send and **keep listening**.
 2. If a collision is found, **stop**, send a short **jam signal**.
@@ -51,7 +85,21 @@ A station checks if the line is free (**carrier sense**). Collisions can **still
 
 **Example:** 100 Mbps, 1 km, 2 × 10^8 m/s → Tp = 5 µs. Frame = 10 µs × 100 Mbps = **1,000 bits = 125 bytes**.
 
+> Q: After 3 collisions, K is chosen from which numbers?
+>
+> **0 to 7** (2^3 − 1).
+
+> Q: 10 Mbps, Tp = 20 µs. Find the minimum frame size.
+>
+> 2 × 20 µs × 10 Mbps = **400 bits = 50 bytes**.
+
 ### CSMA/CA (collision avoidance): Wi-Fi
+
+![A and C are too far to hear each other. Their signals hit at B.](img/hidden-station.svg)
+
+![A sends RTS, B sends CTS to all, C keeps quiet, then data and ACK go.](img/rts-cts.svg)
+
+![B sends to A. C hears it and keeps quiet, although it could send to D.](img/exposed-station.svg)
 
 Wi-Fi cannot detect collisions well, so it **avoids** them in three ways:
 
@@ -63,7 +111,21 @@ Wi-Fi cannot detect collisions well, so it **avoids** them in three ways:
 
 **Exposed station problem:** a station stays quiet although it could send safely.
 
+> Q: Every station listens first. Why can collisions still happen?
+>
+> Because of **propagation delay**. The signal needs time to reach.
+
+> Q: Which problem makes a collision, and which one only wastes time?
+>
+> Hidden = **collision**. Exposed = **wasted time**.
+
+> Q: What does NAV do?
+>
+> It is a **timer**. It tells a station how long to stay quiet.
+
 ## Controlled access
+
+![On the left, the primary asks each station. On the right, a token moves in a ring.](img/token-poll.svg)
 
 | Method | How |
 |---|---|
@@ -71,7 +133,17 @@ Wi-Fi cannot detect collisions well, so it **avoids** them in three ways:
 | **Polling** | A **primary** controls all. **Poll** = "Do you have data?" (primary wants to **receive**). **Select** = "Get ready, I have data for you" (primary wants to **send**) |
 | **Token passing** | A special frame, the **token**, moves around. Only its holder can send |
 
+> Q: The teacher calls each roll number: "Do you have a question?" Which method is like this?
+>
+> **Polling.**
+
+> Q: The primary wants to send data to a station. Poll or select?
+>
+> **Select.**
+
 ## Channelization
+
+![FDMA gives a frequency, TDMA gives a time, CDMA gives a code.](img/fdma-tdma-cdma.svg)
 
 | | Divides | Needs | Used in |
 |---|---|---|---|
@@ -79,11 +151,17 @@ Wi-Fi cannot detect collisions well, so it **avoids** them in three ways:
 | **TDMA** | Time | Synchronisation, guard times | GSM (2G) |
 | **CDMA** | Code: all send together | Orthogonal codes | IS-95, 3G |
 
+> Q: In a hall, many pairs talk together, but each pair uses its own language. Which method is like this?
+>
+> **CDMA.** All speak together with different codes.
+
 ## Ethernet (IEEE 802.3)
 
 Made at **Xerox PARC** by **Robert Metcalfe** and David Boggs in 1973. **DIX** = **D**EC, **I**ntel, **X**erox.
 
 ### Frame
+
+![Preamble 7, SFD 1, destination 6, source 6, type 2, data 46 to 1,500 and CRC 4 bytes.](img/ethernet-frame.svg)
 
 | Field | Bytes |
 |---|---|
@@ -100,7 +178,21 @@ Made at **Xerox PARC** by **Robert Metcalfe** and David Boggs in 1973. **DIX** =
 - The **source** address is always **unicast**. It can never be broadcast or multicast.
 - Ethernet is connectionless and gives no acknowledgment.
 
+> Q: The data has only 20 bytes. How much padding?
+>
+> 46 − 20 = **26 bytes**.
+
+> Q: The data is 1,000 bytes. Find the frame size.
+>
+> 14 + 1,000 + 4 = **1,018 bytes**.
+
+> Q: Can FF:FF:FF:FF:FF:FF be a source address?
+>
+> **No.** The source is always unicast.
+
 ### Names of Ethernet
+
+![10 means 10 Mbps, Base means baseband and 5 means 500 metres.](img/tenbase5.svg)
 
 **10Base5:** 10 = speed in Mbps, Base = **baseband**, 5 = about **500 m**.
 
@@ -118,7 +210,21 @@ Made at **Xerox PARC** by **Robert Metcalfe** and David Boggs in 1973. **DIX** =
 
 With a **switch and full-duplex** links, there are **no collisions**, so CSMA/CD is **not used**. 10 Gigabit Ethernet is full-duplex only.
 
+> Q: What does DIX stand for?
+>
+> **DEC, Intel, Xerox.**
+
+> Q: What does T mean in 100Base-TX?
+>
+> **Twisted pair.**
+
+> Q: Which has longer cable: 10Base5 or 10Base2?
+>
+> **10Base5** (500 m). 10Base2 has 185 m.
+
 ## Token Ring and FDDI
+
+![Two rings in opposite directions. If one breaks, the other works.](img/token-fddi.svg)
 
 | | Token Ring | FDDI |
 |---|---|---|
@@ -128,6 +234,10 @@ With a **switch and full-duplex** links, there are **no collisions**, so CSMA/CD
 | Coding | Differential Manchester | 4B/5B with NRZ-I |
 
 **Token Bus** is IEEE 802.4.
+
+> Q: Why does FDDI have two rings?
+>
+> If one breaks, the **other** keeps the network working.
 
 ## IEEE 802 standards
 
@@ -144,7 +254,15 @@ With a **switch and full-duplex** links, there are **no collisions**, so CSMA/CD
 | **802.15** | PAN (Bluetooth, Zigbee) |
 | **802.16** | **WiMAX** |
 
+> Q: Match: 802.3, 802.5, 802.11, 802.15.
+>
+> **Ethernet, Token Ring, Wi-Fi, PAN (Bluetooth).**
+
 ## Switch learning
+
+**Problem:** a new switch comes out of the box. It knows nobody. How does it learn who sits where?
+
+![A, B, C and D are on ports 1, 2, 3 and 4 of a switch.](img/switch-learning.svg)
 
 A switch learns the **source** MAC address, **never the destination**.
 
@@ -158,19 +276,41 @@ A switch learns the **source** MAC address, **never the destination**.
 | A → D | Nothing new | D not known → **flood** |
 | D → B | D = 4 | Send to port 2 |
 
+> Q: The table is empty. D sends to A. What does the switch learn, and what does it do?
+>
+> It learns **D = port 4**. It does not know A, so it **floods**.
+
 ## Spanning Tree Protocol (STP)
+
+![Three switches in a loop make a storm. STP blocks one port and the loop is gone.](img/spanning-tree.svg)
 
 Two switches joined by two cables make a **loop**. Broadcasts then go round for ever (**broadcast storm**). STP **blocks** some ports by software, so no loop remains. Cables are not removed. If the main link fails, the blocked port opens.
 
 The switch with the **lowest bridge ID** becomes the **root bridge**.
 
+> Q: Bridge IDs are 30, 10 and 20. Which one is the root bridge?
+>
+> The one with ID **10** (the lowest).
+
 ## VLAN
+
+**Problem:** staff and students are on the same switch. How can Imran keep them apart without buying a new one?
+
+![One switch is divided into VLAN 10 for staff and VLAN 20 for students.](img/vlan.svg)
 
 A **VLAN** divides one switch into separate logical LANs. Each VLAN is a **separate broadcast domain**.
 
 - Two VLANs need a **router or Layer-3 switch** to talk, even on the same switch. One router with one trunk link for all VLANs is called **router-on-a-stick**.
 - **Access port** = one VLAN (for a computer). **Trunk port** = many VLANs (switch to switch).
 - **802.1Q tag** = 4 bytes. VLAN number = 12 bits → 4,096 values. Usable = **4,094** (1 to 4094).
+
+> Q: One switch has 3 VLANs. How many broadcast domains?
+>
+> **3.**
+
+> Q: The link between two switches carries 5 VLANs. Access or trunk port?
+>
+> **Trunk.**
 
 ## Quick revision
 

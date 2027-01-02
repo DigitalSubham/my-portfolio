@@ -1,5 +1,7 @@
 # Network layer, IPv6 & routing
 
+**Our story.** Meena sends a photo from Patna to her uncle in Chennai. Between them are many routers and many roads. Nobody has the full map in hand, and still the photo arrives. This topic shows how.
+
 The **network layer** carries packets from the **source host to the destination host**, across many networks.
 
 | Word | Meaning |
@@ -7,9 +9,19 @@ The **network layer** carries packets from the **source host to the destination 
 | **Forwarding** | Moving a packet from the input to the right output **inside one router**. Data plane |
 | **Routing** | Finding the **full path** through the network. Control plane (OSPF, RIP, BGP) |
 
+![Routing plans the path A, B, D. Forwarding moves a packet from one side of a router to the right exit.](img/forwarding-routing.svg)
+
+> Q: A router reads a packet and sends it out on port 3. Is it routing or forwarding?
+>
+> **Forwarding.** It is one step inside one router.
+
 ## IP service
 
 IP is **connectionless** and **best-effort**. It does **not** promise delivery, order, or no duplicates. Each datagram travels alone, so they may take different paths and arrive out of order. TCP repairs this.
+
+> Q: IP loses a packet. Who sends it again?
+>
+> **TCP** (not IP). With UDP, the program must do it, or nobody does.
 
 ## IPv4 header
 
@@ -30,6 +42,10 @@ Size **20 to 60 bytes** (20 fixed + up to 40 options).
 | Source, destination address | 32 each | |
 | Options | 0–40 bytes | Rare |
 
+![Six rows of 32 bits: version to total length, identification to offset, TTL to checksum, source, destination, options.](img/ipv4-header.svg)
+
+![TTL goes 3, 2, 1, 0. At 0 the packet is dropped and an ICMP message goes back.](img/ttl.svg)
+
 There is **no port number** here (that is TCP/UDP) and **no flow label** (that is IPv6).
 
 **Examples**
@@ -40,7 +56,23 @@ There is **no port number** here (that is TCP/UDP) and **no flow label** (that i
 
 When TTL becomes 0, the router drops the packet and sends **ICMP Time Exceeded** to the sender. TTL stops packets from going round for ever.
 
+> Q: HLEN = 6. Find the header size and the options.
+>
+> 6 × 4 = **24 bytes**. Options = **4 bytes**.
+
+> Q: The protocol field is 17. Who gets the data?
+>
+> **UDP.**
+
+> Q: TTL is 5 and there are 7 routers on the way. What happens?
+>
+> The **5th router** makes it 0, drops the packet and sends **Time Exceeded**.
+
 ## Fragmentation
+
+**Problem:** a big cupboard does not go through the door. You open it into parts, and join them inside. Packets do the same.
+
+![3,980 bytes are cut into three parts with offsets 0, 185 and 370.](img/fragmentation.svg)
 
 **MTU** = the largest packet a link can carry. Ethernet = **1,500 bytes**. A bigger packet is cut into fragments.
 
@@ -59,7 +91,21 @@ When TTL becomes 0, the router drops the packet and sends **ICMP Time Exceeded**
 
 If **DF = 1** and the packet is too big, the router drops it and sends an ICMP error.
 
+> Q: Offset = 200 and MF = 1. Is it the first, a middle or the last fragment? What is its first byte?
+>
+> A **middle** one. First byte = 200 × 8 = **1600**.
+
+> Q: Total 2,000 bytes with header 20, MTU 1,500. How many fragments, and what is the offset of the second?
+>
+> Data = 1,980 = 1,480 + 500 → **2**. Offset = 1,480 ÷ 8 = **185**.
+
+> Q: Who joins the fragments?
+>
+> Only the **destination**.
+
 ## ICMP
+
+![TTL 1 reaches router 1, TTL 2 reaches router 2, TTL 3 reaches the server.](img/traceroute.svg)
 
 **Internet Control Message Protocol** reports errors and answers queries. It goes inside an IP packet.
 
@@ -76,7 +122,13 @@ If **DF = 1** and the packet is too big, the router drops it and sends an ICMP e
 - **ping** uses echo request and reply. Reply TTL 118 with start 128 → 10 routers on the way back. Ping fails but the website opens → a **firewall blocks ICMP**.
 - **traceroute** sends probes with TTL 1, 2, 3… Each router that drops a probe sends **Time Exceeded**, so we learn its address. Linux uses UDP probes, and the destination answers **port unreachable**. Windows tracert uses ICMP echo.
 
+> Q: Which ICMP message comes when TTL becomes 0? And when the host cannot be reached?
+>
+> **Time Exceeded (11)** and **Destination Unreachable (3)**.
+
 ## Ways of delivery
+
+![Unicast to one, multicast to a group, broadcast to all, anycast to the nearest.](img/delivery-ways.svg)
 
 | Type | To |
 |---|---|
@@ -88,13 +140,25 @@ If **DF = 1** and the packet is too big, the router drops it and sends an ICMP e
 - **IGMP:** hosts tell their **local router** which multicast groups they want.
 - **PIM dense mode:** sends everywhere, then cuts unwanted branches. **PIM sparse mode:** sends only where asked (uses a meeting point). Older multicast routing: **DVMRP** (distance vector) and **MOSPF** (link state).
 
+> Q: One message goes only to those who joined the "cricket" group. Which type?
+>
+> **Multicast.**
+
+> Q: A DNS root server has many copies with one address, and you reach the nearest. Which type?
+>
+> **Anycast.**
+
 ## IPv6
+
+**Problem:** 4.3 billion IPv4 addresses are not enough for the phones, watches and bulbs of the whole world. What now?
 
 **128 bits**, written as **8 groups of 4 hex digits** (32 hex digits) with colons. Total 2^128 ≈ 3.4 × 10^38 addresses.
 
 > **Past paper (TRE 1):** Options were 32, 64 and 256 bits. The right size is **128 bits**, so the answer was **None of the above**.
 
 ### Short form
+
+![First drop the front zeros, then change the zero groups to two colons.](img/ipv6-short.svg)
 
 1. Remove zeros at the **front** of a group: `0DB8` → `DB8`.
 2. Replace **one** run of zero groups by `::`. Use it **only once**.
@@ -103,7 +167,17 @@ If **DF = 1** and the packet is too big, the router drops it and sends an ICMP e
 
 **To expand**, count the groups: `2001:DB8:0:56::A:1` has 6 groups, so `::` = 2 zero groups.
 
+> Q: Make short: `FE80:0000:0000:0000:0001:0000:0000:0005`
+>
+> **FE80::1:0:0:5**. Use `::` only once, for the longer run.
+
+> Q: Is `2001::5::1` right?
+>
+> **No.** `::` can come only once.
+
 ### Types of IPv6 address
+
+![FFFE is put in the middle of the MAC address and the 7th bit is flipped.](img/ipv6-eui64.svg)
 
 | Type | Prefix |
 |---|---|
@@ -118,7 +192,13 @@ If **DF = 1** and the packet is too big, the router drops it and sends an ICMP e
 
 **Modified EUI-64** makes the last 64 bits from the MAC: put **FFFE** in the middle and flip the 7th bit. `00:1A:2B:3C:4D:5E` → `021A:2BFF:FE3C:4D5E`.
 
+> Q: Which type: FE80::1, FF02::1, ::1?
+>
+> **Link-local, multicast, loopback.**
+
 ### IPv6 header
+
+![Version, traffic class, flow label, payload length, next header, hop limit, source, destination.](img/ipv6-header.svg)
 
 Fixed **40 bytes**, 8 fields: version, traffic class, **flow label**, payload length, next header, **hop limit**, source, destination.
 
@@ -126,6 +206,14 @@ Fixed **40 bytes**, 8 fields: version, traffic class, **flow label**, payload le
 - **Flow label** (20 bits) marks packets of one flow, such as a video call.
 - **Next header** tells what comes next: TCP, UDP or an **extension header** (used in place of options).
 - **Payload length** does not count the 40-byte header. Payload 1,200 → packet = **1,240 bytes**.
+
+> Q: The payload length is 500. Find the packet size.
+>
+> 500 + 40 = **540 bytes**.
+
+> Q: Which IPv6 field does the work of TTL?
+>
+> **Hop limit.**
 
 ### IPv4 vs IPv6
 
@@ -144,7 +232,13 @@ Fixed **40 bytes**, 8 fields: version, traffic class, **flow label**, payload le
 
 Both work at the **network layer**. IPv6 is good for IoT because every device can have its own address.
 
+> Q: IPv6 has no ARP. What does this work?
+>
+> **Neighbor Discovery** (ICMPv6).
+
 ### Moving from IPv4 to IPv6
+
+![Dual stack knows both. Tunneling puts IPv6 inside IPv4. Translation changes IPv6 into IPv4.](img/ipv6-moving.svg)
 
 | Method | When |
 |---|---|
@@ -158,11 +252,25 @@ Both work at the **network layer**. IPv6 is good for IoT because every device ca
 
 > **Past paper (TRE 1):** "The IPv6 flow label is **considered**" is **not** a step. It is **ignored**.
 
+> Q: How many times longer is an IPv6 address than an IPv4 address?
+>
+> 128 ÷ 32 = **4 times**.
+
+> Q: Two IPv6 offices are joined only by the IPv4 Internet. Which method?
+>
+> **Tunneling.**
+
+> Q: Change `::FFFF:0A00:0005` to IPv4.
+>
+> 0A = 10, 00 = 0, 00 = 0, 05 = 5 → **10.0.0.5**.
+
 ## Routing table
 
 **Longest prefix match:** if many entries match, the router uses the **longest prefix** (most exact). `0.0.0.0/0` is the **default route**, used when nothing else matches.
 
 **Example:** entries 192.168.0.0/16, **192.168.4.0/22**, 192.168.5.0/24. For 192.168.6.9, /16 and /22 match (4.0–7.255). /24 does not. So **/22** is used.
+
+![For 192.168.6.9, the /16 and /22 match. The /22 is longer, so it wins.](img/longest-prefix.svg)
 
 | Static routing | Dynamic routing |
 |---|---|
@@ -173,7 +281,19 @@ Both work at the **network layer**. IPv6 is good for IoT because every device ca
 
 A network with **one exit** (stub network) needs only a static **default route**.
 
+> Q: Entries: 10.0.0.0/8, 10.1.0.0/16, 0.0.0.0/0. Which one is used for 10.1.5.5? And for 8.8.8.8?
+>
+> 10.1.5.5 → **/16**. 8.8.8.8 → **0.0.0.0/0** (default).
+
 ## Routing algorithms
+
+**Problem:** you ask for the way. One man tells only what his neighbour told him. Another shows you the full map. These are the two kinds of routing.
+
+![Distance vector tells its whole table to neighbours. Link state tells its own links to everybody.](img/dv-ls.svg)
+
+![X reaches P through A with cost 7, through B with 9 and through C with 8.](img/distance-vector.svg)
+
+![The link to C is broken. A and B keep raising the distance: 2, 3, 4, 5 … 16.](img/count-to-infinity.svg)
 
 | | Distance vector | Link state |
 |---|---|---|
@@ -194,7 +314,19 @@ A network with **one exit** (stub network) needs only a static **default route**
 
 **Others:** **flooding** (send on every line except the one it came from; needs a hop count to stop) and **hierarchical routing** (divide into regions, smaller tables).
 
+> Q: X has neighbours A (cost 1) and B (cost 5). To P: A says 9, B says 2. Find the best path.
+>
+> A: 1 + 9 = 10. B: 5 + 2 = 7 → **7 through B**.
+
+> Q: Which algorithm does link state use?
+>
+> **Dijkstra.**
+
 ## Routing protocols
+
+![RIP takes three slow links. OSPF takes four fast links.](img/rip-ospf-path.svg)
+
+![RIP and OSPF work inside an AS. BGP works between two AS.](img/as-igp-egp.svg)
 
 | | RIP | OSPF | EIGRP | BGP |
 |---|---|---|---|---|
@@ -211,13 +343,33 @@ A network with **one exit** (stub network) needs only a static **default route**
 - **BGP:** eBGP between different AS, iBGP inside the same AS. Stops loops by **rejecting a route that has its own AS number**.
 - **Administrative distance** (Cisco, smaller is trusted more): connected 0, static 1, EIGRP 90, OSPF 110, RIP 120.
 
+> Q: A network is 16 hops away. Can RIP reach it?
+>
+> **No.** The maximum is 15.
+
+> Q: Which protocol joins two different Internet companies?
+>
+> **BGP.**
+
+> Q: A router knows the same route from OSPF and from RIP. Which one does it use (Cisco)?
+>
+> **OSPF** (110 is smaller than 120).
+
 ## Congestion and other ideas
+
+![The home agent sends the packets through a tunnel to the moved phone.](img/mobile-ip.svg)
+
+![One controller decides. The switches only move packets.](img/sdn.svg)
 
 - **Choke packet:** the crowded router tells the **source** directly to slow down. **Back-pressure:** each router tells the one before it.
 - **Leaky bucket** and **token bucket** are in the transport topic.
 - **Mobile IP:** the **home agent** catches packets for the moved host and tunnels them to its **care-of address** in the foreign network.
 - **MPLS:** forwards by short **labels**, not by IP lookup.
 - **SDN:** separates the **control plane** (a central controller) from the **data plane** (switches). They talk by **OpenFlow**.
+
+> Q: In SDN, where is the brain?
+>
+> In the **controller** (control plane).
 
 ## Quick revision
 

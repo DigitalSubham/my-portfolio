@@ -1,6 +1,10 @@
 # Internet, web & network tools
 
+**Our story.** The lab works. Now Imran joins it to the outside world. Ravi types the name of a website and a page opens in one second. What happened in that second? And when it does not open, how do we find the fault?
+
 ## The Internet
+
+![Tier-1 ISPs are joined together. Below them are regional ISPs, and then local ISPs.](img/isp-tiers.svg)
 
 The Internet is a **network of networks**. It uses **TCP/IP**. **No single organisation owns or controls it.**
 
@@ -9,6 +13,10 @@ The Internet is a **network of networks**. It uses **TCP/IP**. **No single organ
 - **IXP** (Internet Exchange Point) = a place where many ISPs join and exchange traffic directly.
 
 ### Ways to connect
+
+![Two B channels of 64 kbps and one D channel of 16 kbps make 144 kbps.](img/isdn-bri.svg)
+
+![In ADSL the download arrow is thick and the upload arrow is thin.](img/adsl-split.svg)
 
 | Type | Facts |
 |---|---|
@@ -20,7 +28,25 @@ The Internet is a **network of networks**. It uses **TCP/IP**. **No single organ
 | **Satellite (GEO)** | For far places, but **high delay** |
 | **Mobile, Wi-Fi** | Wireless |
 
+> Q: Who is the owner of the Internet?
+>
+> **Nobody.** It is a network of networks.
+
+> Q: You download many films but upload little. Why does ADSL suit you?
+>
+> Its **download is faster** than its upload.
+
+> Q: What does the D channel of ISDN carry?
+>
+> **Signals** (control), at 16 kbps.
+
 ## World Wide Web
+
+**Problem:** Ravi says, "The Internet is not working," but his e-mail app still gets mail. So what is not working? Only the **web**.
+
+![The web, e-mail, FTP and VoIP are all services on the Internet.](img/internet-services.svg)
+
+![Three pages joined by links.](img/hyperlinks.svg)
 
 The **Internet** is the network. The **WWW** is **one service** on it: pages joined by **hyperlinks** and fetched by **HTTP**. E-mail and file transfer work without the web. Made by **Tim Berners-Lee** at CERN.
 
@@ -35,6 +61,10 @@ The **Internet** is the network. The **WWW** is **one service** on it: pages joi
 
 ### Static and dynamic pages
 
+![A static file is the same for all. A dynamic page is made from the database for each user.](img/static-dynamic.svg)
+
+![JavaScript checks 10 digits in the browser. PHP checks the database on the server.](img/client-server-script.svg)
+
 | Static | Dynamic |
 |---|---|
 | Fixed file, **same for everyone** | Made when asked, can be **different for each user** |
@@ -43,7 +73,27 @@ The **Internet** is the network. The **WWW** is **one service** on it: pages joi
 - **Client-side script** runs in the **browser** (JavaScript). Example: checking that a mobile number has 10 digits.
 - **Server-side script** runs on the **server** (PHP). Example: checking if the number is already in the database.
 
+> Q: Is e-mail a part of the WWW?
+>
+> **No.** It is a separate service on the Internet.
+
+> Q: You can write comments on a site. Web 1.0 or Web 2.0?
+>
+> **Web 2.0** (read and write).
+
+> Q: Your result page shows your own marks. Static or dynamic?
+>
+> **Dynamic.**
+
+> Q: "Password must have 8 letters" appears at once, without loading. Client side or server side?
+>
+> **Client side** (JavaScript).
+
 ## URL
+
+![https is the scheme, then host, port, path, query and fragment.](img/url-parts.svg)
+
+![URL and URN are both inside URI.](img/uri-venn.svg)
 
 **URL** = address of a resource.
 
@@ -62,7 +112,17 @@ The **Internet** is the network. The **WWW** is **one service** on it: pages joi
 
 **Relative URL:** `..` means go up one folder. From `/docs/guide/intro.html`, the link `../images/logo.png` opens `/docs/images/logo.png`.
 
+> Q: `http://school.in/marks?roll=5#maths`. What is the port, and what is the query?
+>
+> Port = **80** (default for HTTP). Query = **roll=5**.
+
+> Q: From `/a/b/c.html`, where does `../d.html` go?
+>
+> **/a/d.html**
+
 ## Domain names
+
+![www, cse, college, ac, in. Read from right to left, "in" is the top level.](img/domain-levels.svg)
 
 Read from **right to left**. In `www.cse.college.ac.in`, the **top-level domain (TLD)** is **in**.
 
@@ -76,7 +136,19 @@ Read from **right to left**. In `www.cse.college.ac.in`, the **top-level domain 
 - **ICANN** manages domain names and IP numbers for the world.
 - A domain name is **rented** for a period, not bought for ever. Capital and small letters are the **same**.
 
+> Q: What is the TLD of `www.example.co.in`?
+>
+> **in**
+
+> Q: Are `SCHOOL.IN` and `school.in` different?
+>
+> **No**, they are the same.
+
 ## Browser and web server
+
+![The first visit goes to the far server. The next visit uses the saved copy.](img/browser-cache.svg)
+
+![Private mode hides you from this computer, but the school, the ISP and the website can still see.](img/incognito.svg)
 
 **Browser** = a **client** program: Chrome, Firefox, Edge, Safari, Opera. First graphical popular browser: **Mosaic**.
 
@@ -95,6 +167,10 @@ Read from **right to left**. In `www.cse.college.ac.in`, the **top-level domain 
 
 ### Web hosting
 
+![Shared is one room for many, VPS is your own flat, dedicated is a whole house and cloud is many houses.](img/hosting.svg)
+
+![The main server keeps copies in Delhi, Mumbai and Kolkata. The user takes the nearest one.](img/cdn.svg)
+
 | Type | Meaning |
 |---|---|
 | **Shared** | Many sites on one server. Cheapest |
@@ -103,6 +179,18 @@ Read from **right to left**. In `www.cse.college.ac.in`, the **top-level domain 
 | **Cloud** | Many servers, grows when needed |
 
 **CDN** (Content Delivery Network) keeps copies in many cities, so the user gets data from a **near** server. **DASH** streaming changes the video quality to match your speed.
+
+> Q: Meena changes her photo on a site, but the old photo still shows. Why?
+>
+> The browser shows the copy from its **cache**. She should refresh.
+
+> Q: You come back to a shop site and your cart is still full. What remembered it?
+>
+> A **cookie**.
+
+> Q: On result day, 100 times more people open the site. Which hosting is best?
+>
+> **Cloud**, because it grows when needed.
 
 ## Internet services
 
@@ -113,7 +201,15 @@ Read from **right to left**. In `www.cse.college.ac.in`, the **top-level domain 
 | **FTP** | Send files |
 | **Newsgroup, blog, wiki, social media** | Share with many |
 
+> Q: Which one needs both people online together: e-mail or a video call?
+>
+> A **video call**.
+
 ## Network commands
+
+![Echo request goes and echo reply comes back. One reply is lost.](img/ping.svg)
+
+![Four routers and then the destination. Router 3 did not answer.](img/tracert.svg)
 
 | Command | Use |
 |---|---|
@@ -136,6 +232,8 @@ Read from **right to left**. In `www.cse.college.ac.in`, the **top-level domain 
 
 ### Finding a fault step by step
 
+![Ping 127.0.0.1, the gateway and 8.8.8.8 work, but the name fails: DNS problem.](img/fault-ladder.svg)
+
 | Test | If it works |
 |---|---|
 | ping 127.0.0.1 | TCP/IP software is fine |
@@ -144,6 +242,22 @@ Read from **right to left**. In `www.cse.college.ac.in`, the **top-level domain 
 | ping www.example.com | DNS is fine |
 
 If the first three work but the **name fails → DNS problem**.
+
+> Q: Which command shows: (1) your MAC address in Windows, (2) the IP address of a name, (3) open connections?
+>
+> (1) **ipconfig /all**, (2) **nslookup**, (3) **netstat**.
+
+> Q: Ping: 4 sent, 1 received. What is the loss?
+>
+> 3 of 4 = **75%**.
+
+> Q: In tracert the destination is at line 8. How many routers are on the way?
+>
+> **7.**
+
+> Q: 127.0.0.1 works, but the gateway does not. Where do you look?
+>
+> At the **cable, the Wi-Fi or the local network**.
 
 ## Organisations
 
@@ -159,7 +273,17 @@ If the first three work but the **name fails → DNS problem**.
 
 ### Network management: FCAPS
 
+![Fault, Configuration, Accounting, Performance, Security.](img/fcaps.svg)
+
 **F**ault (find and repair), **C**onfiguration (settings), **A**ccounting (who used how much), **P**erformance (speed), **S**ecurity.
+
+> Q: Who makes: (1) web standards, (2) RFCs, (3) Wi-Fi and Ethernet standards?
+>
+> (1) **W3C**, (2) **IETF**, (3) **IEEE**.
+
+> Q: Imran notes how much data each class used this month. Which letter of FCAPS?
+>
+> **A: Accounting.**
 
 ## Quick revision
 
