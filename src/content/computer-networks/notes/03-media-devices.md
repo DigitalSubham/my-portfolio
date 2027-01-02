@@ -1,0 +1,196 @@
+# Transmission media & devices
+
+## Types of media
+
+- **Guided (wired, bounded):** the signal stays inside a cable. Twisted pair, coaxial, optical fibre.
+- **Unguided (wireless, unbounded):** the signal goes through air. Radio, microwave, infrared.
+
+Bandwidth order: **twisted pair < coaxial < optical fibre**.
+
+## Twisted pair
+
+Two insulated copper wires twisted together. Twisting makes noise affect **both wires equally**, so it cancels out. It also reduces **crosstalk**. Connector: **RJ-45** (8 pins, 4 pairs). Telephone wire uses RJ-11.
+
+| UTP | STP |
+|---|---|
+| No shield | Metal shield around the pairs |
+| **Cheap**, light, most used in offices | Costly, thick |
+| More noise | Less noise |
+
+| Category | Rated for |
+|---|---|
+| Cat 3 | 10 Mbps, telephone |
+| Cat 5e | 1 Gbps |
+| Cat 6 | 1 Gbps to 100 m, **10 Gbps only to about 55 m** |
+| Cat 6a | **10 Gbps to 100 m** |
+
+One cable from switch to computer can be at most **100 m**. Two computers on the same switch can have 100 + 100 = **200 m** of cable between them, because the switch sends a fresh signal.
+
+**Straight and crossover cable:** computer to switch = **straight**. Same kind of devices, such as **computer to computer** = **crossover**. New devices adjust by themselves (auto-MDIX).
+
+## Coaxial cable
+
+From centre to outside: **copper core → insulation → metal braid (shield) → plastic cover**. The **core carries the signal**. The braid is the shield and the second conductor.
+
+- Used for cable TV (**RG-59**). Connector: **BNC**.
+- **75 ohm** for cable TV. **50 ohm** for old Ethernet (RG-58 thin, RG-11 or RG-8 thick).
+- Better than UTP against noise, but not fully safe.
+
+## Optical fibre
+
+Carries **light**. The light stays inside the **core** by **total internal reflection**. For this, the **core must be denser** (higher refractive index) than the **cladding**.
+
+- Light source: **LED** or **laser**. Receiver: **photodiode**.
+
+| Mode | Core | Use |
+|---|---|---|
+| **Single-mode** | Very thin (8–10 µm), one path, laser | **Longest distance** |
+| **Multimode step-index** | Wide, same density everywhere | Short distance, more distortion |
+| **Multimode graded-index** | Density highest at the centre, less at the edge | Less distortion than step-index |
+
+| Good points | Bad points |
+|---|---|
+| Highest bandwidth | Costly |
+| Lowest attenuation (repeater about every 50 km) | Needs skill to install and join |
+| **No effect of electrical noise** | Light goes one way, so two-way needs **two fibres** |
+| Light, no rust, hard to tap | |
+
+> **Past paper (TRE 1):** Best medium where there is **electrical interference** = **optical fibre**.
+>
+> **Past paper (TRE 2):** Highest speed = **optical fibre**.
+
+> **Exam trap:** Fibre is "fast" because it carries **more bits per second**. The signal itself moves at about the same speed as in copper.
+
+## Wireless media
+
+| | Radio | Microwave | Infrared |
+|---|---|---|---|
+| Range | 3 kHz – 1 GHz | 1 – 300 GHz | 300 GHz – 400 THz |
+| Direction | **All directions** (omnidirectional) | **One direction**, line of sight | Short range, line of sight |
+| Walls | Passes through | High ones cannot pass | **Cannot pass** |
+| Use | AM/FM radio, TV | Satellite, mobile, Wi-Fi | **TV remote** |
+
+Frequency order: **radio < microwave < infrared < visible light < ultraviolet < X-ray < gamma**.
+
+- **Microwave** uses a **parabolic dish** or **horn** antenna. Towers must be tall because the Earth is curved.
+- **Infrared** does not work well in sunlight. As it cannot cross walls, your remote does not change the neighbour's TV.
+
+> **Past paper (TRE 2):** Wireless signals can use radio waves, microwaves and infrared → **More than one of the above**.
+
+### How radio waves travel
+
+- **Ground propagation:** near the ground, low frequency.
+- **Sky propagation:** goes up and **reflects from the ionosphere**. Long distance with low power.
+- **Line-of-sight:** straight from antenna to antenna, very high frequency.
+
+### Satellites
+
+| Orbit | Height | Example |
+|---|---|---|
+| **LEO** | About 500–2,000 km | **Starlink** |
+| **MEO** | About 20,000 km | **GPS** |
+| **GEO** | About **36,000 km** | DTH television |
+
+A **GEO** satellite turns with the Earth in 24 hours, so it looks fixed. **Three** GEO satellites cover almost the whole Earth, but not the poles well. Delay up and down = 72,000 km ÷ (3 × 10^8 m/s) = **240 ms**.
+
+**Other media:** **Li-Fi** uses LED light. **Free-space optics** uses laser in open air. **Power-line communication** uses electric wires.
+
+## Network devices
+
+| Device | OSI layer | Uses | Main job |
+|---|---|---|---|
+| **Repeater** | 1 Physical | Signal | Makes a weak signal **fresh** |
+| **Hub** | 1 Physical | Signal | Sends to **all** ports |
+| **Bridge** | 2 Data link | MAC address | Joins two LAN segments |
+| **Switch** | 2 Data link | MAC address | Sends only to the **right port** |
+| **Router** | 3 Network | **IP address** | Joins **different networks** |
+| **Gateway** | Up to 7 | Everything | Joins networks with **different protocols** |
+
+### NIC (network card)
+
+Connects a computer to the network. It changes bits to signals, makes frames and has a **48-bit MAC address**. First 24 bits = **maker of the card (OUI, given by IEEE)**. A Wi-Fi card has its own MAC address too.
+
+### Modem
+
+**Mo**dulator + **dem**odulator. Changes **digital to analog** and back, to use a telephone line. A 56K modem = **56 kilobits** per second.
+
+- **DSL modem:** data on the telephone line, above the voice frequencies. You can talk at the same time.
+- **Cable modem:** uses the cable TV line, which neighbours share.
+
+### Repeater
+
+A repeater **rebuilds the bits**. An **amplifier** makes everything stronger, **noise also**. A repeater cannot filter frames, choose routes or join different protocols.
+
+### Hub
+
+- **Passive hub:** only joins wires, no power.
+- **Active hub:** also makes the signal fresh (a multiport repeater).
+- **Intelligent hub:** can also be managed and watched.
+
+### Bridge and switch
+
+Both **learn** from the **source** MAC address and forward by the **destination** MAC address.
+
+1. Note the source address and port in the table.
+2. Destination in the table on another port → send only there (**forward**).
+3. Destination on the same port it came from → drop (**filter**).
+4. Destination not in the table, or broadcast → send to all other ports (**flood**).
+
+A **transparent bridge** is one the computers do not know about. Nothing needs to be set on them. A bridge does **not change** the MAC addresses. In a **source-routing bridge** (Token Ring), the sending computer writes the path in the frame.
+
+| Switch method | How |
+|---|---|
+| **Store-and-forward** | Takes the full frame, checks for errors, then sends |
+| **Cut-through** | Sends as soon as it reads the destination address. Faster, but bad frames also pass |
+| **Fragment-free** | Waits for the first 64 bytes |
+
+A **Layer-3 switch** can also route between VLANs and subnets using IP addresses.
+
+> **Past paper (TRE 3):** Many computers in the same LAN, each on its own port = **switch**.
+
+### Router
+
+Chooses the next hop using the **destination IP address** and its **routing table**. On the way:
+
+- The **IP addresses stay the same** (if there is no NAT).
+- The **MAC addresses change** at every hop.
+- TTL goes down by 1.
+- It does **not** pass broadcasts (255.255.255.255) to other networks.
+
+**Default gateway** = the IP address of the router on your own network. Packets for outside go there.
+
+> **Past paper (TRE 3):** The **primary** job of a router is **to connect multiple networks together**. Filtering is the main job of a firewall.
+
+### Other devices
+
+- **Gateway** = **protocol converter**. In old Internet documents, a router was also called a gateway.
+- **Brouter** = bridge + router. Routes what it can, bridges the rest.
+- **Access point** = joins Wi-Fi devices to the wired LAN.
+- **Home Wi-Fi router** = router + switch + access point (+ NAT, DHCP, firewall).
+- **Media converter** = copper to fibre. **Load balancer** = shares requests among servers. **Multiplexer** = many signals on one link.
+
+## Collision domain and broadcast domain
+
+- **Collision domain:** area where two signals can hit each other.
+- **Broadcast domain:** area that a broadcast reaches.
+
+| Device | Collision domains | Broadcast domains |
+|---|---|---|
+| Hub, repeater | All ports = **1** | 1 |
+| Switch, bridge | **One for each port** | 1 (unless VLANs) |
+| Router | One for each port | **One for each port** |
+
+**Example 1:** 3 hubs joined to one switch → **3 collision domains, 1 broadcast domain**.
+
+**Example 2:** A router joins a switch (5 computers + 1 hub) on one side and a hub on the other. Switch side: 5 + 1 (hub) + 1 (router link) = 7. Other side = 1. Total **8 collision, 2 broadcast domains**.
+
+**Hub vs switch speed:** 10 computers on a 100 Mbps hub get about 10 Mbps each. On a switch each can get up to 100 Mbps. A switch is also **safer**, because others do not see your frames.
+
+## Quick revision
+
+- Twisting reduces noise. RJ-45 has 8 pins. Cable limit 100 m.
+- Fibre: core denser than cladding, total internal reflection, no electrical noise, fastest.
+- Radio = all directions. Microwave = line of sight. Infrared = cannot cross walls.
+- Repeater and hub = layer 1. Bridge and switch = layer 2 (MAC). Router = layer 3 (IP). Gateway = different protocols.
+- A switch breaks collision domains. A **router breaks broadcast domains**.
+- First 24 bits of a MAC address = maker.

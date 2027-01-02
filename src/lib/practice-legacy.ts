@@ -60,6 +60,6 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   {
     slug: "computer-networks", title: "Computer Networks", eyebrow: "BPSC TRE · Computer Science · Computer Networks",
     description: "OSI layers, IP addressing, TCP/UDP, applications and security, with video lessons in study order.",
-    topics: [], videosHref: "/practice/computer-networks/videos",
+    topics: [], combined: true,
   },
 ];

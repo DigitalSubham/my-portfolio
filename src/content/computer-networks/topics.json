@@ -1,0 +1,16 @@
+[
+  {"name": "Network basics, topologies & transmission modes"},
+  {"name": "Data communication & physical layer"},
+  {"name": "Transmission media & devices"},
+  {"name": "OSI & TCP/IP models"},
+  {"name": "Data link layer & error control"},
+  {"name": "MAC protocols, Ethernet & LAN"},
+  {"name": "Wireless & mobile networks"},
+  {"name": "IPv4 addressing & subnetting"},
+  {"name": "Internet, web & network tools"},
+  {"name": "Network layer, IPv6 & routing"},
+  {"name": "Transport layer (TCP/UDP)"},
+  {"name": "Application layer protocols"},
+  {"name": "Network security & cryptography"},
+  {"key": "pyq", "name": "Past Papers (TRE 1-3)"}
+]

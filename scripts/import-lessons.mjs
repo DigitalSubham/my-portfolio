@@ -42,6 +42,14 @@ const sectionTopics = {
     basics: "C++ Basics & Data Types", operators: "C++ operators & output", functions: "Functions in C++", classes: "Classes, Objects & Structures",
     constructors: "Constructors & destructors", inheritance: "Inheritance", polymorphism: "Polymorphism & virtual functions", advanced: "Templates, STL & Modern C++",
   }).map(([section, name]) => [section, practiceTopicKey(name)])),
+  "computer-networks": {
+    "past-papers": "pyq",
+    ...Object.fromEntries(Object.entries({
+      basics: "Network basics, topologies & transmission modes", osi: "OSI & TCP/IP models", physical: "Data communication & physical layer", devices: "Transmission media & devices",
+      "data-link": "Data link layer & error control", mac: "MAC protocols, Ethernet & LAN", wireless: "Wireless & mobile networks", "ip-addressing": "IPv4 addressing & subnetting",
+      internet: "Internet, web & network tools", "network-layer": "Network layer, IPv6 & routing", transport: "Transport layer (TCP/UDP)", application: "Application layer protocols", security: "Network security & cryptography",
+    }).map(([section, name]) => [section, practiceTopicKey(name)])),
+  },
 };
 const videoTopics = {
   dbms: {
@@ -72,6 +80,7 @@ const videoTopics = {
     [practiceTopicKey("Exceptions & File Handling")]: ["Exception handling", "Rethrowing an exception", "Stack unwinding", "File handling", "File opening modes", "Binary files", "seekg and seekp", "tellg and tellp"],
     pyq: ["C, C++ and OOP: BPSC TRE previous year questions", "Object-oriented programming: BPSC TRE MCQs"],
   },
+  "computer-networks": { [practiceTopicKey("Transmission media & devices")]: ["Coaxial, twisted-pair and fibre cables", "Radio, microwave and infrared"] },
 };
 export const lessonSubjects = Object.keys(sectionTopics);
 
