@@ -1,10 +1,16 @@
 # Software & Operating Systems
 
+**Our story.** All parts are joined, and Amit presses the power button. But on one computer there is only a black screen with a few words. "Is it broken?" asks Meena. "No," says Imran. "It has a body, but no one to run it. It needs **software**."
+
 **Hardware** is the part you can touch. **Software** is the set of programs that tells the hardware what to do.
 
 A **program** is a group of instructions that directs the computer.
 
 ## Types of software
+
+![System software runs the computer, application software does your work, utility software cleans.](img/software-types.svg)
+
+![User, application, operating system and hardware, one under the other.](img/software-layers.svg)
 
 | Type | Work | Examples |
 |---|---|---|
@@ -26,9 +32,29 @@ A **program** is a group of instructions that directs the computer.
 | **Bloatware** | Unwanted apps already installed on a new phone or laptop |
 | **Malware** | Harmful software, such as a virus |
 
+![The driver stands between the OS and the printer.](img/driver-translator.svg)
+
+![Firmware, middleware and bloatware.](img/ware-words.svg)
+
 **Defragmentation** puts the scattered pieces of a file together, so a hard disk reads faster. It is not needed for an SSD.
 
+![Before, the pieces of file A are scattered. After, they are together.](img/defrag.svg)
+
+> Q: Is a device driver system software or application software?
+>
+> **System software**
+
+> Q: The new printer does not work, but the cable is fine. What may be missing?
+>
+> The **driver**
+
+> Q: BIOS is an example of what?
+>
+> **Firmware**
+
 ## Cloud services
+
+![IaaS is a plot, PaaS is a ready kitchen, SaaS is ready food.](img/cloud-food.svg)
 
 In cloud computing, we use computers and software **over the internet**.
 
@@ -40,7 +66,17 @@ In cloud computing, we use computers and software **over the internet**.
 
 > **Easy way:** IaaS = an empty plot with electricity. PaaS = a ready kitchen. SaaS = ready food.
 
+> Q: You use Gmail in the browser. Which model is it?
+>
+> **SaaS**
+
+> Q: You rent an empty virtual machine and put your own OS on it. Which model?
+>
+> **IaaS**
+
 ## Software licences
+
+![A table of open source, freeware, shareware and proprietary software.](img/licence-doors.svg)
 
 | Type | Free of cost? | Source code given? | Example |
 |---|---|---|---|
@@ -60,11 +96,27 @@ In cloud computing, we use computers and software **over the internet**.
 - **GPL is a copyleft licence.** If you change a GPL program and give it to others, you must also give it under the GPL with the source code.
 - **MIT** is more relaxed. You can use the code even in closed software, if you keep the licence note.
 
+![A changed GPL copy must stay GPL. A changed MIT copy may be closed.](img/gpl-mit.svg)
+
 **Richard Stallman** started the **GNU Project** (1983) and the **Free Software Foundation (FSF)** (1985).
 
 **Software piracy** means copying, using or sharing software **without the permission** of its owner. It is against the law.
 
+> Q: You may use it free for 30 days, and then you must pay. Which type?
+>
+> **Shareware**
+
+> Q: It is free of cost, but you cannot see the code. Which type?
+>
+> **Freeware**
+
+> Q: Who started the GNU Project?
+>
+> **Richard Stallman**
+
 ## What is an operating system?
+
+![The OS in the middle, with CPU time, memory, files, devices, security and the screen around it.](img/os-jobs.svg)
 
 An **operating system (OS)** manages the hardware and helps the user and programs to use it. It is the link between the **user and the hardware**.
 
@@ -81,7 +133,17 @@ An **operating system (OS)** manages the hardware and helps the user and program
 
 **Examples:** Windows, Linux, Ubuntu, macOS, Unix, Android, iOS, MS-DOS. MS Office and Oracle are not operating systems.
 
+> Q: Is MS Office an operating system?
+>
+> **No.** It is application software.
+
+> Q: Which part of the OS work decides which program gets the CPU?
+>
+> **Process management**
+
 ## Kernel and shell
+
+![The kernel is in the centre, the shell around it, and the user outside.](img/kernel-shell.svg)
 
 | Kernel | Shell |
 |---|---|
@@ -89,7 +151,17 @@ An **operating system (OS)** manages the hardware and helps the user and program
 | Stays in memory | Takes commands and passes them to the kernel |
 | Manages CPU, memory and devices | Example: Bash, Command Prompt |
 
+> Q: Which one stays in memory and manages the CPU?
+>
+> The **kernel**
+
+> Q: Is Bash a kernel or a shell?
+>
+> A **shell**
+
 ## Types of operating system
+
+**Problem:** One computer and many jobs. Who goes first? And for how long?
 
 | Type | Main idea | Example of use |
 |---|---|---|
@@ -103,12 +175,36 @@ An **operating system (OS)** manages the hardware and helps the user and program
 | **Embedded** | Made for one device | Washing machine, smart TV |
 | **Mobile** | For phones | Android, iOS |
 
+![Three similar jobs are put together and run at night.](img/batch-jobs.svg)
+
+![While program A waits for the disk, program B uses the CPU.](img/multiprogram-wait.svg)
+
+![Users A, B and C get small pieces of time in turn.](img/time-slices.svg)
+
+![Multiprocessing: many CPUs in one computer. Distributed: many computers like one.](img/many-cpus.svg)
+
 **Hard and soft real-time:**
 
 - **Hard:** missing the time is a disaster. Example: airbag.
 - **Soft:** a small delay is acceptable. Example: video call.
 
+![Hard: airbag. Soft: video call.](img/hard-soft-time.svg)
+
+> Q: Salary slips of all workers are made in one run at night. Which OS type?
+>
+> **Batch**
+
+> Q: A pacemaker needs which type?
+>
+> **Real-time** (hard)
+
+> Q: Two CPUs in one computer. Which type?
+>
+> **Multiprocessing**
+
 ## User interface
+
+![CLI: you type commands. GUI: you click on pictures.](img/cli-gui.svg)
 
 | CLI (Command-Line Interface) | GUI (Graphical User Interface) |
 |---|---|
@@ -116,7 +212,13 @@ An **operating system (OS)** manages the hardware and helps the user and program
 | Uses less memory | Easy for beginners |
 | Example: **MS-DOS**, Linux terminal | Example: Windows, macOS |
 
+> Q: MS-DOS: CLI or GUI?
+>
+> **CLI**
+
 ## Booting
+
+![Power, POST, boot loader, kernel, login.](img/boot-steps.svg)
 
 Booting means starting the computer and loading the OS into RAM.
 
@@ -133,7 +235,23 @@ Booting means starting the computer and loading the OS into RAM.
 
 **BIOS** = Basic Input/Output System. **UEFI** is its newer form.
 
+![Cold: it was off. Warm: it was on.](img/cold-warm.svg)
+
+> Q: What does POST mean?
+>
+> **Power-On Self-Test**
+
+> Q: You click on Restart. Cold or warm booting?
+>
+> **Warm**
+
+> Q: Where is the kernel loaded?
+>
+> Into **RAM**
+
 ## DOS commands
+
+![Internal commands are in memory. External commands are files on the disk.](img/dos-commands.svg)
 
 | Internal commands | External commands |
 |---|---|
@@ -152,7 +270,27 @@ Booting means starting the computer and loading the OS into RAM.
 
 > **Exam trap:** **COPY** is internal. **XCOPY** and **DISKCOPY** are external.
 
+![COPY is internal, XCOPY and DISKCOPY are external.](img/copy-trap.svg)
+
+> Q: Is FORMAT internal or external?
+>
+> **External**
+
+> Q: Which command shows the files and folders?
+>
+> **DIR**
+
+> Q: Which command shows what is inside a text file?
+>
+> **TYPE**
+
 ## File systems
+
+**Problem:** Sita wants to put a film of 5 GB on an empty 32 GB pen drive. The computer says, "The file is too large." How can that be?
+
+![FAT32 does not take a file of 5 GB. NTFS and exFAT do.](img/fat-limit.svg)
+
+![Windows uses NTFS, Linux ext4, macOS APFS, and big pen drives exFAT.](img/fs-owners.svg)
 
 A file system decides how files are kept on a disk.
 
@@ -163,6 +301,14 @@ A file system decides how files are kept on a disk.
 | Large pen drives | exFAT |
 | Linux | ext4 |
 | macOS | APFS (earlier HFS+) |
+
+> Q: Why did Sita's film not go in?
+>
+> The pen drive has **FAT32**. One file must be smaller than 4 GB.
+
+> Q: Which file system does Linux use?
+>
+> **ext4**
 
 ## Quick revision
 
