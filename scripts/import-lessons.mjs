@@ -24,6 +24,16 @@ const sectionTopics = {
     "input-output": "Input, Output & Ports", software: "Software & Operating Systems", languages: "Programming Languages & Algorithms",
     internet: "Internet, Security & File Formats",
   }).map(([section, name]) => [section, practiceTopicKey(name)])),
+  "digital-logic": {
+    "past-papers": "pyq",
+    ...Object.fromEntries(Object.entries({
+      "number-systems": "Number systems", "binary-arithmetic": "Binary arithmetic & complements", codes: "Codes", "error-detection": "Error detection & correction",
+      "boolean-algebra": "Boolean algebra", "logic-gates": "Logic gates", "canonical-forms": "Canonical forms", "k-maps": "K-maps",
+      "arithmetic-circuits": "Arithmetic circuits", "data-routing": "Data-routing circuits", "flip-flops": "Flip-flops",
+      "counters-registers": "Counters, Registers & Sequential Design", "sequential-design": "Counters, Registers & Sequential Design", hazards: "Counters, Registers & Sequential Design",
+      "memory-pld": "Memory, Logic Families & Converters", "logic-families": "Memory, Logic Families & Converters", "adc-dac": "Memory, Logic Families & Converters", multivibrators: "Memory, Logic Families & Converters",
+    }).map(([section, name]) => [section, practiceTopicKey(name)])),
+  },
 };
 const videoTopics = {
   dbms: {
@@ -35,6 +45,7 @@ const videoTopics = {
     pyq: ["DBMS and SQL: 13 revision questions", "DBMS: 30 revision questions"],
   },
   "computer-fundamentals": { [practiceTopicKey("History, Generations & Types of Computers")]: ["Programming languages and their creators"] },
+  "digital-logic": {},
 };
 export const lessonSubjects = Object.keys(sectionTopics);
 

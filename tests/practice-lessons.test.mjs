@@ -36,3 +36,8 @@ test("computer-fundamentals lessons use the same topic names as its question gro
   const subtopics = ["History & pioneers", "CPU, ALU, CU and registers", "ROM types", "Output devices: printers & monitors", "Software licences", "Algorithms & flowcharts", "Security & malware"];
   assert.deepEqual(read("../src/content/computer-fundamentals/topics.json").map((topic) => topic.name), subtopics.map((subtopic) => practiceTopicName("computer-fundamentals", "Computer Fundamentals", subtopic)));
 });
+
+test("digital-logic lessons use the same topic names as its question groups", () => {
+  const subtopics = ["Number systems", "Binary arithmetic & complements", "Codes", "Error detection & correction", "Boolean algebra", "Logic gates", "Canonical forms", "K-maps", "Arithmetic circuits", "Data-routing circuits", "Flip-flops", "Hazards & timing", "Logic families"];
+  assert.deepEqual(read("../src/content/digital-logic/topics.json").slice(0, -1).map((topic) => topic.name), subtopics.map((subtopic) => practiceTopicName("digital-logic", "Digital Logic", subtopic)));
+});

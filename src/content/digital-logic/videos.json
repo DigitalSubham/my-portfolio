@@ -5,6 +5,7 @@
     {"id": "M6c6Xw5mt90", "title": "Decimal to any other base", "channel": "Gate Smashers", "seconds": 496},
     {"id": "FvR7kxQ2spY", "title": "Any base to decimal", "channel": "Gate Smashers", "seconds": 406},
     {"id": "tmKifgc-X7g", "title": "Binary, octal and hexadecimal conversion", "channel": "Gate Smashers", "seconds": 622},
+    {"id": "APJM6BRSaZg", "title": "Convert numbers with a fraction part", "channel": "CS Engineering Gyan", "seconds": 474},
     {"id": "H7dHH1i_PtU", "title": "Find an unknown base", "channel": "ak fitness", "seconds": 1113},
     {"id": "h8P0cs0ueHQ", "title": "Important number system questions", "channel": "Gate Smashers", "seconds": 662}
   ] },
@@ -33,6 +34,7 @@
   ] },
   { "key": "codes", "title": "Binary codes", "videos": [
     {"id": "0UVSPwzGw4U", "title": "ASCII, Unicode, EBCDIC and BCD", "channel": "Gate Smashers", "seconds": 450},
+    {"id": "FaNoQrgwOrY", "title": "Weighted and non-weighted codes", "channel": "Techno Tutorials", "seconds": 658},
     {"id": "UgU5Og9Umak", "title": "BCD and Excess-3 codes", "channel": "Gate Smashers", "seconds": 458},
     {"id": "L6a1ldUOCN0", "title": "BCD addition", "channel": "Gate Smashers", "seconds": 413},
     {"id": "9MyMUWIXEEg", "title": "Excess-3 addition", "channel": "Tech Gurukul", "seconds": 714},
@@ -45,6 +47,7 @@
     {"id": "w2hK0JVKmJc", "title": "NAND and NOR as universal gates", "channel": "Gate Smashers", "seconds": 349},
     {"id": "7dWMqR51eKY", "title": "Universal gates: quick revision", "channel": "Gate Smashers", "seconds": 60},
     {"id": "U6lPqzLnF2E", "title": "XOR gate properties", "channel": "Gate Smashers", "seconds": 411},
+    {"id": "Lufvl3JLS5I", "title": "XOR gate using NAND gates", "channel": "LEARN AND GROW", "seconds": 196},
     {"id": "i8F3k439NYo", "title": "XOR gate: quick revision", "channel": "Gate Smashers", "seconds": 53},
     {"id": "nHDi29S0hXI", "title": "XNOR gate properties", "channel": "Gate Smashers", "seconds": 373},
     {"id": "ePVuZ0SmKDM", "title": "XNOR gate: quick revision", "channel": "Gate Smashers", "seconds": 55},
@@ -67,7 +70,8 @@
     {"id": "2iXESpc83a8", "title": "Canonical POS and maxterms", "channel": "CS Engineering Gyan", "seconds": 285},
     {"id": "HO89lqPptxo", "title": "SOP and POS solved examples", "channel": "Electronics Subjectified", "seconds": 630},
     {"id": "GmY4Gz-WL7Y", "title": "Self-dual functions", "channel": "Gate Smashers", "seconds": 399},
-    {"id": "wbLlmHr2aG4", "title": "Counting Boolean and self-dual functions", "channel": "Gate Smashers", "seconds": 361}
+    {"id": "wbLlmHr2aG4", "title": "Counting Boolean and self-dual functions", "channel": "Gate Smashers", "seconds": 361},
+    {"id": "cccgoJU5nxI", "title": "Self-dual and neutral functions", "channel": "Electronics By Vartul", "seconds": 869}
   ] },
   { "key": "k-maps", "title": "K-maps and minimization", "videos": [
     {"id": "y-aYzGdlM-8", "title": "Introduction to K-maps", "channel": "Gate Smashers", "seconds": 283},
@@ -111,7 +115,8 @@
     {"id": "rca7etnQrvo", "title": "Seven-segment LED displays", "channel": "Gautam Varde", "seconds": 713},
     {"id": "pVYX87incHE", "title": "Binary to Gray converter circuit", "channel": "Aasaan padhaai", "seconds": 589},
     {"id": "WwrXn5i_oqw", "title": "Gray to binary converter circuit", "channel": "Aasaan padhaai", "seconds": 1166},
-    {"id": "AoAQJ0dZCH8", "title": "BCD to Excess-3 converter circuit", "channel": "Aasaan padhaai", "seconds": 1015}
+    {"id": "AoAQJ0dZCH8", "title": "BCD to Excess-3 converter circuit", "channel": "Aasaan padhaai", "seconds": 1015},
+    {"id": "gaLtmBea2Jw", "title": "Binary to BCD converter circuit", "channel": "Aasaan padhaai", "seconds": 887}
   ] },
   { "key": "error-detection", "title": "Error detection and correction", "videos": [
     {"id": "U7-h2hyM1Dc", "title": "Introduction to error detection and correction", "channel": "Gate Smashers", "seconds": 643},
@@ -141,6 +146,8 @@
     {"id": "Q6jiXpclSGU", "title": "Convert SR to JK", "channel": "Gate Smashers", "seconds": 428},
     {"id": "k-jzR07dY1s", "title": "Convert JK to SR", "channel": "Gate Smashers", "seconds": 491},
     {"id": "2M4tZaPiWj4", "title": "Convert T to JK", "channel": "Gate Smashers", "seconds": 338},
+    {"id": "vHnqabIzFU8", "title": "Convert D to T", "channel": "Engineering Funda", "seconds": 353},
+    {"id": "lf0PtEfipDs", "title": "Convert T to D", "channel": "Engineering Funda", "seconds": 404, "english": true},
     {"id": "mIxJB-Bao8I", "title": "Preset and clear inputs", "channel": "Gate Smashers", "seconds": 407},
     {"id": "3t8ndX2hqHA", "title": "Setup time and hold time", "channel": "ALL ABOUT ELECTRONICS", "seconds": 1056, "english": true}
   ] },
@@ -166,6 +173,7 @@
     {"id": "kikut5SJVTE", "title": "Mealy machine", "channel": "Gate Smashers", "seconds": 465},
     {"id": "JM_xEXqYUgI", "title": "Mealy vs Moore", "channel": "Gate Smashers", "seconds": 475},
     {"id": "1KrrQE34DuI", "title": "Sequence detector (101)", "channel": "Clearcon", "seconds": 515},
+    {"id": "CculzwwVvow", "title": "Moore sequence detector, with and without overlap", "channel": "Clearcon", "seconds": 561, "english": true},
     {"id": "IXORIs1dHs0", "title": "State reduction and assignment", "channel": "Neso Academy", "seconds": 425, "english": true},
     {"id": "V9D5taqA84Q", "title": "Asynchronous sequential circuits", "channel": "Techno Tutorials", "seconds": 706}
   ] },
@@ -199,7 +207,9 @@
     {"id": "VKU9ciJb5u4", "title": "Buffers and tri-state buffers", "channel": "ALL ABOUT ELECTRONICS", "seconds": 665, "english": true},
     {"id": "w5XX4zus_ro", "title": "ECL gates", "channel": "Techno Tutorials", "seconds": 709},
     {"id": "XrzvIUR0fxg", "title": "CMOS basics", "channel": "Gautam Varde", "seconds": 425},
-    {"id": "f3zRz0d9XA8", "title": "Logic gates using CMOS", "channel": "ALL ABOUT ELECTRONICS", "seconds": 1690, "english": true}
+    {"id": "f3zRz0d9XA8", "title": "Logic gates using CMOS", "channel": "ALL ABOUT ELECTRONICS", "seconds": 1690, "english": true},
+    {"id": "8LoJAD71peg", "title": "PMOS, NMOS and CMOS", "channel": "Electronics engineering at finger tip", "seconds": 584},
+    {"id": "hCk8_BSnYGs", "title": "Comparison of TTL, CMOS and ECL", "channel": "Ekeeda", "seconds": 308, "english": true}
   ] },
   { "key": "adc-dac", "title": "ADC and DAC", "videos": [
     {"id": "5_etQsoNIxc", "title": "Resolution of ADCs and DACs", "channel": "R K Classes", "seconds": 610},
@@ -212,6 +222,11 @@
   ] },
   { "key": "multivibrators", "title": "Multivibrators and 555 timer", "videos": [
     {"id": "9sc3cdAmFHk", "title": "Types of multivibrator", "channel": "R K Classes", "seconds": 508},
-    {"id": "uXfykqj65oo", "title": "555 timer in astable mode", "channel": "The Learner's Channel", "seconds": 569}
+    {"id": "uXfykqj65oo", "title": "555 timer in astable mode", "channel": "The Learner's Channel", "seconds": 569},
+    {"id": "QXau1hNANuU", "title": "555 timer in monostable mode", "channel": "The Learner's Channel", "seconds": 629}
+  ] },
+  { "key": "past-papers", "title": "Past papers", "videos": [
+    {"id": "ZM9_V6myO30", "title": "BPSC TRE 4.0: concepts and MCQs", "channel": "Adda247 TGT PGT", "seconds": 3823},
+    {"id": "QUtToOkJQS4", "title": "BPSC TRE 4.0: past questions and MCQs", "channel": "Kautilya Technical Classes", "seconds": 3100}
   ] }
 ]

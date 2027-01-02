@@ -40,7 +40,7 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   {
     slug: "digital-logic", title: "Digital Logic", eyebrow: "BPSC TRE · Computer Science · Digital Logic",
     description: "Number systems, Boolean algebra, circuits and memory, with video lessons in study order.",
-    topics: [], videosHref: "/practice/digital-logic/videos",
+    topics: [], combined: true,
   },
   {
     slug: "computer-organisation", title: "Computer Organisation", eyebrow: "BPSC TRE · Computer Science · Computer Organisation",

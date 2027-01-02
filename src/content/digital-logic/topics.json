@@ -1,0 +1,16 @@
+[
+  {"name": "Number systems"},
+  {"name": "Binary arithmetic & complements"},
+  {"name": "Codes"},
+  {"name": "Error detection & correction"},
+  {"name": "Boolean algebra"},
+  {"name": "Logic gates"},
+  {"name": "Canonical forms"},
+  {"name": "K-maps"},
+  {"name": "Arithmetic circuits"},
+  {"name": "Data-routing circuits"},
+  {"name": "Flip-flops"},
+  {"name": "Counters, Registers & Sequential Design"},
+  {"name": "Memory, Logic Families & Converters"},
+  {"key": "pyq", "name": "Past Papers (TRE 1-3)"}
+]
