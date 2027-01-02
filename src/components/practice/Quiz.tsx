@@ -116,6 +116,7 @@ function Home({ quiz, lessons, open, setOpen }: { quiz: QuizController; lessons:
   const wrongQuestions = (questions: QuizQuestion[]) => shuffle(questions.filter((q) => { const r = recordOf(quiz.state, q); return r && !r[2]; }));
   function toggle(key: string) { setOpen(open === key ? null : key); setConfirmReset(false); }
   return <>
+    <nav className="page-nav" aria-label="Page"><Link className="btn" href="/practice"><ArrowLeft size={17} aria-hidden="true" />Back to practice</Link><div className="reset">{confirmReset ? <><span>Clear every answer and start over?</span><Button className="btn danger" onClick={() => { quiz.reset(); setConfirmReset(false); }}>Yes, clear my progress</Button><Button className="link" onClick={() => setConfirmReset(false)}>Keep it</Button></> : <Button className="link" action="reset" onClick={() => setConfirmReset(true)}>Reset progress</Button>}</div></nav>
     <header className="top"><div className="brand"><span className="eyebrow">{quiz.subject.eyebrow}</span><h1>{quiz.subject.title}</h1><p className="muted">{bank.length} questions. {quiz.subject.description}</p></div><SaveControls quiz={quiz} /></header>
     {quiz.subject.notesHref && <nav className="actions" aria-label="Study views"><Link className="btn" href={quiz.subject.notesHref} prefetch={false} target={quiz.subject.notesHref.endsWith(".pdf") ? "_blank" : undefined}>{quiz.subject.notesLabel || "Read Hindi notes"}</Link><span className="chip">Practice questions</span></nav>}
     {quiz.subject.videosHref && <nav className="actions" aria-label="Video lessons"><Link className="btn" href={quiz.subject.videosHref}>Watch videos</Link></nav>}
@@ -156,8 +157,6 @@ function Home({ quiz, lessons, open, setOpen }: { quiz: QuizController; lessons:
       <div><h3>Where the answers come from</h3><p>{quiz.subject.sourceNote || (quiz.subject.slug === "dsa" ? "Every answer was checked twice, the second time by an independent blind solve, and every trace, calculation and code answer was run as code. Each option has its own explanation. Past-paper answers are worked out here, not BPSC's official key; TRE 3 Q94 is ambiguous as printed." : "The supplied history study pack includes chapter explanations and source corrections. Uncertain source items are not scored. These are practice questions, not an official answer key.")}</p></div>
       <div><h3>Keyboard</h3><p><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to answer, <kbd>Enter</kbd> for the next question, <kbd>S</kbd> to skip in a timed test.</p></div>
     </section>
-    <div className="reset">{confirmReset ? <><span>Clear every answer and start over?</span><Button className="btn danger" onClick={() => { quiz.reset(); setConfirmReset(false); }}>Yes, clear my progress</Button><Button className="link" onClick={() => setConfirmReset(false)}>Keep it</Button></> : <Button className="link" action="reset" onClick={() => setConfirmReset(true)}>Reset progress</Button>}</div>
-    <Link className="link" href="/practice">Back to practice</Link>
   </>;
 }
 
