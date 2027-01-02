@@ -13,7 +13,7 @@
     "db:history": "node scripts/import-history.mjs",
     "db:oops": "node scripts/import-oops.mjs --database",
     "db:dbms": "node scripts/import-dbms.mjs --database",
-    "db:dbms-lessons": "node scripts/import-dbms-lessons.mjs",
+    "db:lessons": "node scripts/import-lessons.mjs",
     "db:import": "node scripts/import-practice.mjs",
     "test:oops-code": "node scripts/check-oops-examples.mjs && node scripts/check-oops-questions.mjs",
     "test:practice": "node --experimental-strip-types --test tests/practice-*.test.mjs"

@@ -50,7 +50,7 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   {
     slug: "computer-fundamentals", title: "Computer Fundamentals", eyebrow: "BPSC TRE · Computer Science · Computer Fundamentals",
     description: "History, hardware, memory, software and the internet, with video lessons in study order.",
-    topics: [], videosHref: "/practice/computer-fundamentals/videos",
+    topics: [], videosHref: "/practice/computer-fundamentals/videos", combined: true,
   },
   {
     slug: "cpp-oop", title: "C++ / OOP", eyebrow: "BPSC TRE · Computer Science · C++ and OOP",

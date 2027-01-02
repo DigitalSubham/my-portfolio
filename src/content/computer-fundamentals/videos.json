@@ -2,58 +2,103 @@
   { "key": "history", "title": "History and types of computers", "videos": [
     {"id": "Mefcns2mkwY", "title": "Introduction to the computer system", "channel": "Gate Smashers", "seconds": 727},
     {"id": "w6yB_694opM", "title": "History of computers", "channel": "Gate Smashers", "seconds": 561},
+    {"id": "cIuc1_BFRfE", "title": "PARAM 8000: India's first supercomputer", "channel": "Gareeb Scientist", "seconds": 229},
     {"id": "zzMm2PaVUpQ", "title": "Invention of the computer", "channel": "Vichitra 4u", "seconds": 795},
     {"id": "EXPa-AGp5zY", "title": "Generations of computers", "channel": "My Computer Course", "seconds": 348},
     {"id": "JgqtoxqYAKs", "title": "Analog, digital and hybrid computers", "channel": "Student Notes", "seconds": 377},
-    {"id": "D9YAznABOAg", "title": "Micro, mini, mainframe and supercomputers", "channel": "LEARN AND GROW", "seconds": 710}
+    {"id": "D9YAznABOAg", "title": "Micro, mini, mainframe and supercomputers", "channel": "LEARN AND GROW", "seconds": 710},
+    {"id": "A1hB6FPIu7I", "title": "Analog and digital signals", "channel": "Perfect Computer Engineer", "seconds": 196},
+    {"id": "wtGDuidCOds", "title": "Modem: modulation and demodulation", "channel": "Learn Coding", "seconds": 239},
+    {"id": "yKzAofVy15s", "title": "Analog to digital conversion: sampling and quantisation", "channel": "5 Minutes Engineering", "seconds": 360}
   ] },
   { "key": "processor", "title": "Processor, buses and registers", "videos": [
     {"id": "SsPp_CenDNE", "title": "CPU, ALU and control unit", "channel": "Learn Coding", "seconds": 246},
     {"id": "SBh6dJMM6AI", "title": "Microprocessor and microcontroller", "channel": "Gate Smashers", "seconds": 404},
+    {"id": "aTpIxFZTw3U", "title": "Evolution of Intel microprocessors", "channel": "Engineering Library", "seconds": 345},
     {"id": "j8NnE1YeSN0", "title": "Von Neumann architecture", "channel": "Gate Smashers", "seconds": 580},
+    {"id": "LTVC8KpYBI8", "title": "Von Neumann and Harvard architecture", "channel": "5 Minutes Engineering", "seconds": 334},
     {"id": "2mowjC3dCqk", "title": "CPU registers", "channel": "Gate Smashers", "seconds": 911},
     {"id": "xBYhHC8_A6o", "title": "Address, data and control buses", "channel": "Gate Smashers", "seconds": 479},
-    {"id": "qac610sLsso", "title": "Instruction cycle", "channel": "CS Engineering Gyan", "seconds": 461}
+    {"id": "3Ve2DMMjZQg", "title": "Memory size from address lines", "channel": "Learn Online", "seconds": 319, "english": true},
+    {"id": "qac610sLsso", "title": "Instruction cycle", "channel": "CS Engineering Gyan", "seconds": 461},
+    {"id": "A8weMAyF6UM", "title": "Hardwired and microprogrammed control unit", "channel": "Last moment tuitions", "seconds": 676},
+    {"id": "ZW1gb3h-f9k", "title": "RISC and CISC", "channel": "Gate Smashers", "seconds": 501},
+    {"id": "5ayaVunXFUY", "title": "CPU speed: CPI, MIPS and execution time", "channel": "Engineering Funda", "seconds": 702, "english": true},
+    {"id": "cXTsKlt7ArQ", "title": "Multi-core processors", "channel": "Technical Guruji", "seconds": 350}
   ] },
   { "key": "memory", "title": "Memory and storage", "videos": [
     {"id": "vh8PSxhJiZ4", "title": "Memory units: bit to yottabyte", "channel": "Student Notes", "seconds": 315},
+    {"id": "g6WrXK38nYI", "title": "Memory unit conversion sums", "channel": "Computer Science Plus", "seconds": 1341},
     {"id": "rzVdTHLdC44", "title": "Primary, cache and secondary memory", "channel": "Gate Smashers", "seconds": 852},
     {"id": "zwovvWfkuSg", "title": "Memory hierarchy", "channel": "Gate Smashers", "seconds": 452},
+    {"id": "OfqzoQ9Kw9k", "title": "Cache hit ratio and average access time", "channel": "Shanu Kuttan CSE Classes", "seconds": 1067},
     {"id": "qDc8ucAPao0", "title": "RAM and its types", "channel": "Gate Smashers", "seconds": 495},
+    {"id": "RDB2fTpN9ak", "title": "SRAM and DRAM", "channel": "Class Series", "seconds": 187},
+    {"id": "o2_iCzS9-ZQ", "title": "Virtual memory", "channel": "Gate Smashers", "seconds": 1217},
     {"id": "tX_jf7hA-lM", "title": "Types of ROM", "channel": "Tech Sikho", "seconds": 397},
+    {"id": "zX4tWJJjTWc", "title": "Flash memory", "channel": "science to technology", "seconds": 1005},
     {"id": "tRNIHqzNEvU", "title": "Magnetic tape, magnetic disk and optical disc", "channel": "Student Notes", "seconds": 873},
-    {"id": "sveZw_GG_cs", "title": "Hard disk architecture", "channel": "Gate Smashers", "seconds": 695}
+    {"id": "sveZw_GG_cs", "title": "Hard disk architecture", "channel": "Gate Smashers", "seconds": 695},
+    {"id": "L56c_wXADfs", "title": "Hard disk and SSD", "channel": "Trakin Tech", "seconds": 421}
   ] },
   { "key": "input-output", "title": "Input and output devices", "videos": [
     {"id": "aQ2GEMrxywU", "title": "Input and output devices", "channel": "Study Point With KK", "seconds": 928},
+    {"id": "3nbCSrb9Vcw", "title": "Keyboard, mouse, scanner, light pen and digitizer", "channel": "Coding wale sir", "seconds": 1031},
     {"id": "wKdfNAJM1mM", "title": "OCR, OMR, MICR and barcode", "channel": "T For Technical", "seconds": 374},
     {"id": "deqQ5W_tBLE", "title": "Impact and non-impact printers", "channel": "Explore - The Knowledge Tv", "seconds": 625},
+    {"id": "gqk9dWTX5EA", "title": "Types of monitor: CRT, LCD and LED", "channel": "Explore - The Knowledge Tv", "seconds": 586},
     {"id": "UK8WKPHoxo8", "title": "Keyboard keys", "channel": "Kushal Gyan", "seconds": 383},
     {"id": "lPied7jsfkQ", "title": "ASCII, ISCII and Unicode", "channel": "Gate Smashers", "seconds": 435},
     {"id": "fkCDXw4NzX8", "title": "Computer ports", "channel": "Byte Sized Explainer", "seconds": 587, "english": true}
   ] },
   { "key": "software", "title": "Software and operating systems", "videos": [
     {"id": "jPjimIJ-Mr8", "title": "Types of software", "channel": "Gate Smashers", "seconds": 638},
+    {"id": "8grRV-iBYts", "title": "Firmware", "channel": "Technical Guruji", "seconds": 391},
+    {"id": "lsvpvCU6Oxs", "title": "Cloud models: SaaS, PaaS and IaaS", "channel": "Gate Smashers", "seconds": 611},
     {"id": "ieSXY36oSKQ", "title": "Open source, proprietary, freeware and shareware", "channel": "TECH Queen", "seconds": 319},
     {"id": "H40F9xBsSrU", "title": "Software piracy", "channel": "Learn to Know (Dr. Pawan Mishra)", "seconds": 401},
     {"id": "WJ-UaAaumNA", "title": "Operating system and its functions", "channel": "Gate Smashers", "seconds": 1139},
+    {"id": "m8Tz2sk5M3w", "title": "Kernel and shell", "channel": "Easy Electronic 4 you.", "seconds": 425},
     {"id": "povNcHSasgs", "title": "Batch operating system", "channel": "Gate Smashers", "seconds": 432},
+    {"id": "3MqyDWDpZoI", "title": "Multiprogramming and multitasking OS", "channel": "Gate Smashers", "seconds": 393},
     {"id": "YQZbIT9FcUk", "title": "Real-time, distributed, clustered and embedded OS", "channel": "Gate Smashers", "seconds": 495},
-    {"id": "wFvTossdD00", "title": "Booting", "channel": "Aman Jat", "seconds": 379}
+    {"id": "wFvTossdD00", "title": "Booting", "channel": "Aman Jat", "seconds": 379},
+    {"id": "Coc2YtfTN-8", "title": "Internal and external DOS commands", "channel": "Our Target Success", "seconds": 1357},
+    {"id": "d5KAoysae8w", "title": "File systems: FAT32, NTFS and exFAT", "channel": "Technology Gyan", "seconds": 368}
   ] },
   { "key": "languages", "title": "Programming languages and translators", "videos": [
     {"id": "TRCt9OpuHdY", "title": "Machine, assembly and high-level languages", "channel": "Zoom Education", "seconds": 572},
+    {"id": "f2nGMKieWSU", "title": "Generations of programming languages", "channel": "Computer Science Plus", "seconds": 934},
     {"id": "Q9ygOwJIuvA", "title": "Assembler, compiler and interpreter", "channel": "DWIVEDI GUIDANCE", "seconds": 671},
     {"id": "j7VU5A8ajSA", "title": "Linker and loader", "channel": "Gate Smashers", "seconds": 594},
+    {"id": "0vvCgTM-tLI", "title": "Bytecode, JVM and JIT compiler", "channel": "Engineering Digest", "seconds": 743},
+    {"id": "SgvW-RlLMW4", "title": "Syntax, runtime and logical errors", "channel": "Learn Coding", "seconds": 576},
     {"id": "05Ufu2HpU8k", "title": "Programming languages and their creators", "channel": "Pankaj Panjwani", "seconds": 467},
-    {"id": "78tH6gH_rls", "title": "Flowchart symbols", "channel": "Dr. Kapil Govil", "seconds": 289}
+    {"id": "78tH6gH_rls", "title": "Flowchart symbols", "channel": "Dr. Kapil Govil", "seconds": 289},
+    {"id": "QCBV_KrB4wk", "title": "Algorithms and flowcharts with examples", "channel": "Deck Out Knowledge", "seconds": 1368}
   ] },
   { "key": "internet", "title": "Internet, security and abbreviations", "videos": [
     {"id": "H7bDwI5nUl8", "title": "WWW, URL, client and server", "channel": "Technology Gyan", "seconds": 594},
+    {"id": "n0iaPtsnmxQ", "title": "LAN, MAN, WAN and PAN", "channel": "Gate Smashers", "seconds": 552},
+    {"id": "W38Pe8CVWNA", "title": "Internet, intranet and extranet", "channel": "Perfect Computer Engineer", "seconds": 436},
     {"id": "KqycWogup0U", "title": "Web browser", "channel": "Quick Support", "seconds": 539},
+    {"id": "s-0Kaj1RIXc", "title": "Cookies", "channel": "Technical Guruji", "seconds": 345},
+    {"id": "vhfRArT11jc", "title": "Domain Name System (DNS)", "channel": "Gate Smashers", "seconds": 561},
+    {"id": "0jows3QV9pw", "title": "IPv4, IPv6 and MAC address", "channel": "JRFAdda", "seconds": 803},
+    {"id": "pnoWCK82apU", "title": "HTTP, FTP, SMTP and POP", "channel": "Gate Smashers", "seconds": 1065},
+    {"id": "cjPVlxmf_Vk", "title": "SMTP, POP3 and IMAP", "channel": "Gate Smashers", "seconds": 602},
+    {"id": "X21tFlHaV-8", "title": "CC and BCC in email", "channel": "mybigguide", "seconds": 213},
     {"id": "eaVBvrhwbk0", "title": "Virus, worm, Trojan and other malware", "channel": "5 Minutes Engineering", "seconds": 548},
+    {"id": "5yfbcQw0hLY", "title": "Phishing attack", "channel": "Gate Smashers", "seconds": 466},
+    {"id": "SNltfDv4ZiY", "title": "Denial of Service (DoS) attack", "channel": "Perfect Computer Engineer", "seconds": 538},
+    {"id": "trHox1bN5es", "title": "Encryption and decryption", "channel": "Gate Smashers", "seconds": 459},
+    {"id": "yUeI4nqvNs8", "title": "Digital signature", "channel": "5 Minutes Engineering", "seconds": 481},
+    {"id": "dGaUzXWund4", "title": "Two-factor authentication (2FA)", "channel": "Naved Rizvi", "seconds": 262},
+    {"id": "o_vyfo3Hw0Y", "title": "Firewall", "channel": "Gate Smashers", "seconds": 825},
     {"id": "fMVpOPiVmCU", "title": "Emerging technologies", "channel": "Gate Smashers", "seconds": 822},
     {"id": "6Pfh5Z_kW7M", "title": "File extensions", "channel": "KeyPoints Education", "seconds": 1177},
+    {"id": "U8_t_1hPotI", "title": "Lossy and lossless compression", "channel": "5 Minutes Engineering", "seconds": 657},
+    {"id": "4b8H6RiVZjU", "title": "Raster and vector images", "channel": "Learn AI with Skill Course", "seconds": 527},
     {"id": "E3TpoIP4vkk", "title": "Computer abbreviations", "channel": "KeyPoints Education", "seconds": 1551}
   ] }
 ]
