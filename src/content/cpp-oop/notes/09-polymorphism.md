@@ -1,8 +1,14 @@
 # Polymorphism & virtual functions
 
+**Our story.** Imran says "Report!" to three people. The teacher brings the marks, the clerk brings the fees, and the driver brings the bus book. One word, but each one does their own work. This is polymorphism.
+
 **Polymorphism** = poly (many) + morph (form) = **one name, many forms**. It is also called "one interface, multiple methods".
 
+![speak() goes to a dog, a cat and a cow. They say bark, meow and moo.](img/many-forms.svg)
+
 ## Two types
+
+![A line with two points. Overloading and templates are fixed while compiling, virtual functions while running.](img/binding-time.svg)
 
 | | Compile-time | Run-time |
 |---|---|---|
@@ -25,7 +31,17 @@ Another way to group them:
 
 > **Past paper (TRE 2):** Compile-time polymorphism can be made using a **template**. In OOP **not all** calls are fixed at compile time. In a procedural language they are.
 
+> Q: Operator overloading: compile-time or run-time?
+>
+> **Compile-time.**
+
+> Q: What is another name of late binding?
+>
+> **Dynamic** binding.
+
 ## Overloading, overriding, hiding
+
+![Calc has add(int) and add(int, int). Dog writes speak() again, as in Animal.](img/overload-override.svg)
 
 | Overloading | Overriding |
 |---|---|
@@ -36,7 +52,19 @@ Another way to group them:
 
 If the base function is **not** virtual, or the parameters are different, the derived function only **hides** the base one.
 
+> Q: Same name, same parameters, one in the base and one in the derived class, and the base one is virtual. What is it?
+>
+> **Overriding.**
+
+> Q: `f(int)` and `f(int, int)` in one class. What is it?
+>
+> **Overloading.**
+
 ## Virtual function
+
+**Problem:** There is a closed box with the label "Animal". Inside is a Dog. Should C++ believe the label, or look into the box?
+
+![p->who() is normal and prints B. p->what() is virtual and prints d.](img/base-pointer.svg)
 
 A base pointer can point to a derived object. Which function runs?
 
@@ -76,6 +104,18 @@ int main() {
 - Through a base pointer you can call only functions that the **base** class has.
 - `p->Base::show()` switches off the run-time choice and calls the base one.
 
+> Q: Can a constructor be virtual?
+>
+> **No.** But a destructor can.
+
+> Q: Base has `virtual void f()` and Derived writes `void f()` without virtual. Is it virtual in Derived?
+>
+> **Yes.** Once virtual, always virtual.
+
+> Q: The base function is `virtual void f() const`. Derived writes `void f() override`. What happens?
+>
+> An **error**. The const is missing, so it does not override.
+
 ### override and final (C++11)
 
 - **`override`** at the end asks the compiler to **check** that it really overrides. If not, it is an error. It is optional but safe.
@@ -84,6 +124,10 @@ int main() {
 
 ### Tricky points
 
+![The body comes from the real object. The default value comes from the pointer type.](img/default-virtual-trap.svg)
+
+![The base part is ready, but the derived part is not made yet.](img/ctor-no-virtual.svg)
+
 | Case | Result |
 |---|---|
 | Default argument with a virtual function | Body from the **object**, default value from the **pointer type** |
@@ -91,7 +135,17 @@ int main() {
 | Virtual function called inside a **constructor or destructor** | That class's **own** version runs, not the derived one. If that one is **pure virtual**, it is undefined behaviour |
 | Normal base function calls a virtual function | The derived version runs |
 
+> Q: Base: `virtual void f(int x = 1)` prints B and x. Derived: `void f(int x = 2)` prints D and x. `Base *p = new Derived; p->f();` What is printed?
+>
+> **D** and **1**. Body from the object, default from the pointer.
+
 ## How it works inside: vtable
+
+**Problem:** How does the program find the right function while it is running? It keeps a small phone book for each class.
+
+![The pointer goes to the object, its vptr goes to the vtable, and the vtable gives the function.](img/virtual-call.svg)
+
+![Two Dog objects use one Dog vtable. The Cat object uses the Cat vtable.](img/vtable-two.svg)
 
 - The compiler makes one **vtable** (table of addresses of virtual functions) **per class**.
 - Each **object** has one hidden pointer, the **vptr**, to this table.
@@ -108,7 +162,21 @@ int main() {
 
 (64-bit computer: a pointer is 8 bytes.) The C++ standard does not say that a vtable must be used, but common compilers use it.
 
+![Without virtual the object has 4 bytes. With one or two virtual functions it has 16.](img/vptr-size.svg)
+
+> Q: A class has 10 virtual functions. How many vptrs are in each object?
+>
+> **One.**
+
+> Q: 5 objects of one class with virtual functions. How many vtables?
+>
+> **One** for the class.
+
 ## Pure virtual function and abstract class
+
+**Problem:** Draw a "shape". You cannot, until somebody says circle or square. So Shape is only an idea.
+
+![Shape has area() = 0 and no object. Square and Circle write their own area.](img/abstract-shape.svg)
 
 **Pure virtual function:** ends with **`= 0`**.
 
@@ -148,7 +216,21 @@ A class with **at least one** pure virtual function is an **abstract class**.
 
 > **Past paper (TRE 1, 2):** An abstract class is made by using a **pure virtual function**. It is used as a **base class** with at least one pure virtual function.
 
+> Q: What makes a class abstract?
+>
+> At least one **pure virtual function** (`= 0`).
+
+> Q: `Shape *p;` Is it allowed if Shape is abstract?
+>
+> **Yes.** Only objects are not allowed.
+
+> Q: Derived does not write one of the two pure virtual functions. Can we make its object?
+>
+> **No.** It is also abstract.
+
 ## Virtual destructor
+
+![Without virtual, usually only ~Base runs. With virtual, ~Derived and then ~Base run.](img/virtual-destructor.svg)
 
 `Base *p = new Derived; delete p;`
 
@@ -161,7 +243,13 @@ Rule: if a class has any virtual function, make its destructor virtual.
 
 A destructor can be **pure virtual**, but it must still have a body. A **constructor can never be virtual**, because the object does not exist yet.
 
+> Q: `Base *p = new Derived; delete p;` Which destructor must be virtual?
+>
+> The one of **Base**.
+
 ## Checking the type at run time (RTTI)
+
+![dynamic_cast asks: is it a Dog? If yes, it gives the pointer. If no, it gives nullptr.](img/rtti-check.svg)
 
 **RTTI** = Run-Time Type Information. It needs a class with at least one virtual function.
 
@@ -172,6 +260,10 @@ A destructor can be **pure virtual**, but it must still have a body. A **constru
 | `typeid(*p)` | Real type of the object. Header `<typeinfo>` |
 
 Without a virtual function, `typeid(*p)` gives the type of the **pointer's** class.
+
+> Q: dynamic_cast to a **reference** fails. What happens?
+>
+> It throws **`bad_cast`**.
 
 ## C++ and Java
 

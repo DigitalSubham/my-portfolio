@@ -1,6 +1,12 @@
 # Constructors & destructors
 
+**Our story.** On the first day, each new child gets a roll number, a bag and a seat. Nobody forgets it, because it is the rule of the office. And when a child leaves the school, the seat is given back. C++ does the same for objects.
+
 ## Constructor
+
+**Problem:** Amit made a Student object and forgot to call `set()`. The marks were garbage. Can this work be done by itself?
+
+![Student s calls the constructor by itself, and then s is ready.](img/ctor-first-day.svg)
 
 A **constructor** is a special member function that runs **by itself when an object is created**. It gives the data its first values.
 
@@ -14,7 +20,17 @@ A **constructor** is a special member function that runs **by itself when an obj
 
 > **Past paper (TRE 2, Class 11–12):** A constructor is called when **an object is created**.
 
+> Q: A class is Fan. What is the name of its constructor?
+>
+> **Fan**
+
+> Q: Is `void Fan() { }` a constructor?
+>
+> **No.** A constructor has no return type, not even void. This line is an **error**.
+
 ## Types of constructor
+
+![Box b1 uses Box(), b2(3) uses Box(int) and b3(2, 5) uses Box(int, int).](img/ctor-pick.svg)
 
 | Type | Example |
 |---|---|
@@ -41,6 +57,8 @@ int main() {
 
 ### Ways to call it
 
+![Box b() declares a function. Box b makes an object.](img/box-bracket-trap.svg)
+
 | Code | Meaning |
 |---|---|
 | `Box b(5);` | **Implicit** call |
@@ -53,7 +71,17 @@ int main() {
 
 > **Exam trap:** If a class has both `A()` and `A(int n = 0)`, then `A a;` is an **ambiguous** error.
 
+> Q: Which line does not make an object: `Box a;` `Box a{};` or `Box a();`?
+>
+> **`Box a();`** It declares a function.
+
+> Q: The constructor is `explicit Box(int)`. Is `Box b = 5;` right?
+>
+> **No.** But `Box b(5);` works.
+
 ## What the compiler gives free
+
+![With no constructor of your own you get all four. With Box(int) you lose only the default constructor.](img/free-gifts.svg)
 
 | If you write | Compiler still gives |
 |---|---|
@@ -66,7 +94,17 @@ int main() {
 
 > **Past paper (TRE 2):** If you write none, the compiler gives the **default constructor and the copy constructor** (never a parameterized one).
 
+> Q: A class has only `A(int x)`. Is `A obj;` right?
+>
+> **No.** There is no default constructor now.
+
+> Q: Is `A obj2 = obj1;` still possible in this class?
+>
+> **Yes.** The copy constructor is still given.
+
 ## Copy constructor
+
+![In Box b = a, b is born now: copy constructor. In c = a, c is old: assignment.](img/copy-or-assign.svg)
 
 Makes a **new** object from an old one of the same class.
 
@@ -87,6 +125,12 @@ Since **C++17**, `Box b = Box(5);` makes no copy at all. Only one object is crea
 
 ### Shallow copy and deep copy
 
+**Problem:** Ravi and Meena share one notebook. Ravi tears a page, and Meena loses it too. Two notebooks are safer.
+
+![Both objects point to the same 5. A change is seen by both, and both will delete it.](img/shallow-copy.svg)
+
+![Each object points to its own memory.](img/deep-copy.svg)
+
 | Shallow (given free) | Deep (you write it) |
 |---|---|
 | Copies only the **address** in a pointer | Takes **new memory** and copies the value |
@@ -94,6 +138,8 @@ Since **C++17**, `Box b = Box(5);` makes no copy at all. Only one object is crea
 | Danger: a change shows in both, and **double delete** | Safe |
 
 **Rule of three:** if you write one of these, write all three: **destructor, copy constructor, copy assignment operator**. (With move functions it is the rule of five.)
+
+![Three boxes: destructor, copy constructor and copy assignment.](img/rule-of-three.svg)
 
 ```cpp
 class Buf {
@@ -112,6 +158,18 @@ int main() {
 ```
 
 Without our copy constructor, both would show 9.
+
+> Q: `A p; A q = p; q = p;` How many times does the copy constructor run?
+>
+> **Once**, in `A q = p;`. The last one is assignment.
+
+> Q: A class has `int *p` and uses `new`. Is the free copy constructor safe?
+>
+> **No.** It makes a shallow copy.
+
+> Q: Why is the argument of the copy constructor a reference?
+>
+> Passing by value would call the copy constructor **again and again**.
 
 ## Member initialiser list
 
@@ -140,11 +198,21 @@ The list is a **must** for:
 
 > **Exam trap:** Members get their values in the order they are **declared in the class**, not the order in the list.
 
+![x is declared before y. So x(y) runs before y(5), and x gets garbage.](img/init-order.svg)
+
 **Delegating constructor (C++11):** one constructor calls another: `Time(int h) : Time(h, 30) { }`. The called one runs first.
+
+![Time(9) calls Time(9, 30), and the object is 9:30.](img/delegating.svg)
 
 **Dynamic initialisation of objects:** the values come at run time, for example from `cin`.
 
+> Q: A class has `const int id;`. Where must id get its value?
+>
+> In the **initialiser list** (or with a default value in the class), not in the body.
+
 ## Destructor
+
+**Problem:** When a child leaves, the seat and the locker must be given back. If not, soon there are no free lockers.
 
 A **destructor** runs by itself when an object **ends**. It frees memory and closes files.
 
@@ -161,7 +229,11 @@ A **destructor** runs by itself when an object **ends**. It frees memory and clo
 | Global | After `main()` ends. Created **before** `main()` starts |
 | Made with `new` | Only when you write **`delete`** |
 
+![Long bars for global and static objects, a short bar for a local object, and a bar from new to delete.](img/object-lifetimes.svg)
+
 ### Order (asked very often)
+
+![Ca Cb M Db Da. b is born last and destroyed first.](img/reverse-destroy.svg)
 
 **Destroyed in the reverse order of creation.**
 
@@ -182,6 +254,10 @@ int main() {
 - An object inside a loop is made and destroyed in **every** round.
 - If a class has a **member object**: the member's constructor runs **first**, then the class's own. The destructor order is the opposite.
 
+![Three rounds of a loop. In each round the object is made and is gone.](img/loop-object.svg)
+
+![First Engine E, then Car C. At the end Car c, then Engine e.](img/member-order.svg)
+
 ```cpp
 class Engine { public: Engine() { cout << "E"; } ~Engine() { cout << "e"; } };
 class Car {
@@ -200,6 +276,22 @@ int main() { Car x; }      // prints: ECce
 | Can be overloaded | Cannot |
 | Many in one class | Only one |
 | Cannot be virtual | Can be virtual |
+
+> Q: Three objects a, b, c are made in this order in main. In which order are they destroyed?
+>
+> **c, b, a**
+
+> Q: How many destructors can one class have?
+>
+> Only **one**.
+
+> Q: An object is made with `new` and `delete` is never written. Does its destructor run?
+>
+> **No.**
+
+> Q: `for (int i = 0; i < 4; i++) { A x; }` How many times does the destructor run?
+>
+> **4** times.
 
 ## Quick revision
 

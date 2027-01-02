@@ -1,6 +1,12 @@
 # Classes, Objects & Structures
 
+**Our story.** Until now the marks, the names and the functions lie in different places. Mr. Das, the clerk, once changed the fees by mistake. Imran says, "Let us put each student in a box: data inside, and only a few doors." This box is a class.
+
 ## Two styles of programming
+
+**Problem:** In an open office everybody can take any file. In a good office you ask the clerk at the window.
+
+![On the left, functions share one open data. On the right, each object has its own data and functions.](img/pop-oop.svg)
 
 | Procedural (POP), like C | Object-oriented (OOP), like C++ |
 |---|---|
@@ -17,7 +23,17 @@ OOP became popular because of the **software crisis**: big programs were late, c
 - C++ is **not pure** OOP, because `main()` and other functions can be outside a class.
 - **Object-based** language: has objects and data hiding but **no inheritance and no dynamic binding** (example: early Visual Basic, Ada 83).
 
+> Q: Which style is top-down, procedural or object-oriented?
+>
+> **Procedural.** OOP is bottom-up.
+
+> Q: Which was the first OOP language?
+>
+> **Simula 67.**
+
 ## Main ideas of OOP
+
+![Encapsulation, abstraction, inheritance and polymorphism, with a short meaning for each.](img/four-pillars.svg)
 
 | Idea | Simple meaning |
 |---|---|
@@ -31,11 +47,17 @@ OOP became popular because of the **software crisis**: big programs were late, c
 | **Dynamic binding** | Which function runs is decided at **run time** |
 | **Message passing** | Objects talk by calling functions |
 
+![A capsule with data in one half and functions in the other half.](img/encapsulation.svg)
+
+![An ATM shows two buttons. The wires and the network are hidden.](img/abstraction.svg)
+
 - **Four pillars:** encapsulation, abstraction, inheritance, polymorphism.
 - A class is also called an **Abstract Data Type (ADT)**.
 - In `employee.salary(name);` the **object** is employee, the **message** is salary, the **information** is name.
 - **Modularity** = dividing a program into small separate parts.
 - **Grady Booch:** an object has **state, behaviour and identity**. Major parts of the object model: abstraction, encapsulation, modularity, hierarchy. Minor parts: typing, concurrency, **persistence**.
+
+![main sends employee.salary(name). The object is employee, the message is salary and the information is name.](img/message-passing.svg)
 
 > **Past paper (TRE 1, 2):** Wrapping of data and functions = **encapsulation**. A **pure** OOP language must support encapsulation, inheritance **and** polymorphism. Reuse of code = **inheritance**. An object is an **instance of its class**.
 
@@ -43,7 +65,23 @@ OOP became popular because of the **software crisis**: big programs were late, c
 
 **Uses:** real-time systems, simulation, object databases, AI and expert systems, CAD/CAM, GUI programs.
 
+> Q: You drive a car but do not know how the engine works. Which idea is this?
+>
+> **Abstraction.**
+
+> Q: Data and functions are kept in one class. Which idea?
+>
+> **Encapsulation.**
+
+> Q: The same `+` adds numbers and joins strings. Which idea?
+>
+> **Polymorphism.**
+
 ## Class and object
+
+**Problem:** The admission form is printed once. But 500 students fill it, and each copy has its own name.
+
+![The class Student is the plan. s1 has roll 1 and the name Ravi. s2 has roll 2 and the name Meena.](img/class-objects.svg)
 
 ```cpp
 class Box {
@@ -68,9 +106,27 @@ int main() {
 - `b = a;` copies all data, member by member. But `a == b` and `a + b` do **not** work until you overload them.
 - Objects can be made on the stack (`Box b;`) or the heap (`new Box`). `new` is not needed.
 
+![Three objects have their own data, but they all use one copy of the functions.](img/shared-functions.svg)
+
 > **Past paper (TRE 2):** "What does a class hold?" Array, data, and data with functions are all true, so the answer was **More than one of the above**. Class members are defined outside using **::**.
 
+> Q: 100 objects of a class are made. How many copies of its functions are in memory?
+>
+> **One.**
+
+> Q: Does `class Box { int a; };` take memory for a?
+>
+> **No.** Memory is given when an **object** is made.
+
+> Q: What is missing in `class A { int x; }` ?
+>
+> The **semicolon** at the end.
+
 ## Access specifiers
+
+**Problem:** Your diary is only for you. The family photo is for the family. The notice board is for everybody.
+
+![A table: private only in the same class, protected also in the child class, public everywhere.](img/access-gates.svg)
 
 C++ has **three**: public, private, protected.
 
@@ -86,7 +142,21 @@ C++ has **three**: public, private, protected.
 - Control is **per class, not per object**. A function of `Account` can read the private data of **another** `Account` object.
 - Private data is used from outside through public functions: **getter** and **setter**.
 
+> Q: `class A { int x; };` Can main write `a.x = 5;`?
+>
+> **No.** x is private by default.
+
+> Q: And if it is `struct A`?
+>
+> **Yes.** It is public by default.
+
+> Q: Can a function of Account read the private balance of another Account?
+>
+> **Yes.** Control is per class.
+
 ## Objects and functions
+
+![2:45 and 3:30 give 5:75, and this is 6:15.](img/time-add.svg)
 
 An object can be passed by value (copy), by reference or by pointer. A function can also return an object.
 
@@ -112,6 +182,8 @@ int main() {
 
 ## Special kinds of class
 
+![Three empty objects at the addresses 1000, 1001 and 1002.](img/empty-class-size.svg)
+
 | Kind | Meaning | Rules |
 |---|---|---|
 | **Empty class** | No members | Size is **1 byte**, so that every object has its own address |
@@ -120,11 +192,21 @@ int main() {
 | **Nested class** | Class inside a class | Outside, write `Outer::Inner`. It can use private members of an Outer object, but Outer cannot use private members of Inner |
 | **Singleton** | Only **one** object is ever made | Private constructor + a static function that gives the object |
 
+![The class Inner is inside the class Outer. Inner can use private members of Outer, but not the other way.](img/nested-class.svg)
+
 A class **cannot** have an object of itself as a member: `Node next;` is an error. A **pointer** is fine: `Node *next;`.
+
+![A box in a box in a box never ends. A pointer to the next node is fine.](img/self-member.svg)
 
 > **Past paper (TRE 2):** If a class has no name, it is **allowed**, but you cannot write a constructor or a destructor for it. The printed options were "will not have the constructor" and "will not have the destructor", and the BPSC key chose the **destructor** one.
 
+> Q: The school wants only one object of class Principal. What is this kind called?
+>
+> A **singleton**.
+
 ## Structure in C++
+
+![struct has an open door, public. class has a closed door, private.](img/struct-class.svg)
 
 In C++, `struct` and `class` are **almost the same**. A struct can have functions, constructors, a destructor, private members, virtual functions and inheritance.
 
@@ -141,7 +223,15 @@ The default inheritance depends on the **derived** one: `struct D : B` is public
 
 > **Past paper (TRE 1, 2):** In structures members are **public** by default, in classes they are **private** by default.
 
+> Q: `class D : B { };` Is it public or private inheritance?
+>
+> **Private**, because D is a class.
+
 ## Union
+
+**Problem:** Two teachers share one chair. Only one of them can sit at a time.
+
+![In a struct the int and the double have their own places. In a union they use the same 8 bytes.](img/union-memory.svg)
 
 All members **share the same memory**. Its size is at least that of the **biggest** member. Only the last stored member is valid.
 
@@ -157,7 +247,17 @@ int main() {
 }
 ```
 
+> Q: A union has a `char`, an `int` and a `double`. What is its size on a normal computer?
+>
+> **8**, the size of the biggest member.
+
+> Q: Can a union have virtual functions?
+>
+> **No.**
+
 ## Enum
+
+![MON, TUE, WED are 0, 1, 2. Red, Green, Blue are 1, 2, 5.](img/enum-values.svg)
 
 An **enum** gives names to int values. It starts from **0**, and each next one is **+1**.
 
@@ -181,12 +281,32 @@ int main() {
 - `Day d = 2;` is an error in C++ (fine in C).
 - You can choose the type: `enum class Small : char { A, B };` has size 1. The default for `enum class` is int, size 4.
 
+> Q: `enum { A = 3, B, C = 10, D };` What are B and D?
+>
+> B = **4**, D = **11**.
+
+> Q: Which one changes to int by itself: `enum` or `enum class`?
+>
+> The old **`enum`**.
+
 ## Design words
+
+![A class box with the signs minus, hash, tilde and plus.](img/uml-box.svg)
+
+![A Car is a Vehicle. A Car has an Engine.](img/is-a-has-a.svg)
 
 - Order of work: **OOA (analysis) → OOD (design) → OOP (coding)**.
 - **UML class diagram:** `+` public, `-` private, `#` protected, `~` package.
 - **has-a** = one object inside another (**composition**). A car has an engine.
 - **is-a** = inheritance. A sports car is a car.
+
+> Q: In UML, what does `#` mean?
+>
+> **protected**
+
+> Q: "A library has books." is-a or has-a?
+>
+> **has-a**
 
 ## Quick revision
 

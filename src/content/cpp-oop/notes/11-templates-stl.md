@@ -1,10 +1,14 @@
 # Templates, STL & Modern C++
 
+**Our story.** Amit wrote a function for the bigger of two ints. Then Meena wanted it for doubles, and Ravi for letters. Three functions with the same body! Imran brings a cake mould and says, "Make one mould, and pour in any type."
+
 ## Templates
 
 A **template** is one pattern that works for **many data types**. This is **generic programming**. It is **compile-time** polymorphism.
 
 ### Function template
+
+![One template bigger with T makes three functions: for int, double and char.](img/template-mould.svg)
 
 ```cpp
 template <class T>                    // typename T is the same
@@ -21,7 +25,19 @@ int main() {
 - If a normal function and a template match equally, the **normal function** is used. `f<>(1)` forces the template.
 - Each type gets its **own** static variable.
 
+![bigger(2, 3.5) is an error, because T cannot be int and double. bigger<double>(2, 3.5) is right.](img/template-conflict.svg)
+
+> Q: `bigger(4, 9)` and `bigger(1, 2)` are both called. How many functions are made?
+>
+> **One**, for int. The same type uses the same function.
+
+> Q: Template or macro: which one checks types?
+>
+> The **template**.
+
 ### Class template
+
+![Box<T> makes Box<int> with 65 and Box<char> with A.](img/class-template-box.svg)
 
 ```cpp
 template <class T>
@@ -48,6 +64,8 @@ int main() {
 | Guess the type (C++17) | `Box b(5);` gives `Box<int>` |
 | Template in a normal class | A member function can be a template. It cannot be virtual |
 
+![Box<T> is for all types. Box<char> is a special version for char.](img/specialisation.svg)
+
 | Overloading | Template |
 |---|---|
 | Write a body for each type | Write **one** body |
@@ -57,11 +75,21 @@ int main() {
 |---|---|
 | No type check | Type check |
 
+> Q: The class is `template <class T> class Box`. How do you make a Box of double?
+>
+> **`Box<double> b(2.5);`**
+
 ## STL (Standard Template Library)
+
+**Problem:** Do not build a cupboard each time. The STL is a shop with ready cupboards, and with workers who can sort them.
 
 Designed by **Alexander Stepanov**. Three main parts: **containers, algorithms, iterators**.
 
+![Iterators stand between containers and algorithms.](img/stl-three.svg)
+
 ### Containers
+
+![Four boxes: sequence, associative, unordered and adaptors.](img/container-families.svg)
 
 | Group | Containers |
 |---|---|
@@ -81,6 +109,12 @@ Designed by **Alexander Stepanov**. Three main parts: **containers, algorithms, 
 | **queue** | FIFO: `push`, `pop`, `front`, `back` |
 | **priority_queue** | `top()` gives the **largest** |
 
+![A vector is a row of seats with v[2]. A list is a chain of nodes with links both ways.](img/vector-list.svg)
+
+![Ravi, Amit and Meena are put in the map. It keeps them as Amit, Meena, Ravi.](img/map-sorted.svg)
+
+![From 1, 2, 3 a stack gives 3 and a queue gives 1. A priority queue gives the largest.](img/adaptors.svg)
+
 ```cpp
 int main() {
     vector<int> v = {40, 10, 30};
@@ -93,11 +127,33 @@ int main() {
 }
 ```
 
+![The vector after each line: push_back, sort, insert and erase.](img/vector-steps.svg)
+
 - `v.at(i)` checks the index and **throws out_of_range**. `v[i]` does not check.
 - `vector<int> v(3, 7);` is **7 7 7**. `vector<int> v{3, 7};` is **3 7**.
 - `m["x"]` in a map **adds the key** with 0 if it is not there. `m["a"] = 8` again only changes the value.
 - `pop()` in stack and queue removes but **returns nothing**. Use `top()` or `front()` first.
 - `list` has its own `sort()`, because `std::sort` needs random access.
+
+> Q: You need unique roll numbers, always sorted. Which container?
+>
+> **set**
+
+> Q: You need name → phone number. Which container?
+>
+> **map**
+
+> Q: `priority_queue<int> q;` push 3, 8, 5. What is `q.top()`?
+>
+> **8**
+
+> Q: `vector<int> v(4, 9);` What is inside?
+>
+> **9 9 9 9**
+
+> Q: `map<string,int> m; m["a"]++; m["a"]++;` What is m["a"]?
+>
+> **2**
 
 ### Algorithms
 
@@ -110,7 +166,17 @@ int main() {
 | `binary_search` | Needs sorted data | `<algorithm>` |
 | `accumulate(a, b, 10)` | Sum, starting from 10 | `<numeric>` |
 
+> Q: `max_element(a, a + 5)` gives an iterator. How do you print the value?
+>
+> Put `*` in front: `cout << *max_element(a, a + 5);`
+
+> Q: What must be true before you use `binary_search`?
+>
+> The data must be **sorted**.
+
 ### Iterators
+
+![begin() is at 15. end() is at the empty place after 30.](img/begin-end.svg)
 
 An **iterator** works like a pointer that moves over a container. `begin()` = first element. `end()` = **one place after** the last.
 
@@ -123,7 +189,15 @@ Five kinds: **input, output, forward, bidirectional, random access**.
 | forward_list, unordered ones | Forward |
 | stack, queue, priority_queue | **None** |
 
+![Five steps: input, output, forward, bidirectional and random access.](img/iterator-ladder.svg)
+
+> Q: Can you use an iterator on a stack?
+>
+> **No.** Adaptors have no iterators.
+
 ## Type traits
+
+![For int a[2][7], the rank is 2 and the extent is 2.](img/rank-extent.svg)
 
 These give facts about a **type**, while **compiling**. Header **`<type_traits>`** (C++11).
 
@@ -141,7 +215,19 @@ These give facts about a **type**, while **compiling**. Header **`<type_traits>`
 
 > **Past paper (TRE 1, 2):** `is_array()` checks whether the given variable is an **array** or not. `rank()` gives the **dimension** of the array.
 
+> Q: What is `rank<int[5][6]>::value`?
+>
+> **2**
+
+> Q: What is `extent<int[5][6], 1>::value`?
+>
+> **6**
+
 ## Modern C++ (C++11 and later)
+
+![int b = 2.5 gives 2. int b{2.5} is an error.](img/narrowing.svg)
+
+![In a copy the data is written again. In a move the same data goes to b and a is empty.](img/move-copy.svg)
 
 | Feature | Meaning |
 |---|---|
@@ -161,6 +247,8 @@ These give facts about a **type**, while **compiling**. Header **`<type_traits>`
 **Move** is faster than copy: it **takes** the data from a temporary object and does not make a new copy.
 
 ### Lambda
+
+![The three parts of a lambda: the capture, the input and the work.](img/lambda-parts.svg)
 
 `[capture](parameters) -> return type { body }`
 
@@ -182,12 +270,22 @@ int main() {
 }
 ```
 
+> Q: `int k = 3; auto f = [k](int x) { return x * k; }; k = 10; cout << f(2);` What is printed?
+>
+> **6.** The lambda keeps the old copy of k.
+
+> Q: And with `[&k]`?
+>
+> **20**
+
 ### pair, tuple and std::array
 
 - `pair<string, int> p("Bihar", 38);` → `p.first`, `p.second`. `make_pair(2, 'x')` also works. **tuple** holds many values: `get<0>(t)`.
 - `array<int, 4> a;` has a fixed size but **can be copied** with `=`. It has `size()` and `at()`.
 
 ## Data structures with classes
+
+![t is at the old top 3, and top moves to 2. Then t is deleted.](img/linked-pop.svg)
 
 Stack with an array: keep `top` private and start it at **−1**. Linked stack:
 
@@ -214,6 +312,10 @@ int main() {
 ```
 
 Never `delete` the node **before** reading its `next`.
+
+> Q: In an array stack, what is top when the stack is empty?
+>
+> **−1**
 
 ## Quick revision
 

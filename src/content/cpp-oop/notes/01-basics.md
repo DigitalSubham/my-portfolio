@@ -1,8 +1,14 @@
 # C++ Basics & Data Types
 
+**Our story.** Sunrise School wants its own small app for marks, fees and attendance. Imran, the computer teacher, decides to write it in C++. Ravi, Meena and Amit learn the language with him. In this note they write their very first program.
+
 All examples in these C++ notes start with `#include <iostream>` and `using namespace std;`, even when the lines are not shown.
 
 ## History
+
+**Problem:** Imran likes C because it is fast. But big programs in C become hard to manage. Bjarne Stroustrup had the same problem in 1979.
+
+![A time line: 1979 C with Classes, 1983 the name C++, 1998 the first standard, then 2011, 2017 and 2020.](img/cpp-history.svg)
 
 - Made by **Bjarne Stroustrup** at **AT&T Bell Laboratories**, USA.
 - Started in **1979** as **"C with Classes"**. Renamed **C++ in 1983**. `++` means "one step more than C".
@@ -18,7 +24,21 @@ All examples in these C++ notes start with `#include <iostream>` and `using name
 
 > **Past paper (TRE 2):** C++ was created by **Bjarne Stroustrup**. (Dennis Ritchie created C.) C++ uses the **bottom-up** approach. A language in which you can create new data types is called **extensible**.
 
+> Q: What was the first name of C++?
+>
+> **C with Classes.**
+
+> Q: Which language gave the idea of classes?
+>
+> **Simula 67.**
+
+> Q: Did C++ get its name in 1979 or in 1983?
+>
+> In **1983**.
+
 ## C vs C++
+
+![C++ is almost all of C, plus classes, new, references, overloading, templates, exceptions and namespaces.](img/c-to-cpp.svg)
 
 | C | C++ |
 |---|---|
@@ -43,7 +63,17 @@ C++ is **almost** a superset of C. Most C programs run in C++, but not all. Thes
 
 `int f();` means **no arguments** in C++. In older C (up to C17) it means "arguments not told".
 
+> Q: What is `sizeof('A')` in C++, and why?
+>
+> **1**, because `'A'` is a **char** in C++. In C it is an int.
+
+> Q: `int *p = malloc(4);` is fine in C. Why not in C++?
+>
+> `void*` needs a **cast** in C++.
+
 ## Structure of a program
+
+![A small program. Each line has a note: bring the tools, short names, the start, print Hello, and return 0.](img/program-parts.svg)
 
 Usual order: **include files → class declaration → member function definitions → main()**.
 
@@ -63,11 +93,19 @@ int main() {
 
 ### From source to running program
 
+![a.cpp goes to the compiler and becomes a.obj. The linker makes a.exe. Then it runs and prints Hello.](img/compile-steps.svg)
+
 Source `.cpp` → (compiler) → object file `.obj` or `.o` → (linker) → `.exe`
 
 Extensions `.cpp`, `.cc` and `.cxx` are all C++ source files. A header you write yourself uses **.h** and is included with quotes: `#include "my.h"`.
 
+> Q: Which tool joins the object files into one program?
+>
+> The **linker**.
+
 ### Types of error
+
+![Syntax and semantic errors come while compiling, linker errors while linking, run-time errors while running. Nobody tells a logical error.](img/error-types.svg)
 
 | Error | Found when | Example |
 |---|---|---|
@@ -76,6 +114,18 @@ Extensions `.cpp`, `.cc` and `.cxx` are all C++ source files. A header you write
 | **Linker** | Linking | Function is declared and called, but its body is missing |
 | **Run-time** | Running | Endless recursion, using a deleted pointer |
 | **Logical** | Never reported | Wrong formula, so a wrong answer |
+
+> Q: Ravi writes `avg = a + b / 2;` in place of `(a + b) / 2`. Which error is it?
+>
+> A **logical** error. The program runs but the answer is wrong.
+
+> Q: Meena forgets one semicolon. Which error?
+>
+> A **syntax** error.
+
+> Q: A function is declared and called, but it has no body. Which error?
+>
+> A **linker** error.
 
 ### Turbo C++ facts (old DOS compiler)
 
@@ -94,6 +144,8 @@ Extensions `.cpp`, `.cc` and `.cxx` are all C++ source files. A header you write
 
 ## cin, cout, cerr, clog
 
+![Data comes from the keyboard through cin. cout goes to the screen, clog waits in a buffer and cerr goes at once.](img/stream-objects.svg)
+
 These are **objects**, not keywords and not functions. They are declared in `<iostream>`.
 
 | Object | Class | Use |
@@ -103,7 +155,19 @@ These are **objects**, not keywords and not functions. They are declared in `<io
 | `cerr` | ostream | Errors, **not buffered** (shown at once) |
 | `clog` | ostream | Log messages, buffered |
 
+> Q: The program may crash soon, and you must see the message. cerr or clog?
+>
+> **cerr**, because it is not buffered.
+
+> Q: Is `cout` a keyword?
+>
+> **No.** It is an **object** of class ostream.
+
 ## Namespace
+
+**Problem:** There is a Ravi in class 9A and also a Ravi in class 9B. How do we call the right one? We say "9A, Ravi".
+
+![Box A has x = 10 and box B has x = 99. We write A::x and B::x.](img/namespace-boxes.svg)
 
 A **namespace** is a named box for names, so that two same names do not clash.
 
@@ -121,7 +185,13 @@ int main() {
 - A namespace without a name can be used only in its own file.
 - A **local variable wins** over a name that came from `using namespace`.
 
+> Q: You wrote only `using std::cout;`. Can you now write `endl` alone?
+>
+> **No.** Write `std::endl`.
+
 ## Data types
+
+![Built-in types, user-defined types and derived types in three boxes.](img/type-groups.svg)
 
 | Group | Types |
 |---|---|
@@ -152,7 +222,17 @@ int main() {
 | `#define N 5` | Only text replacement. No type check |
 | `enum { N = 5 };` | Names for int values |
 
+> Q: Which one has no type check: `const int N = 5;` or `#define N 5`?
+>
+> **`#define`.** It only replaces text.
+
+> Q: What is the type of `auto x = 5 / 2.0;`?
+>
+> **double**, with value 2.5.
+
 ### Storage classes
+
+![A normal variable prints 1 1 1 in three calls. A static variable prints 1 2 3.](img/static-local.svg)
 
 | Word | Meaning |
 |---|---|
@@ -162,7 +242,15 @@ int main() {
 | `mutable` | This member can change even in a const object |
 | `auto` | Old meaning "local variable". Since C++11: find the type |
 
+> Q: A function has `static int n = 10; n += 5; cout << n;`. It is called two times. What is printed?
+>
+> **15** and then **20**.
+
 ## Reference
+
+**Problem:** At home Ravi is called "Guddu". Two names, but only one boy. If Guddu gets a sweet, Ravi has it.
+
+![The box a has a second name r. After r = b, the value 8 is copied into a.](img/reference-nickname.svg)
 
 A **reference** is a **second name** for the same variable.
 
@@ -184,9 +272,21 @@ int main() {
 | Used like a normal variable | Needs `*` to get the value |
 | `sizeof` gives the size of the variable | `sizeof` gives the size of the pointer |
 
+![A reference is a second name on the same box. A pointer is its own box with an address.](img/reference-pointer.svg)
+
 `int &s = 10;` is an **error**, but `const int &s = 10;` is fine. A const reference can hold a fixed value.
 
+> Q: `int a = 3; int &r = a; r++;` What is a?
+>
+> **4.** r is another name of a.
+
+> Q: Is `int &r;` allowed?
+>
+> **No.** A reference must get a variable at once.
+
 ## Type casting
+
+![The four casts with one short line for each.](img/four-casts.svg)
 
 | Cast | Use |
 |---|---|
@@ -197,7 +297,21 @@ int main() {
 
 Old forms also work: `(int)9.9` and `int(9.9)`. Going to int **cuts** the decimal part: 9.99 → 9.
 
+> Q: Which cast can remove const?
+>
+> **`const_cast`.**
+
+> Q: Which cast is checked at run time?
+>
+> **`dynamic_cast`.**
+
+> Q: What is `int(7.99)`?
+>
+> **7.** The decimal part is cut.
+
 ## The string class
+
+![The word banana with index 0 to 5. substr(1, 3) takes the letters a n a.](img/string-index.svg)
 
 Needs `<string>`. Take `string s = "banana";`
 
@@ -222,6 +336,8 @@ Needs `<string>`. Take `string s = "banana";`
 
 ### Reading text
 
+![In "Ram Kumar", cin takes Ram. getline takes the space and Kumar.](img/cin-getline.svg)
+
 | Code | What it reads |
 |---|---|
 | `cin >> s` | One **word**. Skips spaces before it, stops at a space |
@@ -234,7 +350,21 @@ If the input is `Ram Kumar`, then `cin >> a; getline(cin, b);` gives a = `Ram` a
 
 > **Past paper (TRE 2):** To read one character we write `cin.get(ch)`. The options had only `get(ch)` without `cin`, so the answer was **None of the above**.
 
+> Q: `string s = "computer"; cout << s.substr(3, 3);` What is printed?
+>
+> **`put`**: start at index 3 and take 3 letters.
+
+> Q: The user types `Amit Raj`. What does `cin >> s` store?
+>
+> Only **`Amit`**.
+
+> Q: `s.at(50)` and `s[50]` on a short string: which one throws an exception?
+>
+> **`s.at(50)`**
+
 ## Header files
+
+![string.h becomes cstring, and math.h becomes cmath.](img/header-rename.svg)
 
 | Turbo C++ | Standard C++ | Has |
 |---|---|---|
@@ -251,6 +381,16 @@ Rule for C headers: **drop `.h` and put `c` in front**. `<cstring>` and `<string
 
 - Turbo C++ only: `strupr()` = capitals, `strlwr()` = small letters, `strrev()` = reverse, `strcmpi()` = compare, ignoring capital and small.
 - Turbo C++ `random(n)` gives **0 to n − 1**. So `random(5) + 10` gives **10 to 14**. The standard way is `rand() % 5 + 10`.
+
+![The five possible values 10, 11, 12, 13 and 14.](img/random-range.svg)
+
+> Q: Which header has `setw`?
+>
+> **`<iomanip>`**
+
+> Q: Turbo C++: what can `random(6) + 1` give?
+>
+> **1 to 6**, like a dice.
 
 ## Quick revision
 

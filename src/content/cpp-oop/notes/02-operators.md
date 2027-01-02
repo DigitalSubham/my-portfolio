@@ -1,6 +1,12 @@
 # C++ operators & output
 
+**Our story.** The first program works. Now Amit wants to print a neat mark sheet: totals, percentages, and numbers in straight columns. For this he needs operators and a few tricks of `cout`.
+
 ## Operators at a glance
+
+**Problem:** There are 17 sweets for 5 children. How many does each child get, and how many are left?
+
+![17 sweets in three groups of 5, and 2 are left.](img/int-division.svg)
 
 | Type | Operators |
 |---|---|
@@ -17,6 +23,8 @@
 - `&&` and `||` stop early when the answer is already known (**short circuit**).
 - Words can be used in place of signs: `and`, `or`, `not`, `bitand`, `bitor`, `xor`, `compl`.
 
+![For && a false first part is enough. For || a true first part is enough.](img/short-circuit.svg)
+
 **Kinds of expression (by the answer they give):** constant (`15 + 2`), integral (`x + int(2.5)`), float (`x * 2.5`), pointer (`&m`, `ptr + 1`), relational (`x > y`), logical (`x > y && a < b`), bitwise (`x << 2`).
 
 ### Precedence (high to low)
@@ -25,7 +33,23 @@
 
 Assignment and unary operators work **right to left**. Most others work left to right.
 
+> Q: `int x = 5; if (x > 9 && ++x) { } cout << x;` What is printed?
+>
+> **5.** The first part is false, so `++x` never runs.
+
+> Q: Find `2 + 3 * 4 % 5`.
+>
+> `*` and `%` go left to right: 12 % 5 = 2, then 2 + 2 = **4**.
+
+> Q: Find `19 / 4` and `19 % 4`.
+>
+> **4** and **3**.
+
 ## Scope resolution operator `::`
+
+**Problem:** There are three variables with the same name x. Which one will C++ take?
+
+![The block x = 30 is inside main x = 20, and this is inside the global x = 10.](img/scope-three-x.svg)
 
 It has these uses:
 
@@ -49,7 +73,13 @@ int main() {
 
 > **Past paper (TRE 2, Class 11–12):** The same program was asked with `i`. Answer **30, 10**. Members are defined outside a class using **::**.
 
+> Q: The global x is 1 and the local x is 2. What does `cout << x + ::x;` print?
+>
+> 2 + 1 = **3**.
+
 ## `<<` and `>>`
+
+![Data goes into cout with <<. Data comes out of cin with >>.](img/insertion-extraction.svg)
 
 | Operator | With | Name |
 |---|---|---|
@@ -66,13 +96,31 @@ int main() {
 
 Inside the brackets it is a shift: `5 << 2` = 5 × 2² = 20.
 
+![The bits of 5 move two places to the left and give 20.](img/shift-bits.svg)
+
 - **Left shift by n** = multiply by 2ⁿ. **Right shift by n** = divide by 2ⁿ (drop the decimal).
 - `cout << a << b` works as `(cout << a) << b`. Each `<<` returns the same stream. This is called **cascading**.
 - `cout << a & b;` is an **error**, because `<<` is done before `&`. Write `cout << (a & b);`
 - `cout << (x > y)` also needs brackets.
 - `cin >> n >> endl;` is an **error**. `endl` is only for output.
 
+![cout, then "Ravi", then 9, then endl, joined by << signs.](img/cout-chain.svg)
+
+![Without brackets the line is an error. With brackets around a & b it is right.](img/precedence-cout.svg)
+
 > **Exam trap:** `cout << i++ << " " << i++;` with i = 5. From **C++17** it prints `5 6`. Before C++17 the result was **undefined**.
+
+> Q: Find `3 << 4`.
+>
+> 3 × 2⁴ = **48**.
+
+> Q: Find `50 >> 2`.
+>
+> 50 ÷ 4 = 12.5 → **12**.
+
+> Q: Why is `cout << x > y;` an error?
+>
+> `<<` is done before `>`. Write `cout << (x > y);`
 
 ## char and bool in expressions
 
@@ -92,7 +140,17 @@ int main() {
 
 > **Past paper (TRE 2):** `p = ((x|y) + (a+b))` with x = 10, y = 5, a = true, b = false gives **16**.
 
+> Q: What does `cout << 'a' + 2;` print? (The code of a is 97.)
+>
+> **99**, because char + int is an int.
+
+> Q: And `cout << char('a' + 2);`?
+>
+> **c**
+
 ## Ternary operator
+
+![The bigger one of a = 4 and b = 9 is b, so b becomes 0.](img/ternary-left.svg)
 
 `condition ? value1 : value2`. In C++ it can stand on the **left** of `=` if both parts are variables:
 
@@ -104,7 +162,15 @@ int main() {
 }
 ```
 
+> Q: `int m = 35; cout << (m >= 33 ? "Pass" : "Fail");` What is printed?
+>
+> **Pass**
+
 ## Control statements
+
+![while checks the ticket first. do-while lets you go in first and checks later.](img/loop-check.svg)
+
+![The switch starts at case 2, falls into case 3 and stops at break. It prints BC.](img/switch-fall.svg)
 
 | Type | Statements |
 |---|---|
@@ -116,7 +182,17 @@ int main() {
 - In a `switch`, do not write `int n = 5;` directly under a `case` if more cases follow. The jump would skip it, so C++ gives an **error**. Put `{ }` around that case.
 - `float a = b = 12.5;` is an error if `b` was not declared before.
 
+> Q: `int i = 5; do { cout << i; } while (i < 3);` What is printed?
+>
+> **5.** do-while runs at least once.
+
+> Q: Can we write `switch (2.5)`?
+>
+> **No.** float and double are not allowed.
+
 ## sizeof for objects
+
+![Class P has 4 bytes for the int, 4 empty bytes and 8 bytes for the double. Class Q has 1, 3 empty and 4.](img/padding.svg)
 
 - Only **data members** take space. Functions take **no** space in the object.
 - **static** members are not counted.
@@ -131,6 +207,14 @@ int main() {
 }
 ```
 
+> Q: A class has one `int`, one `static int` and ten functions. What is sizeof its object?
+>
+> **4.** Only the normal int counts.
+
+> Q: What is the size of an empty class?
+>
+> **1**
+
 ## Pointer to member
 
 | Operator | Use |
@@ -139,7 +223,13 @@ int main() {
 | `.*` | Uses it with an **object**: `b.*pm` |
 | `->*` | Uses it with an **object pointer**: `p->*pm` |
 
+> Q: We have an object b and a member pointer pm. Which operator: `.*` or `->*`?
+>
+> **`.*`**, because b is an object. `->*` is for an object pointer.
+
 ## Formatting output
+
+**Problem:** Amit prints 5, 45 and 100 under each other, but the column is not straight. Which tool helps?
 
 Manipulators change how the output looks. Those that take a value need `<iomanip>`.
 
@@ -169,6 +259,12 @@ int main() {
 - `setw(3)` on `12345` still prints all five digits. Nothing is cut.
 - `'\n'` gives a new line but does **not** flush the buffer.
 
+![setw(5) gives three stars and 12. Then 34 comes without any width.](img/setw-fill.svg)
+
+![3.14159 becomes 3.14 with setprecision(3), and 3.142 with fixed.](img/precision.svg)
+
+![255 is ff in hex, 8 is 10 in oct, and 10 is 12 because oct stays on.](img/number-bases.svg)
+
 ### ios functions for the same work
 
 | Function | Same as |
@@ -191,9 +287,31 @@ int main() {
 }
 ```
 
+> Q: `cout << setfill('0') << setw(4) << 7;` What is printed?
+>
+> **0007**
+
+> Q: `cout << fixed << setprecision(2) << 2.5;` What is printed?
+>
+> **2.50**
+
+> Q: `cout << hex << 26;` What is printed?
+>
+> **1a**
+
+> Q: Which manipulator works only for the next item?
+>
+> **`setw`**
+
 ### Stream classes
 
+![ios is at the top. istream and ostream come from it, and iostream comes from both.](img/stream-family.svg)
+
 `ios` is the base. `istream` and `ostream` come from it. **`iostream`** comes from both. `ios` is a **virtual base class**, so there is only one copy of it.
+
+> Q: Which class is the base of istream and ostream?
+>
+> **ios**
 
 ## Quick revision
 
