@@ -1,8 +1,14 @@
 # Functional Dependencies & Normalization
 
+**Our story.** Before Imran came, Mr. Das kept everything in one big Excel sheet: student, branch, HOD and course. One HOD changed, and 200 rows had to be corrected. This topic shows how to cut such a table into clean, small tables.
+
 Normalization means dividing a badly designed table into better tables, so that the same fact is not stored again and again.
 
 ## Functional dependency (FD)
+
+**Problem:** if I tell you only a roll number, can you tell the name? If I tell you only a name, can you tell the roll number?
+
+![Each roll number goes to one name. But the name Asha goes to two roll numbers, 1 and 3.](img/fd-arrow.svg)
 
 **X → Y** means: if two rows have the same X, they must have the same Y. We say "X determines Y".
 
@@ -26,7 +32,13 @@ Normalization means dividing a badly designed table into better tables, so that 
 
 > **Exam trap:** one table can prove that an FD is **false**. It can never prove that it is always true, because new rows may come.
 
+> Q: Rows are (A=1, B=5), (A=2, B=5), (A=1, B=5). Does A → B hold? Does B → A hold?
+>
+> A → B **holds**. B → A **fails**, because B = 5 has A = 1 and 2.
+
 ## Types of FD
+
+![Partial: Name needs only Roll, a part of the key. Transitive: Roll gives Dept, and Dept gives HOD.](img/fd-types.svg)
 
 | Type | Meaning | Example |
 |---|---|---|
@@ -35,6 +47,10 @@ Normalization means dividing a badly designed table into better tables, so that 
 | Partial | A non-prime attribute depends on **part** of a candidate key | (Roll, Course) is the key, but Roll → Name |
 | Full | Needs the **whole** key | (Roll, Course) → Grade |
 | Transitive | Goes through a middle attribute | Roll → Dept, Dept → HOD |
+
+> Q: The key is (Student, Book). Is Book → Price partial or full?
+>
+> **Partial.** Price needs only a part of the key.
 
 ## Armstrong's axioms
 
@@ -59,6 +75,14 @@ Other rules come from these:
 
 > **Wrong step to avoid:** from XY → Z, you cannot say X → Z. Only the **right** side can be split.
 
+> Q: From X → Y we write XZ → YZ. Which rule?
+>
+> **Augmentation.**
+
+> Q: Can we split AB → C into A → C and B → C?
+>
+> **No.** Only the right side can be split.
+
 ## Attribute closure
 
 X⁺ (closure of X) is the set of everything that X can determine.
@@ -75,11 +99,17 @@ X⁺ (closure of X) is the set of everything that X can determine.
 
 (AB)⁺ = **{A, B, C, D, E}**. G is missing, so AB is not a super key.
 
+![Start with A and B, then add C, D and E one by one.](img/closure.svg)
+
 **Use of closure:**
 
 - If X⁺ has **all** attributes, X is a **super key**.
 - If no smaller part of X also does this, X is a **candidate key**.
 - To check whether X → Y follows from F, see whether Y is in X⁺.
+
+> Q: R(A,B,C), F = {A → B, B → C}. Find A⁺. Is A a key?
+>
+> A⁺ = **{A, B, C}**. Yes, A is a candidate key.
 
 ## Finding all candidate keys
 
@@ -95,12 +125,18 @@ X⁺ (closure of X) is the set of everything that X can determine.
 - C → A: replace A by C, giving CD. B → C: replace C by B, giving BD.
 - Keys: **AD, BD, CD**.
 
+![A, B and C lead to each other in a circle. No arrow comes to D, so D is in every key.](img/key-cycle.svg)
+
 **Example 2:** R(A,B,C,D), F = {AB → C, C → D, D → A}.
 
 - B must be in every key.
 - Keys: **AB, BC, BD**. ABD is not a candidate key, because it has an extra attribute.
 
 **Prime attribute:** it is in **at least one** candidate key. In Example 2, all four are prime.
+
+> Q: R(A,B,C,D), F = {A → B, C → D}. Find the candidate key.
+>
+> A and C are never on a right side. AC⁺ = ABCD. Only key: **AC**.
 
 ## Minimal cover
 
@@ -122,6 +158,10 @@ Answer: **{A → B, B → C, A → D}**.
 - An FD set can have **more than one** minimal cover.
 - **F and G are equivalent** if every FD of F follows from G, and every FD of G follows from F.
 
+> Q: F = {A → B, B → C, A → C}. Which FD is extra?
+>
+> **A → C**, because it comes from the other two.
+
 ## Why we normalize: three anomalies
 
 | Roll | Name | Branch | HOD |
@@ -138,7 +178,17 @@ Answer: **{A → B, B → C, A → D}**.
 
 **Solution:** make two tables, STUDENT(Roll, Name, Branch) and BRANCH(Branch, HOD).
 
+![In the big table Dr Rao is written twice. After splitting, each HOD is written once in the BRANCH table.](img/split-table.svg)
+
 Normalization does **not** make every query faster. More tables need more joins.
+
+> Q: A new branch cannot be added until a student joins it. Which anomaly?
+>
+> **Insertion** anomaly.
+
+> Q: The last ECE student leaves, and the HOD's name is lost. Which anomaly?
+>
+> **Deletion** anomaly.
 
 ## First normal form (1NF)
 
@@ -149,6 +199,10 @@ Every cell has **one atomic value**.
 | 101, Raj, "OS, CN" | 101, Raj, OS |
 | | 101, Raj, CN |
 
+> Q: The Phone cell has "98350…, 70041…". Is the table in 1NF?
+>
+> **No.** One cell must have one value.
+
 ## Second normal form (2NF)
 
 1NF + **no partial dependency**. Every non-prime attribute must depend on the **whole** of each candidate key.
@@ -158,6 +212,10 @@ Every cell has **one atomic value**.
 **Fix:** ITEM(OrderID, ProductID, Qty) and PRODUCT(ProductID, ProductName).
 
 > If every candidate key has only **one attribute**, a 1NF table is always in 2NF.
+
+> Q: A 1NF table has only one candidate key, RollNo. Is it in 2NF?
+>
+> **Yes.** A single-column key has no part, so there is no partial dependency.
 
 ## Third normal form (3NF)
 
@@ -172,13 +230,23 @@ Every cell has **one atomic value**.
 
 For most practical databases, **3NF is considered enough**.
 
+> Q: Roll is the key. Roll → Pin and Pin → City. Is it in 3NF?
+>
+> **No.** City comes through Pin. Make a separate table (Pin, City).
+
 ## BCNF
 
 For every non-trivial X → Y, **X must be a super key**. There is no second chance. It is also called 3.5NF.
 
 **In 3NF but not in BCNF:** R(A,B,C), F = {AB → C, C → B}. Keys are AB and AC. C → B is allowed in 3NF because B is prime. But C is not a super key, so it is not BCNF.
 
+> Q: X → A, where X is not a super key but A is prime. Is it allowed in 3NF and in BCNF?
+>
+> Allowed in **3NF**, not in **BCNF**.
+
 ## Finding the highest normal form
+
+![Ask: is every left side a super key? If yes, BCNF. If not, is the right side prime? 3NF. If not, is there no partial dependency? 2NF. Otherwise 1NF.](img/nf-check.svg)
 
 Check every FD in this order:
 
@@ -194,7 +262,13 @@ Check every FD in this order:
 | R(A,B,C): AB → C, C → B | AB, AC | 3NF | B is prime |
 | R(A,B,C,D): AB → CD, D → A | AB, BD | 3NF | A is prime |
 
+> Q: R(A,B,C), F = {A → B, B → C}. Highest normal form?
+>
+> The key is A. B → C is transitive, but nothing is partial. So **2NF**.
+
 ## Useful facts
+
+![Each higher normal form lies inside the lower one: 1NF, 2NF, 3NF, BCNF, 4NF, 5NF.](img/nf-ladder.svg)
 
 - 5NF → 4NF → BCNF → 3NF → 2NF → 1NF. A higher form always satisfies the lower ones.
 - A table with **no non-trivial FD** is always in BCNF.
@@ -203,7 +277,15 @@ Check every FD in this order:
 - If every candidate key is a single attribute and the table is in 3NF, it is also in BCNF.
 - BCNF removes redundancy caused by **FDs**. Redundancy from **multivalued dependencies** can remain.
 
+> Q: A table has only two columns. What is its normal form?
+>
+> At least **BCNF**, always.
+
 ## Decomposition
+
+**Problem:** we cut one table into two. When we join them again, will we get the same table?
+
+![A table with 2 rows is split on B. After joining, there are 4 rows, and 2 of them are false.](img/lossy-join.svg)
 
 Decomposition means dividing one table into two or more. A good one is **lossless**, and if possible **dependency preserving**.
 
@@ -235,6 +317,14 @@ Decomposition means dividing one table into two or more. A good one is **lossles
 
 **Making BCNF:** take a bad FD X → Y. Divide R into **(X⁺)** and **(X + the remaining attributes)**. Repeat until every part is in BCNF.
 
+> Q: R(A,B,C) with only A → B is divided into (A,B) and (A,C). Is it lossless?
+>
+> **Yes.** The common attribute A is a key of (A,B).
+
+> Q: Which form always allows dependency preserving: 3NF or BCNF?
+>
+> **3NF.**
+
 ## Multivalued dependency and 4NF
 
 **X →→ Y** means one X has a **set** of Y values, and that set does **not depend on** the other attributes.
@@ -248,6 +338,8 @@ Decomposition means dividing one table into two or more. A good one is **lossles
 
 Teachers and books have no connection, so every teacher is repeated with every book. Course →→ Teacher and Course →→ Book.
 
+![DBMS has two teachers and two books. They are not connected, so the table needs 2 × 2 = 4 rows.](img/mvd.svg)
+
 - Every FD is also an MVD.
 - X →→ Y is **trivial** if Y is inside X, or if X and Y together make the whole table.
 - **4NF:** for every non-trivial X →→ Y, X is a super key.
@@ -256,9 +348,17 @@ Teachers and books have no connection, so every teacher is repeated with every b
 
 > Roll → Name and Roll → Marks are ordinary FDs. They are not a multivalued problem, because one roll has only one name and one marks value.
 
+> Q: 3 teachers and 4 books for one course, not connected. How many rows in one table? How many after the fix?
+>
+> One table: 3 × 4 = **12**. Two tables: 3 + 4 = **7**.
+
 ## Fifth normal form (5NF)
 
 It is also called **PJNF** (Project-Join Normal Form). It is based on **join dependency**. The table cannot be divided further into smaller tables without losing information, except by using its candidate keys.
+
+> Q: What is the other name of 5NF?
+>
+> **PJNF**, Project-Join Normal Form.
 
 ## All forms in one table
 
@@ -271,9 +371,17 @@ It is also called **PJNF** (Project-Join Normal Form). It is based on **join dep
 | 4NF | Multivalued dependency |
 | 5NF | Join dependency |
 
+> Q: Which form removes transitive dependency, and which removes multivalued dependency?
+>
+> **3NF** and **4NF**.
+
 ## Denormalization
 
 It means **adding some redundancy on purpose** to make reading faster, because fewer joins are needed. The price is extra space and harder updates. It is common in data warehouses.
+
+> Q: Why would anyone add redundancy on purpose?
+>
+> For **faster reading**, because fewer joins are needed.
 
 ## Quick revision
 

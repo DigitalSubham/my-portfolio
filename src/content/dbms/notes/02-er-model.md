@@ -1,47 +1,52 @@
 # ER & EER Model
 
-The Entity-Relationship (ER) model is a drawing of the database made before creating tables. **Peter Chen** proposed it in 1976.
+**Our story.** Sunrise School wants a database. Before making any table, Imran draws the school on paper: who is there, and how they are connected. This drawing is the **Entity-Relationship (ER) model**. **Peter Chen** proposed it in 1976.
+
+![STUDENT with RollNo, Name, Phone and Age is joined to COURSE with CID and Title by the ENROLLS relationship, which has Marks.](img/school-er.svg)
+
+Rectangles are **things**, ellipses are their **details** and the diamond is the **connection**.
 
 ## Entity and entity set
 
-- An **entity** is one real thing we store data about. Example: the student Ravi.
-- An **entity set** is a group of the same kind of entities. Example: all students.
+- An **entity** is one real thing we store data about: the student Ravi.
+- An **entity set** is a group of the same kind of entities: all students.
 - An **entity type** is the description: STUDENT with RollNo, Name and City.
 
-## Strong and weak entities
-
-- A **strong entity** has its own key. Example: EMPLOYEE has EmpID.
-- A **weak entity** does not have enough attributes to form its own key. It depends on an **owner** entity.
-
-**Example:** DEPENDENT stores an employee's family members. Two employees can each have a child named Asha. So DepName alone cannot identify a dependent. We need the owner's key too.
-
-Primary key of DEPENDENT = **{EmpID, DepName}**.
-
-- `DepName` is the **partial key**, also called the **discriminator**. It separates the weak entities of the **same owner**.
-- The relationship joining a weak entity to its owner is the **identifying relationship**.
-- A weak entity always has **total participation** in it, because it cannot exist without an owner.
-
-> **Exam trap:** every weak entity depends on its owner for existence. But total participation alone does not make an entity weak. A loan must belong to a customer, yet LOAN is strong because it has its own loan number.
+> Q: Is "all teachers of the school" an entity or an entity set?
+>
+> An **entity set**. One teacher is an entity.
 
 ## Types of attributes
 
+**Problem:** Imran makes one box for Phone. But Meena's family has three numbers. And should Age be stored, when it changes every year?
+
+Not all attributes are the same:
+
+![Name has parts First and Last, Phone has a double ellipse, and Age is found from DOB.](img/attribute-types.svg)
+
 | Type | Meaning | Example |
 |---|---|---|
-| Simple (atomic) | Cannot be divided further | Age, Gender |
+| Simple (atomic) | Cannot be divided further | Gender |
 | Composite | Can be divided into parts | Name → FirstName, LastName |
 | Single-valued | Only one value | Date of birth |
 | Multivalued | Can have many values | Phone numbers, languages known |
 | Stored | Saved in the database | Date of birth |
 | Derived | Calculated from another value | Age, from date of birth |
 | Key | Identifies an entity | RollNo |
-| Descriptive | Belongs to a relationship | Grade in ENROLLS |
+| Descriptive | Belongs to a relationship | Marks or Grade in ENROLLS |
 | Complex | Composite and multivalued together | Many degrees, each with college and year |
 
 **Writing a complex attribute:** braces `{ }` mean multivalued and brackets `( )` mean composite. Example: `{Degrees(College, Year)}`.
 
-**NULL** is used when a value does not apply, is missing, or is not known.
+**NULL** is used when a value does not apply, is missing, or is not known. It does not mean zero.
+
+> Q: What type is each: Phone, Age, Name (first + last)?
+>
+> Phone is **multivalued**, Age is **derived** and Name is **composite**.
 
 ## Symbols in Chen's notation
+
+![The Chen symbols: rectangle, double rectangle, ellipse, double ellipse, dashed ellipse, underlined names, diamond, double diamond, single line and double line.](img/er-symbols.svg)
 
 | Symbol | Meaning |
 |---|---|
@@ -58,35 +63,71 @@ Primary key of DEPENDENT = **{EmpID, DepName}**.
 
 > **Memory tip:** double rectangle and double diamond go together, because both are about weak entities. A dashed ellipse means the value is not really stored.
 
+> Q: Without looking up: what do a double ellipse and a dashed ellipse mean?
+>
+> Double = **multivalued** (many values, so two lines). Dashed = **derived**.
+
+## Strong and weak entities
+
+**Problem:** Ravi's guardian is Sunita. Another student's guardian is also Sunita. Which Sunita should the school call?
+
+The name alone is not enough. We must say "the Sunita **of roll number 1**".
+
+![STUDENT is joined to the weak entity GUARDIAN by a double diamond. GUARDIAN has a double rectangle, a double line and a partial key GName.](img/weak-entity.svg)
+
+- A **strong entity** has its own key. STUDENT has RollNo.
+- A **weak entity** does not have enough attributes to form its own key. It depends on an **owner** entity. GUARDIAN depends on STUDENT.
+- `GName` is the **partial key**, also called the **discriminator**. It separates the weak entities of the **same owner**.
+- The relationship joining a weak entity to its owner is the **identifying relationship**. It is usually 1:N, with the owner on the 1 side.
+- A weak entity always has **total participation** in it, because it cannot exist without an owner.
+
+Primary key of GUARDIAN = owner's key + partial key = **{RollNo, GName}**.
+
+**In the exam** you will mostly see this same idea as EMPLOYEE and DEPENDENT. There the key is **{EmpID, DepName}**.
+
+> **Exam trap:** every weak entity depends on its owner for existence. But total participation alone does not make an entity weak. A loan must belong to a customer, yet LOAN is strong because it has its own loan number.
+
+> Q: Student 1 has guardians Sunita and Mohan. Student 2 has guardian Sunita. How many rows are in GUARDIAN, and can GName be the primary key?
+>
+> **3 rows.** GName cannot be the key, because Sunita comes twice. {RollNo, GName} is different in every row.
+
 ## Relationship and its degree
 
-A **relationship** connects entities. Example: STUDENT **enrols in** COURSE.
+A **relationship** connects entities: STUDENT **enrols in** COURSE. **Degree** is the number of entity sets that take part.
 
-**Degree** is the number of entity sets that take part.
+![Unary: TEACHER guides TEACHER. Binary: STUDENT enrols in COURSE. Ternary: TEACHER, CLASS and COURSE.](img/degree.svg)
 
-| Degree | Name | Example |
-|---|---|---|
-| 1 | Unary or **recursive** | An employee supervises another employee |
-| 2 | Binary | A student enrols in a course |
-| 3 | Ternary | A supplier supplies a part to a project |
+| Degree | Name | School example | Exam example |
+|---|---|---|---|
+| 1 | Unary or **recursive** | A senior teacher guides another teacher | An employee supervises another employee |
+| 2 | Binary | A student enrols in a course | An employee works in a department |
+| 3 | Ternary | A teacher teaches a course to a class | A supplier supplies a part to a project |
 
 In a recursive relationship, the same entity set plays two **roles**. In PREREQUISITE, one course plays "course" and the other plays "prerequisite".
 
-**Where can a relationship's attribute go?**
+**Problem:** Ravi got 85 in Maths. Is 85 written with Ravi or with Maths?
 
-- In 1:1, it can move to either side.
+With neither. Ravi has other marks in other courses, and Maths has other students. So Marks stays on the **relationship**.
+
+- In M:N, the attribute must **stay with the relationship**.
 - In 1:N, it can move to the **N side**.
-- In M:N, it must **stay with the relationship**. Grade depends on both the student and the course.
+- In 1:1, it can move to either side.
+
+> Q: One class has many students (1:N). The relationship has an attribute JoinDate. Where can it move?
+>
+> To **STUDENT**, the N side. Each student has only one class, so only one JoinDate.
 
 ## Cardinality ratio
 
 It tells how many entities can be linked.
 
+![1:1 links one teacher to one class, 1:N links one class to many students, M:N links many students to many courses.](img/cardinality.svg)
+
 | Ratio | Example |
 |---|---|
 | 1:1 | One principal heads one school |
-| 1:N | One department has many employees |
-| N:1 | Many employees work in one department |
+| 1:N | One class has many students |
+| N:1 | Many students are in one class |
 | M:N | Students take many courses, and courses have many students |
 
 **Maximum number of links:** let STUDENT have 5 entities and COURSE have 3.
@@ -95,10 +136,18 @@ It tells how many entities can be linked.
 - When each student can take only one course, the maximum is **5**.
 - 1:1 gives the smaller number, **3**.
 
+> Q: There are 6 students and 4 courses. What is the maximum number of links in M:N and in 1:1?
+>
+> M:N = 6 × 4 = **24**. 1:1 = the smaller number = **4**.
+
 ## Participation
 
-- **Total (double line):** every entity must take part. Every loan must have a customer.
-- **Partial (single line):** some entities may not take part. A customer may have no loan.
+**Problem:** every class must have a class teacher. Must every teacher be a class teacher?
+
+![TEACHER has a single line because some teachers have no class. CLASS has a double line because every class has a class teacher.](img/participation.svg)
+
+- **Total (double line):** every entity must take part. Every CLASS has a class teacher. Every loan has a customer.
+- **Partial (single line):** some entities may not take part. Some teachers have no class. Some customers have no loan.
 
 **(min, max) notation** writes both together:
 
@@ -106,18 +155,23 @@ It tells how many entities can be linked.
 - (0, N) means zero or many, so participation is partial.
 - (1, N) means at least one, so participation is total.
 
-If min = 0, participation is partial. If min is 1 or more, it is total. In the Elmasri–Navathe style, the pair is written next to the entity it describes. So (1,1) on the EMPLOYEE side of WORKS_FOR means each employee works for exactly one department.
+**Shortcut:** min = 0 is partial. Min of 1 or more is total.
+
+In the Elmasri–Navathe style, the pair is written next to the entity it describes. So (1,1) on the EMPLOYEE side of WORKS_FOR means each employee works for exactly one department. (4,N) on the DEPARTMENT side means each department has at least 4 employees.
 
 **Crow's-foot notation**
 
-| Symbol | Meaning |
-|---|---|
-| Two bars | Exactly one |
-| Circle and bar | Zero or one |
-| Bar and crow's foot | One or many |
-| Circle and crow's foot | Zero or many |
+![Crow's-foot symbols for exactly one, zero or one, one or many, and zero or many.](img/crows-foot.svg)
+
+Read the two marks separately: circle = zero, bar = one, crow's foot = many.
+
+> Q: STUDENT has (0,3) with SPORT. Is participation total or partial, and what does 3 mean?
+>
+> **Partial**, because min is 0. One student can join at most 3 sports.
 
 ## Converting an ER diagram to tables
+
+**Problem:** the drawing is ready, but a DBMS stores only tables. How many tables will Imran need?
 
 | ER part | What to do |
 |---|---|
@@ -131,21 +185,29 @@ If min = 0, participation is partial. If min is 1 or more, it is total. In the E
 | 1:1 relationship | Put a foreign key on the side with **total participation** |
 | Ternary relationship | Make a separate table with three keys |
 
-**Example 1 (1:N):** one department has many employees. Put `DeptNo` in EMPLOYEE.
+![STUDENT and COURSE are joined by a third table, ENROLLS, with Roll, CID and Marks.](img/mn-to-tables.svg)
 
-**Example 2 (1:1):** every department must have a manager, but most employees are not managers. Put the manager's `EmpID` in DEPARTMENT. This avoids many NULLs.
+**1:N.** One class has many students. Put `ClassNo` in STUDENT. In the exam: put `DeptNo` in EMPLOYEE.
 
-**Example 3 (count the tables):** STUDENT has a multivalued Phone. STUDENT and COURSE are M:N. DEPARTMENT and STUDENT are 1:N.
+**1:1.** Every class has a class teacher, but many teachers have no class. Put the teacher's ID in **CLASS**, so there are no empty (NULL) places. In the exam: put the manager's `EmpID` in DEPARTMENT.
+
+**Count the tables.** STUDENT has a multivalued Phone. STUDENT and COURSE are M:N. CLASS and STUDENT are 1:N.
 
 1. STUDENT
 2. STUDENT_PHONE (multivalued)
 3. COURSE
 4. ENROLLS (M:N)
-5. DEPARTMENT
+5. CLASS
 
 The 1:N relationship needs no table. Total = **5 tables**.
 
-**Example 4 (columns):** STUDENT has RollNo, composite Name (FirstName, LastName), DOB, derived Age and multivalued Phone. The main table has RollNo, FirstName, LastName and DOB = **4 columns**. Phone goes to a second table.
+> Q: Now add the weak entity GUARDIAN to this design. How many tables?
+>
+> **6.** GUARDIAN gets one table. Its identifying relationship gets none.
+
+> Q: STUDENT has RollNo, Name (FirstName, LastName), DOB, derived Age and multivalued Phone. How many columns are in the STUDENT table?
+>
+> **4**: RollNo, FirstName, LastName, DOB. Age is not stored. Phone goes to a second table.
 
 **Minimum tables for two entities:**
 
@@ -160,13 +222,21 @@ The 1:N relationship needs no table. Total = **5 tables**.
 
 ## EER model
 
-EER means Enhanced ER. It adds superclass, subclass and inheritance.
+**Problem:** students and teachers both have an ID and a name. Should Imran write these attributes twice?
+
+No. Put the common part in PERSON. Let STUDENT and TEACHER take it from there. This is **EER (Enhanced ER)**. It adds superclass, subclass and inheritance.
+
+![PERSON with PID and Name is above STUDENT and TEACHER. Going down is specialization and going up is generalization.](img/specialization.svg)
 
 - **Specialization** is top-down. We divide one entity into special groups. ACCOUNT → SAVINGS and CURRENT.
 - **Generalization** is bottom-up. We combine similar entities into one. CAR and TRUCK → VEHICLE.
-- **Inheritance:** a subclass gets all attributes and relationships of its superclass. STUDENT gets PID and Name from PERSON, and adds its own CGPA.
+- **Inheritance:** a subclass gets all attributes **and relationships** of its superclass. STUDENT gets PID and Name from PERSON, and adds its own CGPA.
 
-**Two constraints on specialization**
+> Q: Imran first made BUS and VAN, and then joined them into VEHICLE. Which process is this?
+>
+> **Generalization.** It went from the bottom up.
+
+### Two constraints on specialization
 
 | Constraint | Choice 1 | Choice 2 |
 |---|---|---|
@@ -175,19 +245,36 @@ EER means Enhanced ER. It adds superclass, subclass and inheritance.
 
 These are independent, so there are 2 × 2 = **4 combinations**.
 
-- A person who is both employee and student: **overlapping**.
-- Every account must be savings or current, but not both: **disjoint and total**.
+![Disjoint: savings and current are separate circles. Overlapping: one person can be both staff and student.](img/disjoint-overlap.svg)
 
-**Shared subclass and category**
+> Q: Every account must be savings or current, but not both. Which two constraints?
+>
+> **Disjoint and total.**
+
+> Q: A teaching assistant is an employee and a student at the same time. Which constraint allows this?
+>
+> **Overlapping.**
+
+### Shared subclass and category
 
 | Term | Meaning | Example |
 |---|---|---|
 | Shared subclass | Belongs to **all** its superclasses and inherits from all | ENGINEERING_MANAGER is an engineer **and** a manager |
 | Category (union type) | Belongs to **one** of several different superclasses | OWNER is a person **or** a bank **or** a company |
 
-**Aggregation** treats a relationship as one higher-level entity, so that it can join another relationship. Example: an instructor guides a student on a project, and we want to evaluate that whole guidance. We aggregate the relationship and connect it to EVALUATION.
+**Remember:** shared = **and**. Category = **or**.
 
-> **Why aggregation?** In the ER model, a relationship cannot be directly connected to another relationship.
+### Aggregation
+
+**Problem:** a teacher guides a student on a science project. The school wants to evaluate that **whole guidance**, not only the teacher or the student. But in the ER model, a relationship cannot be connected directly to another relationship.
+
+![A dashed box around TEACHER, GUIDES, STUDENT and PROJECT is joined to EVALUATION through JUDGED.](img/aggregation.svg)
+
+**Aggregation** treats a relationship as one higher-level entity, so that it can join another relationship.
+
+> Q: Why can we not join GUIDES directly to JUDGED?
+>
+> Both are relationships. A relationship can connect only to entities, so we first make GUIDES a higher-level entity.
 
 ## Quick revision
 

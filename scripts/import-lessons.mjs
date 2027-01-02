@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join, resolve } from "node:path";
@@ -85,14 +86,27 @@ const videoTopics = {
 export const lessonSubjects = Object.keys(sectionTopics);
 
 const processor = unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeSlug);
-function toNotes(nodes) {
+// Two additions to plain Markdown: "![text](img/x.svg)" stores the picture itself, and a quote starting "Q: " hides its answer until opened.
+function toNotes(nodes, folder) {
   return nodes.flatMap((node) => {
     if (node.type === "text") return node.value === "\n" ? [] : [node.value];
     if (node.type !== "element") return [];
     const attrs = {};
     if (node.properties.id) attrs.id = String(node.properties.id);
+    if (node.tagName === "img") {
+      if (!node.properties.alt) throw new Error(`Picture needs a description: ${node.properties.src}`);
+      const svg = readFileSync(join(folder, node.properties.src), "utf8");
+      const [, width, height] = svg.match(/ width="(\d+)" height="(\d+)"/); // keeps the space ready, so the page does not jump
+      return [{ tag: "img", attrs: { src: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`, alt: node.properties.alt, width, height }, children: [] }];
+    }
     if (node.tagName === "blockquote") attrs.class = "revision";
-    return [{ tag: node.tagName === "blockquote" ? "aside" : node.tagName, attrs, children: toNotes(node.children) }];
+    const children = toNotes(node.children, folder);
+    const question = children[0]?.children;
+    if (node.tagName === "blockquote" && typeof question?.[0] === "string" && question[0].startsWith("Q: ")) {
+      if (children.length < 2) throw new Error(`Question has no answer: ${question[0]}`);
+      return [{ tag: "details", attrs: { class: "ask" }, children: [{ tag: "summary", attrs: {}, children: [question[0].slice(3), ...question.slice(1)] }, ...children.slice(1)] }];
+    }
+    return [{ tag: node.tagName === "blockquote" ? "aside" : node.tagName, attrs, children }];
   });
 }
 
@@ -110,7 +124,7 @@ export async function buildLessons(subject) {
     const [heading, ...body] = (await readFile(join(content, "notes", file), "utf8")).split("\n");
     const title = heading.replace(/^# /, "");
     if (!topics.some((topic) => topic.name === title)) throw new Error(`${file} does not match a topic: ${title}`);
-    notes.set(title, toNotes((await processor.run(processor.parse(body.join("\n")))).children));
+    notes.set(title, toNotes((await processor.run(processor.parse(body.join("\n")))).children, join(content, "notes")));
   }
   return topics.map((topic, position) => ({ id: topic.key, position, title: topic.name, content: { videos: videos[topic.key], notes: notes.get(topic.name) ?? [] } }));
 }

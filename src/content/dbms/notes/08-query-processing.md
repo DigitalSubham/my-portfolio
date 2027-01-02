@@ -1,5 +1,7 @@
 # Query Processing, Optimization & Advanced SQL
 
+**Our story.** The school now has thousands of students, and the result page takes 20 seconds to open. Nothing is wrong in the SQL. Imran must learn how the DBMS runs a query, and why one way is faster than another.
+
 You write a query. The DBMS must find a fast way to run it. This topic explains how, and then covers advanced SQL.
 
 ## Steps of query processing
@@ -7,6 +9,8 @@ You write a query. The DBMS must find a fast way to run it. This topic explains 
 1. **Parsing and translation:** checks the grammar and names, and changes SQL into relational algebra.
 2. **Optimization:** compares different plans and picks the cheapest.
 3. **Evaluation:** runs the plan and gives the answer.
+
+![SQL is parsed, then optimized, then evaluated to give the answer.](img/query-steps.svg)
 
 **Two terms:**
 
@@ -21,6 +25,10 @@ The optimizer reads **statistics** from the system catalog:
 | b_r | Number of blocks of r |
 | V(A, r) | Number of **different** values of A in r |
 
+> Q: Which step picks the cheapest plan?
+>
+> **Optimization.**
+
 ## Measuring the cost
 
 Reading the disk is the slow part. So cost is measured by disk work.
@@ -34,7 +42,15 @@ Reading the disk is the slow part. So cost is measured by disk work.
 
 The cost of writing the **final** result to disk is not counted.
 
+> Q: 200 transfers, 10 seeks, t_T = 0.1 ms, t_S = 5 ms. Find the time.
+>
+> 200 × 0.1 + 10 × 5 = 20 + 50 = **70 ms**.
+
 ## Ways to select rows
+
+**Problem:** to find one name in a thick register, do you read every page, or look at the index first?
+
+![Linear search reads every block. A B+ tree goes from the root to one leaf and then to the record.](img/access-path.svg)
 
 Let the file have b blocks.
 
@@ -56,7 +72,19 @@ Let the file have b blocks.
 2. Use one **composite index** on (A, B).
 3. Use both indexes, take the record pointers that are **common** to both, and read only those rows.
 
+> Q: A file has 1000 blocks. Find the cost of a linear search and a binary search.
+>
+> Linear = **1000** (average 500 on a key). Binary = ⌈log₂ 1000⌉ = **10**.
+
+> Q: A B+ tree of height 4, search on a key. What is the cost?
+>
+> 4 + 1 = **5** blocks.
+
 ## External sort-merge
+
+**Problem:** you must sort 5000 answer sheets on a small table. Sort small bundles first, then join the bundles.
+
+![Four small sorted runs are merged into two, and then into one sorted list.](img/sort-merge.svg)
 
 Use it when the table is too big for memory. Let memory have **M** blocks and the table **b** blocks.
 
@@ -74,7 +102,17 @@ If b ≤ M, the whole table fits in memory. It is sorted there as one run, and n
 
 **Example 3:** b = 900, M = 10. Runs = 90. Each pass merges 9. 90 → 10 → 2 → 1 = 3 passes. Transfers = 900 × (2 × 3 + 1) = **6300**.
 
+> Q: b = 500 and M = 6. How many runs, and how many are merged at a time?
+>
+> Runs = ⌈500/6⌉ = **84**. Merged at a time = M − 1 = **5**.
+
 ## Join algorithms
+
+**Problem:** to match students with their courses, should we compare every student with every course row?
+
+![For each outer row, the whole inner table is read.](img/nested-loop.svg)
+
+![Both tables are divided by the same hash function, so only parts with the same number are compared.](img/hash-join.svg)
 
 Let r be the **outer** table and s the **inner** table. n = rows, b = blocks.
 
@@ -105,7 +143,17 @@ Let r be the **outer** table and s the **inner** table. n = rows, b = blocks.
 
 **How hash join works:** both tables are divided into parts using the same hash function. Matching rows always fall in the same part. The **smaller** table is the **build** input, and the other is the **probe** input.
 
+> Q: b_r = 50 and b_s = 100. Find the cost of a hash join and of a block nested-loop join with r outside.
+>
+> Hash = 3 × 150 = **450**. Block nested loop = 50 × 100 + 50 = **5050**.
+
+> Q: The condition is r.A < s.B. Can we use a hash join?
+>
+> **No.** Hash join and merge join need =.
+
 ## Materialization and pipelining
+
+![Materialization saves a temporary table on disk. Pipelining passes each row directly to the join.](img/pipelining.svg)
 
 | Materialization | Pipelining |
 |---|---|
@@ -119,6 +167,10 @@ Let r be the **outer** table and s the **inner** table. n = rows, b = blocks.
 - **Producer-driven (eager, push):** the lower operation sends rows without being asked.
 
 A **blocking operation** must read all its input before giving any output. Examples: **sorting**, and grouping by hashing. Selection is **not** blocking, because it can check one row at a time.
+
+> Q: Is sorting a blocking operation?
+>
+> **Yes.** It must see all rows before it can give the first one.
 
 ## Equivalence rules
 
@@ -137,6 +189,12 @@ Two expressions are equivalent if they always give the same answer.
 1. Do **selection early**, to reduce rows.
 2. Do **projection early**, to reduce columns.
 3. Do the join that gives the **smallest result** first.
+
+![Joining first handles 6000 students. Selecting class 9 first leaves only 500 to join.](img/push-selection.svg)
+
+> Q: Which should be done early: selection or join?
+>
+> **Selection.** It makes the tables smaller before the join.
 
 ## Estimating result size
 
@@ -158,6 +216,14 @@ Two expressions are equivalent if they always give the same answer.
 
 If we count only **left-deep** trees, the number is n!.
 
+> Q: A table has 8000 rows and 20 different cities. About how many rows for one city?
+>
+> 8000 / 20 = **400**.
+
+> Q: How many join orders are possible for 3 tables?
+>
+> (2 × 2)! / 2! = 24 / 2 = **12**.
+
 ## Keeping a materialized view fresh
 
 Instead of running the whole query again, we add only the change. This is **incremental maintenance**.
@@ -165,7 +231,15 @@ Instead of running the whole query again, we add only the change. This is **incr
 - For v = r ⋈ s, when rows i are inserted into r: new v = **v ∪ (i ⋈ s)**.
 - When rows d are deleted from r: new v = v − (d ⋈ s).
 
+> Q: v = r ⋈ s, and we insert rows i into r. What do we add to v?
+>
+> Only **i ⋈ s**.
+
 ## Ranking functions
+
+**Problem:** two students got 90. Both are first. Is the next student second or third?
+
+![Asha and Chetan share rank 1. For Bina, RANK gives 3 and DENSE_RANK gives 2.](img/ranking.svg)
 
 A **window function** calculates over a group of rows but **does not merge them**. Each row stays in the output.
 
@@ -192,6 +266,10 @@ To get the top person in each department, put this in a subquery and write `WHER
 
 **Running total:** `SUM(amt) OVER (ORDER BY day)`. By default, rows with the **same day** are added together. So if day 1 = 100 and day 2 has 50 and 30, **both** day-2 rows show **180**.
 
+> Q: Scores are 95, 95, 95, 80. Find RANK and DENSE_RANK of 80.
+>
+> RANK = **4**, DENSE_RANK = **2**.
+
 ## ROLLUP, CUBE and GROUPING SETS
 
 They give subtotals in one query.
@@ -209,9 +287,19 @@ They give subtotals in one query.
 - ROLLUP: 6 + 2 + 1 = **9 rows**
 - CUBE: 6 + 2 + 3 + 1 = **12 rows**
 
+![A table of 2 cities and 3 products. ROLLUP adds city totals and the grand total. CUBE also adds product totals.](img/rollup-cube.svg)
+
 If some pairs do not exist, count only the pairs that are present.
 
+> Q: How many groupings do CUBE and ROLLUP make on 4 columns?
+>
+> CUBE = 2⁴ = **16**. ROLLUP = 4 + 1 = **5**.
+
 ## Recursive queries
+
+**Problem:** before course C3 you must pass C2, and before C2 you must pass C1. How do we find **everything** needed before C3?
+
+![C3 needs C2 and C2 needs C1. Recursion finds that C3 also needs C1.](img/transitive-closure.svg)
 
 Use `WITH RECURSIVE` for data with levels, such as managers, folders or course prerequisites.
 
@@ -230,6 +318,10 @@ SELECT * FROM needs;
 - The repeating part must only **add** rows. So it cannot use things like aggregates or NOT EXISTS on the recursive table. This is called being **monotonic**.
 
 The result is called the **transitive closure**. If C3 needs C2, and C2 needs C1, then C3 also needs C1.
+
+> Q: When does a recursive query stop?
+>
+> When **no new rows** come.
 
 ## Quick revision
 

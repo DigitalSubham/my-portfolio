@@ -1,15 +1,17 @@
 # SQL Queries, Operators & Functions
 
-This topic is about reading data with SELECT. We use this table for most examples:
+**Our story.** The data is safe in tables. Now the questions begin. "Who earns the most? How many teachers are in each department?" The principal asks, and Imran answers with SELECT.
+
+This topic is about reading data with SELECT. We use the school's staff table for most examples:
 
 ```text
 EMP
 EmpID | Name  | Dept  | Salary | Bonus
-1     | Ravi  | IT    | 50000  | 10
-2     | Meena | HR    | 30000  | 20
-3     | Amit  | IT    | 60000  | NULL
-4     | Sita  | HR    | 40000  | 30
-5     | Pooja | SALES | 35000  | NULL
+1     | Arun  | Maths | 50000  | 10
+2     | Nisha | Music | 30000  | 20
+3     | Amit  | Maths | 60000  | NULL
+4     | Sita  | Music | 40000  | 30
+5     | Pooja | Sport | 35000  | NULL
 ```
 
 ## Order of a SELECT query
@@ -17,6 +19,8 @@ EmpID | Name  | Dept  | Salary | Bonus
 **You write:** SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY
 
 **The DBMS runs:** **FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY**
+
+![The order is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.](img/select-order.svg)
 
 This one order explains many exam questions:
 
@@ -29,23 +33,33 @@ SELECT Name, Salary * 12 AS Annual FROM EMP WHERE Annual > 500000;       -- erro
 SELECT Name, Salary * 12 AS Annual FROM EMP WHERE Salary * 12 > 500000;  -- correct
 ```
 
+> Q: Why can ORDER BY use an alias, but WHERE cannot?
+>
+> WHERE runs **before** SELECT makes the alias. ORDER BY runs **after** it.
+
 ## SELECT, DISTINCT and alias
 
 - `SELECT ALL` keeps duplicates. This is the **default**.
-- `SELECT DISTINCT Dept` gives IT, HR, SALES.
+- `SELECT DISTINCT Dept` gives Maths, Music, Sport.
 - `SELECT DISTINCT Dept, City` removes a row only when the **whole pair** repeats.
 - An alias can be written with or without AS: `Name AS EmpName` or `Name EmpName`. Use double quotes if it has a space: `Name AS "Emp Name"`.
 - The column used in WHERE need not appear in SELECT.
+
+> Q: What is the default: SELECT ALL or SELECT DISTINCT?
+>
+> **SELECT ALL.** Duplicates are kept.
 
 ## WHERE and logical operators
 
 Order of working: **NOT first, then AND, then OR**.
 
 ```sql
-WHERE Dept = 'IT' OR Dept = 'HR' AND Salary > 35000
+WHERE Dept = 'Maths' OR Dept = 'Music' AND Salary > 35000
 ```
 
-This means: IT (any salary), **or** HR with salary above 35000. The result is Ravi, Amit and Sita. Use brackets when you want OR first.
+This means: Maths (any salary), **or** Music with salary above 35000. The result is Arun, Amit and Sita. Use brackets when you want OR first.
+
+![The Music and salary conditions are joined by AND first. Then OR adds all of Maths.](img/and-before-or.svg)
 
 "Not equal to" is `<>` in standard SQL. `!=` also works in most systems.
 
@@ -54,15 +68,31 @@ This means: IT (any salary), **or** HR with salary above 35000. The result is Ra
 - NOT (A AND B) = NOT A OR NOT B
 - NOT (A OR B) = NOT A AND NOT B
 
+> Q: Write NOT (A OR B) in another way.
+>
+> **NOT A AND NOT B.**
+
 ## BETWEEN and IN
 
 - `Salary BETWEEN 30000 AND 50000` **includes both ends**. It means `>= 30000 AND <= 50000`.
 - The smaller value must come first. `BETWEEN 50000 AND 30000` gives **no rows**.
-- `Dept IN ('HR', 'SALES')` means `Dept = 'HR' OR Dept = 'SALES'`.
+- `Dept IN ('Music', 'Sport')` means `Dept = 'Music' OR Dept = 'Sport'`.
 
 > **Trap with NOT IN:** if the list has a NULL, `NOT IN` gives **no rows**, because the comparison with NULL is UNKNOWN.
 
+> Q: Does BETWEEN 30000 AND 50000 include 50000?
+>
+> **Yes.** Both ends are included.
+
+> Q: City NOT IN ('Gaya', NULL). How many rows come?
+>
+> **None**, because of the NULL in the list.
+
 ## LIKE
+
+**Problem:** the principal remembers only that the second letter of the name is "a".
+
+![In the pattern _a%, the first place is any one letter, the second is a, and the rest can be anything.](img/like-pattern.svg)
 
 | Sign | Meaning |
 |---|---|
@@ -82,11 +112,23 @@ This means: IT (any salary), **or** HR with salary above 35000. The result is Ra
 
 **Capital and small letters:** LIKE is case-sensitive in Oracle and PostgreSQL. It is usually not case-sensitive in MySQL.
 
+> Q: Which names match '%a_': Ravi, Meena, Kamal?
+>
+> Only **Kamal**. Its second-last letter is a.
+
+> Q: What does LIKE '___' find?
+>
+> Text with **exactly 3** characters.
+
 ## Finding NULL
 
 Write `Bonus IS NULL` or `Bonus IS NOT NULL`. `Bonus = NULL` never finds anything.
 
 `WHERE City <> 'Patna'` also misses rows where City is NULL.
+
+> Q: How do we find teachers who have no bonus value?
+>
+> `WHERE Bonus IS NULL`. Writing `= NULL` finds nothing.
 
 ## ORDER BY
 
@@ -95,7 +137,15 @@ Write `Bonus IS NULL` or `Bonus IS NOT NULL`. `Bonus = NULL` never finds anythin
 - `ORDER BY 2` sorts by the second column in the SELECT list.
 - NULLs come **last** in Oracle and PostgreSQL, and **first** in MySQL and SQL Server (for ascending order).
 
+> Q: ORDER BY Salary, without ASC or DESC. Who comes first?
+>
+> The **lowest** salary. ASC is the default.
+
 ## Aggregate functions
+
+**Problem:** two teachers have no bonus value. Should the average be divided by 5 or by 3?
+
+![Three bonus values, 10, 20 and 30, and two NULLs. The sum is 60 and the average is 20.](img/count-null.svg)
 
 They take many rows and give **one** answer. The five standard ones are **COUNT, SUM, AVG, MAX, MIN**.
 
@@ -114,6 +164,14 @@ They take many rows and give **one** answer. The five standard ones are **COUNT,
 - MAX and MIN also work on text and dates. SUM and AVG need numbers.
 - UPPER and ROUND are not aggregates; they work on one row at a time. COMPUTE is not an aggregate function.
 
+> Q: Values are 10, NULL, 20. Find COUNT(*), COUNT(x) and AVG(x).
+>
+> COUNT(*) = **3**, COUNT(x) = **2**, AVG(x) = 30 ÷ 2 = **15**.
+
+> Q: No row matches. What do COUNT(*) and SUM(Salary) give?
+>
+> COUNT = **0**, SUM = **NULL**.
+
 ## GROUP BY
 
 It makes one group for each different value, and gives **one row per group**.
@@ -122,10 +180,12 @@ It makes one group for each different value, and gives **one row per group**.
 SELECT Dept, COUNT(*), AVG(Salary) FROM EMP GROUP BY Dept;
 ```
 
+![Five staff rows become three groups, with one row for each department.](img/group-by.svg)
+
 ```text
-IT    | 2 | 55000
-HR    | 2 | 35000
-SALES | 1 | 35000
+Maths | 2 | 55000
+Music | 2 | 35000
+Sport | 1 | 35000
 ```
 
 **Golden rule:** every column in SELECT must be **inside an aggregate** or **in GROUP BY**.
@@ -136,6 +196,10 @@ SELECT Dept, Name, MAX(Salary) FROM EMP GROUP BY Dept;   -- wrong: Name is neith
 
 - All NULL values form **one** group.
 - GROUP BY does not promise sorted output. Use ORDER BY for that.
+
+> Q: A table has 50 rows and 4 different departments. How many rows does GROUP BY Dept give?
+>
+> **4**, one for each group.
 
 ## HAVING
 
@@ -152,9 +216,15 @@ GROUP BY Dept
 HAVING COUNT(*) >= 2;
 ```
 
-Step 1: WHERE removes Meena. Step 2: the groups are IT 2, HR 1, SALES 1. Step 3: HAVING keeps only **IT | 2**.
+Step 1: WHERE removes Nisha. Step 2: the groups are Maths 2, Music 1, Sport 1. Step 3: HAVING keeps only **Maths | 2**.
+
+![5 rows become 4 after WHERE, then 3 groups, then 1 group after HAVING.](img/where-having.svg)
 
 > HAVING without GROUP BY treats the whole table as one group.
+
+> Q: WHERE or HAVING? (1) Salary above 30000. (2) Departments with more than 5 teachers.
+>
+> (1) **WHERE**, (2) **HAVING**, because it needs COUNT.
 
 ## Number functions (Oracle)
 
@@ -175,9 +245,21 @@ Step 1: WHERE removes Meena. Step 2: the groups are IT 2, HR 1, SALES 1. Step 3:
 
 **How to read the second number in ROUND:** positive counts places to the right of the point. Negative counts places to the left.
 
+![On the number line, CEIL moves right and FLOOR moves left, also for negative numbers.](img/ceil-floor.svg)
+
+> Q: Find ROUND(786.45, -1) and TRUNC(786.45, -1).
+>
+> ROUND = **790**, TRUNC = **780**.
+
+> Q: Find CEIL(-7.8) and FLOOR(-7.2).
+>
+> CEIL = **-7**, FLOOR = **-8**.
+
 ## String functions (Oracle)
 
 Positions start from **1**, not 0.
+
+![In DATABASE, start at the third letter and take four: TABA.](img/substr.svg)
 
 | Function | Result |
 |---|---|
@@ -196,6 +278,14 @@ Positions start from **1**, not 0.
 For `'  SQL  '` with two spaces on each side, LENGTH is 7. After TRIM it is **3**. After RTRIM it is **5**.
 
 UCASE and MID are MySQL names. Standard SQL uses UPPER and SUBSTRING.
+
+> Q: Find SUBSTR('COMPUTER', 4, 3) and INSTR('COMPUTER', 'P').
+>
+> **PUT** and **4**.
+
+> Q: Find LPAD('7', 3, '0').
+>
+> **007**.
 
 ## NULL and CASE functions
 
@@ -224,6 +314,14 @@ FROM EMP;
 
 **DUAL** is Oracle's dummy table with **one row and one column**. It is used to test a function: `SELECT SYSDATE FROM DUAL;`
 
+> Q: COALESCE(NULL, NULL, 5, 8) gives?
+>
+> **5**, the first value that is not NULL.
+
+> Q: NULLIF(4, 4) gives?
+>
+> **NULL**, because both are equal.
+
 ## Getting only the first few rows
 
 | DBMS | How |
@@ -237,7 +335,13 @@ FROM EMP;
 - `LIMIT 2 OFFSET 1` skips 1 row and then gives 2 rows.
 - In MySQL, `LIMIT 1, 2` means the same: skip 1, take 2.
 
+![Salaries are sorted from high to low. OFFSET 1 skips Amit, and LIMIT 2 takes Arun and Sita.](img/limit-offset.svg)
+
 > **Oracle trap:** `WHERE ROWNUM <= 3 ORDER BY Salary DESC` is wrong for the top 3. ROWNUM is given **before** sorting, so you get any 3 rows, and then they are sorted.
+
+> Q: In MySQL, what does LIMIT 5, 10 mean?
+>
+> Skip **5** rows, then take **10**.
 
 ## Quick revision
 

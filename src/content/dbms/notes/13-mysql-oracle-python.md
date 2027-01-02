@@ -1,8 +1,12 @@
 # MySQL, Oracle, SQL Server & Python–SQL Connectivity
 
+**Our story.** The school app is almost ready. One programmer uses MySQL, another knows Oracle, and a third writes Python. The ideas are the same, but the commands are a little different. The exam loves these small differences.
+
 SQL is a standard, but each DBMS has its own extra commands. This topic covers the ones asked in exams.
 
 ## MySQL: database commands
+
+![The server has the databases school, library and hostel. USE school opens one of them, which has the tables student and fees.](img/mysql-tree.svg)
 
 | Work | Command |
 |---|---|
@@ -19,7 +23,17 @@ SQL is a standard, but each DBMS has its own extra commands. This topic covers t
 
 `SHOW COLUMNS FROM student` also shows the structure. `SELECT * FROM student` shows the **data**, not the structure.
 
+> Q: Which command shows the list of all databases, and which shows the one in use?
+>
+> `SHOW DATABASES;` and `SELECT DATABASE();`
+
+> Q: Does DESC student show the rows?
+>
+> **No.** It shows the structure. `SELECT * FROM student` shows the rows.
+
 ## MySQL: ALTER TABLE
+
+![MODIFY keeps the name and changes only the type. CHANGE gives a new name and a type.](img/modify-change.svg)
 
 | Work | Command |
 |---|---|
@@ -34,6 +48,10 @@ SQL is a standard, but each DBMS has its own extra commands. This topic covers t
 - **MODIFY** cannot rename a column. **CHANGE** needs the old name, the new name and the type.
 - `ALTER COLUMN name VARCHAR(30)` is SQL Server style. It does **not** work in MySQL.
 
+> Q: We want to rename a column and change its type. MODIFY or CHANGE?
+>
+> **CHANGE.**
+
 ## AUTO_INCREMENT
 
 It gives 1, 2, 3… automatically.
@@ -45,7 +63,15 @@ INSERT INTO item VALUES (10, 'Book');           -- id 10
 INSERT INTO item (iname) VALUES ('Bag');        -- id 11
 ```
 
-The next number is always **largest used + 1**. Inserting NULL in this column also gives the next number. Deleted numbers are normally not used again.
+The next number is always **largest used + 1**.
+
+![Pen gets 1, Book is given 10 by us, and Bag gets 11.](img/auto-increment.svg)
+
+Inserting NULL in this column also gives the next number. Deleted numbers are normally not used again.
+
+> Q: The largest id is 25. A new row is added without an id. What does it get?
+>
+> **26.**
 
 ## MySQL data types
 
@@ -60,6 +86,10 @@ The next number is always **largest used + 1**. Inserting NULL in this column al
 | INT, DECIMAL, FLOAT | Numbers |
 
 *Example:* store `'RAM  '` (two spaces at the end) in CHAR(10) and VARCHAR(10). LENGTH gives **3** and **5**.
+
+> Q: In which type are spaces at the end removed when reading: CHAR or VARCHAR?
+>
+> **CHAR.**
 
 ## MySQL number functions
 
@@ -76,7 +106,13 @@ The next number is always **largest used + 1**. Inserting NULL in this column al
 
 TRUNCATE(number, places) is a function. TRUNCATE TABLE is a command that removes all rows.
 
+> Q: In MySQL, find MOD(-10, 3) and TRUNCATE(7.89, 1).
+>
+> **-1** (the sign of the first number) and **7.8**.
+
 ## MySQL text functions
+
+![Counting from the end of INFORMATICS, minus 5 is A. Taking three letters gives ATI.](img/substr-negative.svg)
 
 | Function | Result |
 |---|---|
@@ -94,6 +130,14 @@ MID, SUBSTR and SUBSTRING do the same work in MySQL.
 
 *Working of SUBSTR('INFORMATICS', -5, 3):* the last five letters are A T I C S. Take three: **ATI**.
 
+> Q: Find RIGHT('PATNA', 2) and MID('PATNA', 2, 3).
+>
+> **NA** and **ATN**.
+
+> Q: Find CONCAT('A', NULL, 'B') in MySQL.
+>
+> **NULL.**
+
 ## MySQL date functions
 
 | Function | Gives |
@@ -108,7 +152,15 @@ MID, SUBSTR and SUBSTRING do the same work in MySQL.
 
 In one statement, `NOW(), SLEEP(2), NOW()` shows the **same** time twice. SYSDATE would show a 2-second difference.
 
+> Q: Which one gives only the date: NOW() or CURDATE()?
+>
+> **CURDATE().**
+
 ## Python with MySQL: the steps
+
+**Problem:** the marks are in MySQL, and the program is in Python. How do the two talk? Think of a phone call: dial, talk, listen, hang up.
+
+![Import, connect, make a cursor, execute, fetch or commit, close.](img/python-steps.svg)
 
 1. Import the connector.
 2. Connect to the database.
@@ -135,6 +187,10 @@ mycon.close()
 - The password can be given as `password=` or `passwd=`. `pwd=` is wrong.
 - `mycon.is_connected()` tells whether the connection is working.
 
+> Q: Which object runs the query: the connection or the cursor?
+>
+> The **cursor**, with `cur.execute()`.
+
 ## Fetching rows
 
 | Method | Returns |
@@ -155,11 +211,21 @@ c = cur.fetchall()      # rows 4 and 5
 print(len(b), len(c))   # 2 2
 ```
 
+![fetchone takes row 1, fetchmany(2) takes rows 2 and 3, and fetchall takes rows 4 and 5. The cursor never goes back.](img/fetch-rows.svg)
+
 `fetchall()` gives an **empty list** if nothing is left.
 
 For a normal cursor, `rowcount` after SELECT counts only the rows **fetched so far**. After two `fetchone()` calls it is 2, even if the table has 5 rows.
 
 `row[0]` is the first column. Column numbers in Python start from **0**.
+
+> Q: The result has 4 rows. We call fetchone() and then fetchall(). How many rows are in the second answer?
+>
+> **3**, the remaining rows.
+
+> Q: No row is left. What do fetchone() and fetchall() give?
+>
+> fetchone gives **None**. fetchall gives an **empty list**.
 
 ## Sending values safely
 
@@ -172,7 +238,15 @@ cur.execute("SELECT * FROM student WHERE marks > %s AND name = %s", (60, "Ravi")
 - For one value, write a comma: `(60,)`.
 - This protects against SQL injection.
 
+> Q: What is wrong in cur.execute(q, (60))?
+>
+> The comma is missing. Write `(60,)` to make a tuple.
+
 ## Saving changes from Python
+
+**Problem:** the program adds 5 marks and shows no error. Next day the old marks are back. Why?
+
+![Python makes the change, but it only waits. commit() saves it. Closing without commit loses it.](img/commit-python.svg)
 
 ```python
 cur.execute("UPDATE student SET marks = marks + 5 WHERE roll = %s", (3,))
@@ -184,6 +258,10 @@ mycon.commit()          # save
 - The same connection can see its own change before commit.
 - `mycon.rollback()` cancels changes that are not committed.
 - SELECT does not need commit.
+
+> Q: Does SELECT need commit()?
+>
+> **No.** Only INSERT, UPDATE and DELETE do.
 
 ## Oracle functions
 
@@ -203,6 +281,14 @@ mycon.commit()          # save
 
 If DECODE has no match, it gives the last value (the default). Without a default, it gives NULL. Special point: DECODE treats NULL as equal to NULL.
 
+> Q: Comm is NULL. Find NVL(Comm, 0) and NVL2(Comm, 1, 2).
+>
+> NVL = **0**. NVL2 = **2**.
+
+> Q: Find DECODE(5, 1, 'One', 2, 'Two').
+>
+> **NULL.** There is no match and no default.
+
 ## Oracle pseudocolumns and sequences
 
 | Name | Meaning |
@@ -217,13 +303,23 @@ If DECODE has no match, it gives the last value (the default). Without a default
 - Use NEXTVAL at least once in the session before CURRVAL.
 - A number taken from a sequence is **not returned** by ROLLBACK, so gaps can come.
 
+![The first row gets number 1, fails the test 1 = 2 and is thrown away. The next row gets number 1 again.](img/rownum.svg)
+
+![100 is saved, 110 is rolled back, and the next number is 120.](img/sequence-gap.svg)
+
 ```sql
 CREATE SEQUENCE roll_seq START WITH 100 INCREMENT BY 10;
 INSERT INTO stu VALUES (roll_seq.NEXTVAL, 'Asha');   -- 100
 INSERT INTO stu VALUES (roll_seq.NEXTVAL, 'Ravi');   -- 110
 ```
 
+> Q: Does WHERE ROWNUM > 1 give any rows?
+>
+> **No**, for the same reason: the first row always fails.
+
 ## Oracle PL/SQL
+
+![A block has DECLARE (optional), BEGIN (required), EXCEPTION (optional) and END.](img/plsql-block.svg)
 
 PL/SQL = SQL + programming (variables, if, loops).
 
@@ -255,6 +351,14 @@ END;
 | 0 | NO_DATA_FOUND |
 | More than 1 | TOO_MANY_ROWS |
 
+> Q: SELECT … INTO finds 3 rows. Which error comes?
+>
+> **TOO_MANY_ROWS.**
+
+> Q: Which one holds a whole row: %TYPE or %ROWTYPE?
+>
+> **%ROWTYPE.**
+
 ## SQL Server
 
 **System databases**
@@ -283,6 +387,8 @@ END;
 - **Nonclustered:** a separate structure. There can be **many** (up to 999).
 - A primary key makes a clustered index by default, if the table does not already have one.
 
+![Clustered: the rows themselves are kept in order of Roll. Nonclustered: a separate sorted list of names points to the rows.](img/clustered.svg)
+
 **T-SQL points:**
 
 - Variables start with `@`: `DECLARE @x INT = 5;`
@@ -290,6 +396,18 @@ END;
 - `GETDATE()` gives the current date and time.
 - `#temp` is a temporary table.
 - **GO** is not a T-SQL statement. It is a signal to the tool to send the batch. It does **not** commit.
+
+> Q: IDENTITY(10, 10). What is the third number?
+>
+> **30**: 10, 20, 30.
+
+> Q: How many clustered indexes can a table have?
+>
+> Only **one**.
+
+> Q: Which system database is made again at every restart?
+>
+> **tempdb.**
 
 ## Same work in different systems
 
@@ -303,6 +421,10 @@ END;
 | Change a type | MODIFY | MODIFY | ALTER COLUMN |
 
 `COALESCE` works in all three.
+
+> Q: Which function for replacing NULL works in MySQL, Oracle and SQL Server?
+>
+> **COALESCE.**
 
 ## Quick revision
 

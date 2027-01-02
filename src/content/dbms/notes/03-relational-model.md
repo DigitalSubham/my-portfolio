@@ -1,5 +1,7 @@
 # Relational Model, Keys & Constraints
 
+**Our story.** The ER drawing of Sunrise School is ready. Now Imran turns it into **tables**. He must decide which column identifies a student, how two tables are linked, and how to stop wrong data.
+
 The relational model stores data in tables. **E. F. Codd** gave it in 1970.
 
 ## Basic terms
@@ -24,6 +26,8 @@ The relational model stores data in tables. **E. F. Codd** gave it in 1970.
 
 This table has degree **3** and cardinality **4**.
 
+![A table with 3 columns and 4 rows. Degree is 3, cardinality is 4, and one row is a tuple.](img/relation-parts.svg)
+
 - Adding a row changes the **cardinality**.
 - Adding a column changes the **degree**.
 
@@ -31,7 +35,13 @@ This table has degree **3** and cardinality **4**.
 
 > **Memory tip:** Degree means columns. Cardinality means how many rows we can count.
 
+> Q: The table has 6 columns and 10 rows. We delete 2 rows. What are the degree and the cardinality now?
+>
+> Degree = **6** (no column changed). Cardinality = **8**.
+
 ## Properties of a relation
+
+**Problem:** Mr. Das writes "Cricket, Football" in one cell for Ravi. Later he cannot count the football players. What went wrong?
 
 1. Every value is **atomic**, meaning it cannot be divided. "OS, CN" in one cell is not allowed.
 2. No two rows are exactly the same.
@@ -42,7 +52,15 @@ This table has degree **3** and cardinality **4**.
 
 > **Real SQL is different:** a SQL table without a key can contain duplicate rows. A formal relation cannot, because it is a **set**.
 
+> Q: We write the same rows in a different order. Is it a new relation?
+>
+> **No.** The order of rows and columns does not matter.
+
 ## All keys with one example
+
+**Problem:** two students are named Ravi Kumar. How will the school know which one paid the fee?
+
+![Candidate keys are a small group inside super keys. One candidate key is chosen as the primary key and the rest are alternate keys.](img/keys-nested.svg)
 
 Take STUDENT(RollNo, AadhaarNo, Email, Name). RollNo, AadhaarNo and Email are each unique.
 
@@ -63,6 +81,14 @@ Take STUDENT(RollNo, AadhaarNo, Email, Name). RollNo, AadhaarNo and Email are ea
 - 4 candidate keys means 1 primary key and **3 alternate keys**.
 - A **prime attribute** is a part of **any** candidate key. If R(P,Q,S,T,U) has keys {P,Q} and {Q,S}, the prime attributes are P, Q and S. The non-prime ones are T and U.
 
+> Q: Is {RollNo, Name} a candidate key?
+>
+> **No.** It is only a super key. Name is extra, because RollNo alone is enough.
+
+> Q: A table has 5 candidate keys. How many alternate keys?
+>
+> **4.** One becomes the primary key.
+
 ## Primary key
 
 - A table can have **only one** primary key.
@@ -71,7 +97,13 @@ Take STUDENT(RollNo, AadhaarNo, Email, Name). RollNo, AadhaarNo and Email are ea
 
 **Choosing a key:** in ENROLL(RollNo, CourseID, Grade), one student takes many courses and one course has many students. Neither column is unique alone. So the key is **(RollNo, CourseID)**.
 
+![In ENROLL, roll 1 repeats and course C1 repeats, but each pair of RollNo and CourseID comes only once.](img/composite-key.svg)
+
 > **Exam trap:** looking at a few rows can prove that a column is **not** a key, if it has a repeated value. It can never prove that it **is** a key, because a repeated value may come tomorrow.
+
+> Q: The key is (RollNo, CourseID). Can CourseID be NULL in one row?
+>
+> **No.** No part of a primary key can be NULL.
 
 ## Unique key
 
@@ -85,24 +117,36 @@ In standard SQL and PostgreSQL, a unique column can hold **many NULLs**, because
 
 A unique value **can be changed** later, as long as the new value does not clash with another row.
 
+> Q: Email must not repeat, but some students have no email. Primary key or unique key?
+>
+> **Unique key**, because it allows NULL.
+
 ## Foreign key
+
+**Problem:** Mr. Das types department 99 for a new teacher. There is no department 99. How can the DBMS stop him?
+
+![DNo in EMP points to DNo in DEPT. The value 10 repeats and NULL is allowed.](img/foreign-key.svg)
 
 A foreign key connects two tables. It makes sure that the value exists in the other table.
 
 ```text
 DEPT                 EMP
 DNo | DName          EID | Name  | DNo
-10  | IT             1   | Ravi  | 10
-20  | HR             2   | Meena | 10
+10  | Maths          1   | Arun  | 10
+20  | Music          2   | Nisha | 10
                      3   | Amit  | NULL
 ```
 
-`EMP.DNo` is a foreign key. DEPT is the **parent** (referenced) table. EMP is the **child** (referencing) table.
+EMP is the school's staff table. `EMP.DNo` is a foreign key. DEPT is the **parent** (referenced) table. EMP is the **child** (referencing) table.
 
 - A foreign key **can repeat**. Many employees work in department 10.
 - A foreign key **can be NULL**, unless we stop it with NOT NULL.
 - It must refer to a **primary key or unique** column.
 - It can refer to **its own table**. In EMP(EmpID, Name, MgrID), MgrID refers to EmpID.
+
+> Q: Can a foreign key have the same value in many rows?
+>
+> **Yes.** Many teachers can be in one department.
 
 ## Counting super keys
 
@@ -111,6 +155,8 @@ Any set that contains a candidate key is a super key. Every other attribute may 
 **Rule 1: one candidate key.** With n attributes and a key of k attributes: super keys = **2^(n−k)**.
 
 *R(A,B,C,D), key {A}:* 2^(4−1) = **8**.
+
+![Key A must stay. B, C and D can each be in or out, so there are 2 × 2 × 2 = 8 super keys.](img/superkey-count.svg)
 
 **Rule 2: two candidate keys.** Add both counts, then subtract the ones counted twice.
 
@@ -133,6 +179,10 @@ Any set that contains a candidate key is a super key. Every other attribute may 
 
 **Maximum number of candidate keys** with n attributes is C(n, n/2), using the whole number below n/2. For n = 5, C(5,2) = **10**.
 
+> Q: R(A,B,C,D,E) has one candidate key {A,B}. How many super keys?
+>
+> 2^(5−2) = **8**.
+
 ## Integrity constraints
 
 These rules keep the data correct.
@@ -146,6 +196,10 @@ These rules keep the data correct.
 
 Normalization is a design method. It is **not** an integrity constraint.
 
+> Q: Which constraint is broken? (1) Marks = 'good' in a number column. (2) RollNo is NULL. (3) DNo = 99, but there is no such department.
+>
+> (1) **Domain**, (2) **entity integrity**, (3) **referential integrity**.
+
 ## Which operations can break referential integrity?
 
 | Operation | Parent (DEPT) | Child (EMP) |
@@ -156,7 +210,15 @@ Normalization is a design method. It is **not** an integrity constraint.
 
 Think of it simply: removing a parent can leave an orphan child. Adding a child may point to a parent that does not exist.
 
+> Q: We delete a teacher from EMP. Can it break the link with DEPT?
+>
+> **No.** Deleting a child row is always safe.
+
 ## Referential actions
+
+**Problem:** the school closes the Music department. What should happen to the two teachers who point to it?
+
+![CASCADE deletes the teachers too, SET NULL empties the link, SET DEFAULT puts a default value, and NO ACTION refuses the delete.](img/referential-actions.svg)
 
 What should happen when a parent row is deleted or its key is changed?
 
@@ -173,7 +235,15 @@ If nothing is written, the default is **NO ACTION**. The delete is refused when 
 
 Each action can be chosen separately: `ON DELETE SET NULL ON UPDATE CASCADE`.
 
+> Q: Nothing is written after the foreign key. We delete a department that has teachers. What happens?
+>
+> The delete is **refused**. The default is NO ACTION.
+
 ## NULL and three-valued logic
+
+**Problem:** Amit was absent, so his marks are NULL. Did he get less than 33? The honest answer is "we do not know".
+
+![FALSE is lowest, UNKNOWN is in the middle and TRUE is highest. AND takes the lowest and OR takes the highest.](img/three-values.svg)
 
 NULL means "not known" or "not present". It is not zero and not an empty string in standard SQL.
 
@@ -193,6 +263,14 @@ NOT UNKNOWN is also **UNKNOWN**.
 - WHERE keeps a row only if the condition is **TRUE**. UNKNOWN rows are dropped.
 - So `WHERE Sal > 4000 OR Sal <= 4000` still misses the rows where Sal is NULL.
 - To find NULL, write `Sal IS NULL`, never `Sal = NULL`.
+
+> Q: What is (5 = NULL) OR (2 = 2)?
+>
+> UNKNOWN OR TRUE = **TRUE**.
+
+> Q: Marks has 40, 20 and NULL. How many rows does WHERE Marks < 33 give?
+>
+> **1** row (20). The NULL row is UNKNOWN, so it is dropped.
 
 ## Quick revision
 

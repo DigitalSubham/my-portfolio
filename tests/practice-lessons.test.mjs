@@ -57,3 +57,12 @@ test("computer-networks lessons use the same topic names as its question groups"
   assert.equal(names.length, 13);
   assert.deepEqual(names.map((name) => practiceTopicName("computer-networks", "Computer Networks", name)), names);
 });
+
+test("notes can hide answers and carry their own pictures", async () => {
+  const [first] = await buildLessons("dbms");
+  const all = (nodes) => nodes.flatMap((node) => typeof node === "string" ? [] : [node, ...all(node.children)]);
+  const asks = all(first.content.notes).filter((node) => node.tag === "details"), pictures = all(first.content.notes).filter((node) => node.tag === "img");
+  assert.ok(asks.length && pictures.length);
+  for (const ask of asks) { assert.equal(ask.children[0].tag, "summary"); assert.ok(!ask.children[0].children[0].startsWith("Q:")); }
+  for (const picture of pictures) { assert.match(Buffer.from(picture.attrs.src.split(",")[1], "base64").toString(), /^<svg /); assert.ok(picture.attrs.alt); }
+});
