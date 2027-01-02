@@ -23,7 +23,7 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   },
   {
     slug: "dsa", title: "TRE DSA Question Bank", eyebrow: "BPSC TRE 4.0 · Computer Science · Class 11–12",
-    description: "Questions from arrays to P vs NP, including the 52 DSA questions from TRE 1–3.", topics: dsaTopics, videosHref: "/practice/dsa/videos",
+    description: "Questions from arrays to P vs NP, including the 52 DSA questions from TRE 1–3.", topics: dsaTopics, combined: true,
   },
   {
     slug: "history", title: "Bihar History & Indian National Movement", eyebrow: "BPSC · History · 24 chapters",

@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/dsa-practice.html", destination: "/practice/dsa", permanent: true },
       // These subjects show their videos under each topic.
-      { source: "/practice/:subject(dbms|computer-fundamentals|digital-logic)/videos", destination: "/practice/:subject", permanent: true },
+      { source: "/practice/:subject(dbms|computer-fundamentals|digital-logic|dsa)/videos", destination: "/practice/:subject", permanent: true },
     ];
   },
   async headers() {

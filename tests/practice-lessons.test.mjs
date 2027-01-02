@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { buildLessons, lessonSubjects } from "../scripts/import-lessons.mjs";
 import { practiceTopicName } from "../src/lib/practice-catalog.ts";
+import { topics as dsaTopics } from "../src/lib/practice-quiz.ts";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 
@@ -40,4 +41,8 @@ test("computer-fundamentals lessons use the same topic names as its question gro
 test("digital-logic lessons use the same topic names as its question groups", () => {
   const subtopics = ["Number systems", "Binary arithmetic & complements", "Codes", "Error detection & correction", "Boolean algebra", "Logic gates", "Canonical forms", "K-maps", "Arithmetic circuits", "Data-routing circuits", "Flip-flops", "Hazards & timing", "Logic families"];
   assert.deepEqual(read("../src/content/digital-logic/topics.json").slice(0, -1).map((topic) => topic.name), subtopics.map((subtopic) => practiceTopicName("digital-logic", "Digital Logic", subtopic)));
+});
+
+test("dsa lessons use the same keys, names and order as its question groups", () => {
+  assert.deepEqual(read("../src/content/dsa/topics.json"), dsaTopics.map(({ key, name }) => ({ key, name })));
 });

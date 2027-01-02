@@ -1,0 +1,13 @@
+[
+  {"key": "pyq", "name": "Past Papers (TRE 1-3)"},
+  {"key": "arrays", "name": "Arrays & Basics"},
+  {"key": "lists", "name": "Linked Lists"},
+  {"key": "stacks", "name": "Stacks & Expressions"},
+  {"key": "queues", "name": "Queues"},
+  {"key": "trees", "name": "Trees"},
+  {"key": "sorting", "name": "Sorting & Searching"},
+  {"key": "graphs", "name": "Graphs"},
+  {"key": "hashing", "name": "Hashing"},
+  {"key": "analysis", "name": "Algorithm Analysis"},
+  {"key": "paradigms", "name": "Paradigms & P/NP"}
+]

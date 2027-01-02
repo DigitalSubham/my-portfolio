@@ -34,6 +34,10 @@ const sectionTopics = {
       "memory-pld": "Memory, Logic Families & Converters", "logic-families": "Memory, Logic Families & Converters", "adc-dac": "Memory, Logic Families & Converters", multivibrators: "Memory, Logic Families & Converters",
     }).map(([section, name]) => [section, practiceTopicKey(name)])),
   },
+  dsa: {
+    analysis: "analysis", recurrences: "analysis", arrays: "arrays", "linked-lists": "lists", stacks: "stacks", queues: "queues", trees: "trees",
+    searching: "sorting", sorting: "sorting", hashing: "hashing", graphs: "graphs", greedy: "paradigms", paradigms: "paradigms",
+  },
 };
 const videoTopics = {
   dbms: {
@@ -46,6 +50,13 @@ const videoTopics = {
   },
   "computer-fundamentals": { [practiceTopicKey("History, Generations & Types of Computers")]: ["Programming languages and their creators"] },
   "digital-logic": {},
+  dsa: {
+    arrays: ["Introduction to data structures"],
+    graphs: ["Spanning trees", "Union-find", "Kruskal's algorithm", "Prim's algorithm", "Dijkstra's algorithm", "Dijkstra's time complexity", "Why Dijkstra fails on negative weights",
+      "Bellman-Ford algorithm", "Bellman-Ford time complexity", "All-pairs shortest path", "Floyd-Warshall algorithm", "Floyd-Warshall complexity"],
+    paradigms: ["Divide and conquer", "Min-max with divide and conquer", "Strassen's matrix multiplication"],
+    pyq: ["C and data structures: 13 revision questions", "Algorithms: 13 revision questions", "DSA: BPSC TRE previous year questions", "Complexities of all data structures"],
+  },
 };
 export const lessonSubjects = Object.keys(sectionTopics);
 

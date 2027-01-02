@@ -6,13 +6,11 @@ import VideoList, { type VideoSection } from "@/components/practice/VideoList";
 import computerNetworks from "@/content/computer-networks/videos.json";
 import computerOrganisation from "@/content/computer-organisation/videos.json";
 import cppOop from "@/content/cpp-oop/videos.json";
-import dsa from "@/content/dsa/videos.json";
 import generalStudies from "@/content/general-studies/videos.json";
 
 const courses = new Map<string, { title: string; sections: VideoSection[]; note?: string; intro?: string; practiceHref?: string }>([
   ["computer-organisation", { title: "Computer Organisation", sections: computerOrganisation, note: "Finish Digital Logic first." }],
   ["cpp-oop", { title: "C++ and OOP", sections: cppOop }],
-  ["dsa", { title: "Data Structures and Algorithms", sections: dsa }],
   ["computer-networks", { title: "Computer Networks", sections: computerNetworks }],
   ["general-studies", { title: "General Studies", sections: generalStudies, practiceHref: "/practice#gs-subjects", intro: "Use the General Science and Bihar History question banks for the other GS topics." }],
 ]);

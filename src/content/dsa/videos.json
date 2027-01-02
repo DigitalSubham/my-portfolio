@@ -8,6 +8,7 @@
     {"id": "EH8wQaRI6YE", "title": "Comparing complexities: practice question 1", "channel": "Gate Smashers", "seconds": 394},
     {"id": "tVJdWy5NKW0", "title": "Comparing complexities: practice question 2", "channel": "Gate Smashers", "seconds": 326},
     {"id": "o1NP-oW_OmI", "title": "Time complexity of loops", "channel": "Perfect Computer Engineer", "seconds": 1166},
+    {"id": "To1LR-Bz-Iw", "title": "Step count (frequency count) method", "channel": "Last Moment study", "seconds": 524},
     {"id": "W7HklmBKieg", "title": "Space complexity", "channel": "Last moment tuitions", "seconds": 742}
   ] },
   { "key": "arrays", "title": "Arrays", "videos": [
@@ -33,6 +34,7 @@
     {"id": "dzmnI9hCk6E", "title": "Delete from the end", "channel": "Gate Smashers", "seconds": 773},
     {"id": "n8kLcrzsuec", "title": "Delete after a given node", "channel": "Gate Smashers", "seconds": 586},
     {"id": "-AXzieE0umw", "title": "Delete the whole list", "channel": "Gate Smashers", "seconds": 623},
+    {"id": "R-CKBYnOv1U", "title": "Reverse a linked list", "channel": "Shradha Khapra", "seconds": 628},
     {"id": "JBUcxV7viWI", "title": "Types of linked lists", "channel": "Gate Smashers", "seconds": 420},
     {"id": "818gGdKTB_U", "title": "Doubly linked list", "channel": "Gate Smashers", "seconds": 597},
     {"id": "41lXYJID3OQ", "title": "Circular linked list", "channel": "CodeWithHarry", "seconds": 1001},
@@ -61,6 +63,7 @@
     {"id": "J4ucdS7uvls", "title": "Recursion vs loop", "channel": "Gate Smashers", "seconds": 385},
     {"id": "x9yuHFyuWZg", "title": "Call stack", "channel": "Gate Smashers", "seconds": 532},
     {"id": "E3i5Tm9k38s", "title": "Recursive functions", "channel": "Gate Smashers", "seconds": 834},
+    {"id": "rmcpnmzlr1Y", "title": "Types of recursion", "channel": "Dhananjay Sharma Officials", "seconds": 807},
     {"id": "wg34pVzauZY", "title": "Tail recursion", "channel": "DataFlair", "seconds": 547},
     {"id": "YWiflLiLuiE", "title": "Tower of Hanoi", "channel": "Education 4u - Hindi", "seconds": 492}
   ] },
@@ -83,6 +86,7 @@
     {"id": "Z9zF0gLnuvM", "title": "Build a tree from its traversals", "channel": "CS Engineering Gyan", "seconds": 364},
     {"id": "wP24c_JKDbU", "title": "Expression tree", "channel": "Education 4u - Hindi", "seconds": 296},
     {"id": "UQTmO4lJ2cE", "title": "Threaded binary tree", "channel": "Edu Desire", "seconds": 681},
+    {"id": "w6xoIMLT61w", "title": "General tree to binary tree", "channel": "Dhananjay Sharma Officials", "seconds": 344},
     {"id": "sXABdGalFNg", "title": "Binary search tree: insertion", "channel": "Gate Smashers", "seconds": 662},
     {"id": "hL9RUD33nYs", "title": "Binary search tree: deletion", "channel": "Gate Smashers", "seconds": 516},
     {"id": "uI77Ij5Kiic", "title": "Traversals of a binary search tree", "channel": "Gate Smashers", "seconds": 579},
@@ -101,13 +105,17 @@
     {"id": "8noP3YjjJCM", "title": "Build heap in O(n)", "channel": "Gate Smashers", "seconds": 1265},
     {"id": "KcApkM5WYGw", "title": "B-tree structure", "channel": "Gate Smashers", "seconds": 613},
     {"id": "YUtUNlLNB5c", "title": "B-tree insertion", "channel": "Gate Smashers", "seconds": 768},
-    {"id": "BwUvgG29fPc", "title": "B-tree vs B+ tree", "channel": "Gate Smashers", "seconds": 898}
+    {"id": "BwUvgG29fPc", "title": "B-tree vs B+ tree", "channel": "Gate Smashers", "seconds": 898},
+    {"id": "soJgGe1CQHw", "title": "Trie", "channel": "Anuj Kumar Sharma", "seconds": 1089}
   ] },
   { "key": "searching", "title": "Searching and string matching", "videos": [
     {"id": "t9gErvSVid0", "title": "Linear search", "channel": "Gate Smashers", "seconds": 748},
     {"id": "9HlbVEVt_Y0", "title": "Binary search", "channel": "Gate Smashers", "seconds": 633},
     {"id": "iMVKo1vXVsw", "title": "Interpolation search", "channel": "Code Wagon", "seconds": 372},
-    {"id": "bPZtygliH6s", "title": "KMP string matching", "channel": "CSE concepts with Parinita", "seconds": 823}
+    {"id": "Va2UraOqeHQ", "title": "Jump search", "channel": "Code Wagon", "seconds": 379},
+    {"id": "BHG4auxBHZ0", "title": "Rabin-Karp string matching", "channel": "CSE concepts with Parinita", "seconds": 417},
+    {"id": "bPZtygliH6s", "title": "KMP string matching", "channel": "CSE concepts with Parinita", "seconds": 823},
+    {"id": "VyAv3Ah7lnE", "title": "Boyer-Moore string matching", "channel": "Er Sahil ka Gyan", "seconds": 670}
   ] },
   { "key": "recurrences", "title": "Recurrence relations", "videos": [
     {"id": "NW-naslChdo", "title": "What is a recurrence relation?", "channel": "Gate Smashers", "seconds": 435},
@@ -136,20 +144,24 @@
     {"id": "tWCaFVJMUi8", "title": "Quick sort", "channel": "Gate Smashers", "seconds": 807},
     {"id": "eN4RBi4pMvI", "title": "Quick sort: worst case", "channel": "Gate Smashers", "seconds": 496},
     {"id": "nJ6FdAIr_6g", "title": "Heap sort", "channel": "Gate Smashers", "seconds": 818},
+    {"id": "n7ry8lTITww", "title": "Internal vs external sorting", "channel": "RBEducare", "seconds": 402},
     {"id": "mowMVn9wTnE", "title": "Counting sort", "channel": "Gate Smashers", "seconds": 457},
     {"id": "9QSgBO9yjKU", "title": "Radix sort", "channel": "Gate Smashers", "seconds": 365},
     {"id": "E9OccfF9mpI", "title": "Bucket sort", "channel": "Gate Smashers", "seconds": 621},
     {"id": "gBz44smaa9A", "title": "Complexities of all searching and sorting algorithms", "channel": "Gate Smashers", "seconds": 772},
-    {"id": "g8DJiGWoQmk", "title": "Min-max with divide and conquer", "channel": "Gate Smashers", "seconds": 517}
+    {"id": "g8DJiGWoQmk", "title": "Min-max with divide and conquer", "channel": "Gate Smashers", "seconds": 517},
+    {"id": "vStua4YTkQY", "title": "Strassen's matrix multiplication", "channel": "THE GATEHUB", "seconds": 993}
   ] },
   { "key": "hashing", "title": "Hashing", "videos": [
     {"id": "W5q0xgxmRd8", "title": "What is hashing?", "channel": "Gate Smashers", "seconds": 353},
+    {"id": "GJ13Ks33GzU", "title": "Hash functions: division, mid-square and folding", "channel": "Dr. Ankit Verma", "seconds": 842},
     {"id": "j612Fj-mgCY", "title": "Collision resolution techniques", "channel": "Gate Smashers", "seconds": 333},
     {"id": "hmMYPZ5wLX0", "title": "Chaining", "channel": "Gate Smashers", "seconds": 402},
     {"id": "ZEyPqqRTO00", "title": "Linear probing", "channel": "Gate Smashers", "seconds": 760},
     {"id": "go45eeMrwA4", "title": "Linear probing: practice question", "channel": "Gate Smashers", "seconds": 569},
     {"id": "-yQ2Kj-Jn0A", "title": "Quadratic probing", "channel": "Gate Smashers", "seconds": 461},
-    {"id": "1P7ygNSe9lY", "title": "Double hashing", "channel": "Gate Smashers", "seconds": 628}
+    {"id": "1P7ygNSe9lY", "title": "Double hashing", "channel": "Gate Smashers", "seconds": 628},
+    {"id": "N-PDs8234Lo", "title": "Rehashing", "channel": "Tpoint Tech", "seconds": 364}
   ] },
   { "key": "graphs", "title": "Graphs", "videos": [
     {"id": "5eKDQmTzX2A", "title": "Graph basics", "channel": "Gate Smashers", "seconds": 663},
@@ -170,11 +182,13 @@
     {"id": "ChxA6H2253I", "title": "Topological order of a DAG", "channel": "Gate Smashers", "seconds": 404},
     {"id": "3tkcfvCNtM8", "title": "Topological sort using DFS", "channel": "Gate Smashers", "seconds": 693},
     {"id": "96owfLr89Lk", "title": "Kahn's algorithm", "channel": "Gate Smashers", "seconds": 451},
-    {"id": "ew2RV87E0Hw", "title": "Cut vertices and bridges", "channel": "THE GATEHUB", "seconds": 1110}
+    {"id": "ew2RV87E0Hw", "title": "Cut vertices and bridges", "channel": "THE GATEHUB", "seconds": 1110},
+    {"id": "9W4C5QJKem4", "title": "Vertex and edge connectivity", "channel": "Competitive Exams TechPrep", "seconds": 375}
   ] },
   { "key": "greedy", "title": "Greedy method, spanning trees and shortest paths", "videos": [
     {"id": "v0eQ4nXJjsk", "title": "Greedy method", "channel": "Gate Smashers", "seconds": 452},
     {"id": "M79iHjAG1tg", "title": "Fractional knapsack", "channel": "Gate Smashers", "seconds": 701},
+    {"id": "bQm8rzTWdOs", "title": "Activity selection problem", "channel": "CSE concepts with Parinita", "seconds": 519},
     {"id": "uDS8AkTAcIU", "title": "Huffman coding", "channel": "Gate Smashers", "seconds": 750},
     {"id": "ocFO1rmh4Zc", "title": "Huffman coding: practice question", "channel": "Gate Smashers", "seconds": 470},
     {"id": "Tpp7o0jQ-8w", "title": "Job sequencing", "channel": "Gate Smashers", "seconds": 639},
@@ -195,18 +209,25 @@
     {"id": "i8NqAEsZn54", "title": "0/1 knapsack", "channel": "Gate Smashers", "seconds": 1024},
     {"id": "MLSy2_iQdmY", "title": "Sum of subsets", "channel": "Gate Smashers", "seconds": 906},
     {"id": "PE1wsnvbquA", "title": "Multistage graph", "channel": "Gate Smashers", "seconds": 1052},
+    {"id": "s2SU15OHNZk", "title": "Reliability design", "channel": "Engineer dude learning", "seconds": 640},
     {"id": "3QiSyc7KyC4", "title": "Travelling salesman problem", "channel": "Gate Smashers", "seconds": 852},
     {"id": "c5vQS40VBcU", "title": "All-pairs shortest path", "channel": "Gate Smashers", "seconds": 384},
     {"id": "pgNE06YbDZ8", "title": "Floyd-Warshall algorithm", "channel": "Gate Smashers", "seconds": 1531},
     {"id": "HAFAD8XbXps", "title": "Floyd-Warshall complexity", "channel": "Gate Smashers", "seconds": 554},
     {"id": "yv4z9fJ_lB0", "title": "Matrix chain multiplication", "channel": "CSE concepts with Parinita", "seconds": 1003},
+    {"id": "2Z8Udv_thfU", "title": "Optimal binary search tree", "channel": "Unacademy Computer Science", "seconds": 758},
     {"id": "XeqwjB7hVZ0", "title": "Longest common subsequence", "channel": "All technical solution", "seconds": 506},
+    {"id": "okgM58Tv9jQ", "title": "Longest increasing subsequence", "channel": "Apna College", "seconds": 662},
+    {"id": "GrUx31RqyeY", "title": "Edit distance", "channel": "Helping Tutorials", "seconds": 696},
+    {"id": "GBBRjI_1LRI", "title": "Coin change: counting the ways", "channel": "Apna College", "seconds": 1256},
     {"id": "jIoBUts-BLw", "title": "N-queens using backtracking", "channel": "THE GATEHUB", "seconds": 572},
+    {"id": "3Nar1e2VrOg", "title": "Graph colouring", "channel": "Perfect Computer Engineer", "seconds": 479},
     {"id": "XZbrmetb9VE", "title": "Branch and bound", "channel": "Gate Smashers", "seconds": 793},
     {"id": "CwM-Mv0Bm4Y", "title": "0/1 knapsack using branch and bound", "channel": "Gate Smashers", "seconds": 680},
     {"id": "7GiM_LlzYx0", "title": "P, NP, NP-hard and NP-complete", "channel": "A Z Computing", "seconds": 804},
     {"id": "1lqoJ-NSmDE", "title": "Complexities of all data structures", "channel": "Gate Smashers", "seconds": 493},
     {"id": "ElsPQWD4Mzs", "title": "C and data structures: 13 revision questions", "channel": "Gate Smashers", "seconds": 1065},
-    {"id": "lXjaV7G4Urg", "title": "Algorithms: 13 revision questions", "channel": "Gate Smashers", "seconds": 1028}
+    {"id": "lXjaV7G4Urg", "title": "Algorithms: 13 revision questions", "channel": "Gate Smashers", "seconds": 1028},
+    {"id": "UDrHvmsMC5g", "title": "DSA: BPSC TRE previous year questions", "channel": "KAUTILYA TECHNICAL CLASSES", "seconds": 3415}
   ] }
 ]
