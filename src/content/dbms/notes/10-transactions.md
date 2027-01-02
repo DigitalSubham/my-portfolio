@@ -85,7 +85,7 @@ A **schedule** is the order in which operations of many transactions run.
 
 Every serial schedule is serializable. A non-serial schedule **may or may not** be.
 
-**Total number of schedules** for two transactions with m and n operations = (m+n)! / (m! × n!). For 4 and 3 operations: 7!/(4! × 3!) = **35**.
+**Total number of schedules** for two transactions with m and n operations = (m+n)! / (m! × n!). For 4 and 3 operations: 7!/(4! × 3!) = **35**. Two of these are serial, so **33** are non-serial.
 
 ## Conflicting operations
 
@@ -241,6 +241,13 @@ To read **all** records of file F, take **IS** on the database and its area, and
 ## Deadlock
 
 T1 holds A and waits for B. T2 holds B and waits for A. Both wait forever.
+
+Four conditions must be true together for a deadlock:
+
+1. **Mutual exclusion:** only one can use the item at a time.
+2. **Hold and wait:** it holds one item and waits for another.
+3. **No preemption:** an item cannot be taken away by force.
+4. **Circular wait:** each one waits for the next, in a circle.
 
 **Detection:** draw a **wait-for graph**. Ti → Tj means Ti waits for Tj. **A cycle means deadlock.** Then one transaction, the **victim**, is rolled back.
 

@@ -118,7 +118,7 @@ A minimal (canonical) cover is the smallest set of FDs with the same meaning.
 
 Answer: **{A → B, B → C, A → D}**.
 
-- An attribute is **extraneous** if removing it changes nothing.
+- An attribute is **extraneous** if removing it changes nothing. To test P in PQ → S, find the closure of the rest, Q⁺. If it has S, then P is extra.
 - An FD set can have **more than one** minimal cover.
 - **F and G are equivalent** if every FD of F follows from G, and every FD of G follows from F.
 
@@ -196,7 +196,8 @@ Check every FD in this order:
 
 ## Useful facts
 
-- BCNF → 3NF → 2NF → 1NF. A higher form always satisfies the lower ones.
+- 5NF → 4NF → BCNF → 3NF → 2NF → 1NF. A higher form always satisfies the lower ones.
+- A table with **no non-trivial FD** is always in BCNF.
 - A table with only **two attributes** is always in BCNF.
 - If **all** attributes are prime, the table is at least in 3NF.
 - If every candidate key is a single attribute and the table is in 3NF, it is also in BCNF.
@@ -217,6 +218,8 @@ Decomposition means dividing one table into two or more. A good one is **lossles
 **Dependency preserving:** every FD can be checked inside one table, or follows from the FDs in the parts, without a join.
 
 *Example:* R(A,B,C,D), F = {A → B, B → C, C → D}. Dividing into (A,B), (B,C), (C,D) is **both** lossless and dependency preserving.
+
+**A hidden case:** an FD can be preserved even when its two sides are in different tables. R(A,B,C), F = {A → B, B → C, C → A}, divided into (A,B) and (B,C). C and A are not together. But B → A holds in the first table and C → B holds in the second. So C → B → A still gives C → A.
 
 | | 3NF | BCNF |
 |---|---|---|

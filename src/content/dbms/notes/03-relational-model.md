@@ -59,6 +59,7 @@ Take STUDENT(RollNo, AadhaarNo, Email, Name). RollNo, AadhaarNo and Email are ea
 **Simple chain:** super keys → remove extras → candidate keys → choose one → primary key. The rest are alternate keys.
 
 - Every candidate key is a super key. But every super key is **not** a candidate key.
+- Every relation has at least one super key: **all its columns together**, because no two rows are the same.
 - 4 candidate keys means 1 primary key and **3 alternate keys**.
 - A **prime attribute** is a part of **any** candidate key. If R(P,Q,S,T,U) has keys {P,Q} and {Q,S}, the prime attributes are P, Q and S. The non-prime ones are T and U.
 
@@ -81,6 +82,8 @@ Take STUDENT(RollNo, AadhaarNo, Email, Name). RollNo, AadhaarNo and Email are ea
 | Duplicates | Not allowed | Not allowed (for real values) |
 
 In standard SQL and PostgreSQL, a unique column can hold **many NULLs**, because one NULL is not treated as equal to another. SQL Server allows only one NULL in a unique column.
+
+A unique value **can be changed** later, as long as the new value does not clash with another row.
 
 ## Foreign key
 

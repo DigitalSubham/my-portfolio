@@ -50,6 +50,12 @@ Let the file have b blocks.
 
 > If very many rows match, a secondary index can be **slower** than reading the whole file.
 
+**Two conditions joined by AND** (`A = 5 AND B = 7`) can be solved in three ways:
+
+1. Use one index, for example on A, and check B on each row found.
+2. Use one **composite index** on (A, B).
+3. Use both indexes, take the record pointers that are **common** to both, and read only those rows.
+
 ## External sort-merge
 
 Use it when the table is too big for memory. Let memory have **M** blocks and the table **b** blocks.
@@ -59,6 +65,8 @@ Use it when the table is too big for memory. Let memory have **M** blocks and th
 3. Merge passes = **⌈log₍M−1₎(number of runs)⌉**.
 
 **Total transfers = b × (2 × passes + 1)**, without counting the final write.
+
+If b ≤ M, the whole table fits in memory. It is sorted there as one run, and no merging is needed.
 
 **Example 1:** b = 1000, M = 11. Runs = ⌈1000/11⌉ = **91**.
 
@@ -90,6 +98,7 @@ Let r be the **outer** table and s the **inner** table. n = rows, b = blocks.
 **Tips:**
 
 - In block nested-loop join, keep the table with **fewer blocks** outside.
+- In the simple nested-loop join, calculate the cost **both ways** and take the smaller one. The table with fewer rows outside is not always cheaper.
 - If one whole table fits in memory, the cost is only b_r + b_s.
 - Merge join and hash join need an **equal (=)** condition.
 - For `r.A < s.B`, use nested-loop join.
@@ -218,6 +227,7 @@ SELECT * FROM needs;
 - First part = the **starting** rows.
 - Second part = runs again and again on the new rows.
 - It stops when **no new rows** come.
+- The repeating part must only **add** rows. So it cannot use things like aggregates or NOT EXISTS on the recursive table. This is called being **monotonic**.
 
 The result is called the **transitive closure**. If C3 needs C2, and C2 needs C1, then C3 also needs C1.
 

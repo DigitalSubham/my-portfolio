@@ -104,6 +104,14 @@ If you use `=` and the subquery gives more than one row, the query **fails with 
 
 If the subquery gives no rows, `> ALL` is **TRUE** for everyone, and `> ANY` is **FALSE**.
 
+If the list has a NULL, `> ALL` is never TRUE, so the query gives **no rows**.
+
+**Subquery in FROM (derived table):** the result of a subquery is used like a table. Give it a name.
+
+```sql
+SELECT MAX(total) FROM (SELECT dno, SUM(sal) AS total FROM emp GROUP BY dno) t;   -- 80000
+```
+
 > **The NOT IN trap:** `WHERE dno NOT IN (SELECT dno FROM emp)` gives **no rows** here. The list has a NULL (Sohan), so the answer is UNKNOWN for IT. Use **NOT EXISTS**, or add `WHERE dno IS NOT NULL` inside.
 
 ## Correlated subquery and EXISTS
@@ -117,7 +125,7 @@ SELECT name FROM emp e
 WHERE sal > (SELECT AVG(sal) FROM emp WHERE dno = e.dno);   -- Ravi, Meena
 ```
 
-**EXISTS** checks only whether the subquery gives **at least one row**. It does not look at the values. So `SELECT 1`, `SELECT *` and even `SELECT NULL` work the same.
+**EXISTS** checks only whether the subquery gives **at least one row**. It does not look at the values. So `SELECT 1`, `SELECT *` and even `SELECT NULL` work the same. An aggregate without GROUP BY, such as `SELECT MAX(sal)`, always gives one row, so EXISTS is always TRUE with it.
 
 ```sql
 SELECT dname FROM dept d
@@ -182,7 +190,9 @@ CREATE VIEW hr_emp AS SELECT eid, name FROM emp WHERE dno = 10;
 
 **Which views cannot be updated?** Views with GROUP BY, aggregates, DISTINCT, or set operations. A simple view on one table can be updated, and the change goes to the **base table**.
 
-**WITH CHECK OPTION** stops changes that would make a row disappear from the view.
+**WITH CHECK OPTION** stops changes that would make a row disappear from the view. Without it, you can insert a row through the view that goes to the base table but is not seen in the view.
+
+`DROP VIEW` removes only the view. The base table and its rows stay safe.
 
 | Normal view | Materialized view |
 |---|---|
@@ -271,6 +281,7 @@ Steps: **DECLARE → OPEN → FETCH → CLOSE**
 - **Embedded SQL:** SQL written inside a language like C. A program variable is written with a colon: `:sal`.
 - **Dynamic SQL:** the SQL text is built while the program is **running**. It is checked at run time.
 - **Static SQL:** the SQL is fixed when the program is written, so it can be checked early.
+- **ODBC** is a standard way for a program to talk to almost any DBMS. **JDBC** does this for Java.
 
 ## Quick revision
 

@@ -11,7 +11,7 @@ SQL is a standard, but each DBMS has its own extra commands. This topic covers t
 | Open a database | `USE school;` |
 | See which database is open | `SELECT DATABASE();` |
 | Show its tables | `SHOW TABLES;` |
-| Show a table's structure | `DESC student;` or `DESCRIBE student;` |
+| Show a table's structure | `DESC student;`, `DESCRIBE student;` or `EXPLAIN student;` |
 | Show the CREATE statement | `SHOW CREATE TABLE student;` |
 | Delete a database | `DROP DATABASE school;` |
 
@@ -45,14 +45,14 @@ INSERT INTO item VALUES (10, 'Book');           -- id 10
 INSERT INTO item (iname) VALUES ('Bag');        -- id 11
 ```
 
-The next number is always **largest used + 1**. Deleted numbers are normally not used again.
+The next number is always **largest used + 1**. Inserting NULL in this column also gives the next number. Deleted numbers are normally not used again.
 
 ## MySQL data types
 
 | Type | Point to remember |
 |---|---|
 | CHAR(n) | n can be up to **255**. Spaces at the end are removed when reading |
-| VARCHAR(n) | Keeps spaces at the end |
+| VARCHAR(n) | Keeps spaces at the end. Can be much longer, up to 65,535 bytes in a row |
 | DATE | `'YYYY-MM-DD'` |
 | DATETIME | Date and time |
 | TIMESTAMP | Changes with the time zone; range is 1970 to 2038 |
@@ -156,6 +156,8 @@ print(len(b), len(c))   # 2 2
 ```
 
 `fetchall()` gives an **empty list** if nothing is left.
+
+For a normal cursor, `rowcount` after SELECT counts only the rows **fetched so far**. After two `fetchone()` calls it is 2, even if the table has 5 rows.
 
 `row[0]` is the first column. Column numbers in Python start from **0**.
 

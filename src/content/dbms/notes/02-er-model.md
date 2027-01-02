@@ -37,6 +37,8 @@ Primary key of DEPENDENT = **{EmpID, DepName}**.
 | Descriptive | Belongs to a relationship | Grade in ENROLLS |
 | Complex | Composite and multivalued together | Many degrees, each with college and year |
 
+**Writing a complex attribute:** braces `{ }` mean multivalued and brackets `( )` mean composite. Example: `{Degrees(College, Year)}`.
+
 **NULL** is used when a value does not apply, is missing, or is not known.
 
 ## Symbols in Chen's notation

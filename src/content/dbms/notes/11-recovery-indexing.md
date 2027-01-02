@@ -83,7 +83,7 @@ On commit, the current table becomes the new shadow table. On a crash, we go bac
 | Type | How records are kept |
 |---|---|
 | Heap | Anywhere there is space. Insert is fast, search is slow |
-| Sequential | Sorted on a search key |
+| Sequential | Sorted on a search key. Search is fast, but insert is costly because the order must be kept |
 | Hash | A hash function gives the block |
 | Clustering (multitable) | Records of **two or more related tables** are in the same block. It makes their join fast |
 
@@ -167,7 +167,7 @@ For order 5: at most **4** keys and at least **2** keys. The root can have just 
 
 **Maximum keys in a B-tree** of order p with h levels = p^h − 1. For order 4 and 3 levels: 4³ − 1 = **63**.
 
-**CLRS book style:** minimum degree t means t − 1 to 2t − 1 keys in a node. For t = 3, that is 2 to 5 keys.
+**CLRS book style:** minimum degree t means t − 1 to 2t − 1 keys in a node. For t = 3, that is 2 to 5 keys. The root can have just 1 key. The **minimum** number of keys in a tree with h levels is 2 × t^(h−1) − 1. For t = 3 and 3 levels: 2 × 9 − 1 = **17**.
 
 ## Finding the order from block size
 

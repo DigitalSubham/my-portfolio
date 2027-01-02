@@ -75,6 +75,7 @@ This means: IT (any salary), **or** HR with salary above 35000. The result is Ra
 | `'%a'` | Ends with a |
 | `'%a%'` | Has a anywhere |
 | `'_a%'` | Second letter is a |
+| `'%a_'` | Second-last letter is a |
 | `'____'` | Exactly 4 characters |
 
 **To search for a real % sign**, use ESCAPE: `LIKE '%!%%' ESCAPE '!'`. Here `!%` means a real percent sign.
@@ -108,6 +109,8 @@ They take many rows and give **one** answer. The five standard ones are **COUNT,
 
 - Every aggregate **ignores NULL**, except `COUNT(*)`.
 - If no row matches, COUNT gives **0**, but SUM, AVG, MAX and MIN give **NULL**.
+- Without GROUP BY, an aggregate query still gives **one row**, even if no row matches.
+- `SELECT DISTINCT City` shows NULL as one value. `COUNT(DISTINCT City)` does **not** count NULL.
 - MAX and MIN also work on text and dates. SUM and AVG need numbers.
 - UPPER and ROUND are not aggregates; they work on one row at a time. COMPUTE is not an aggregate function.
 
@@ -227,6 +230,7 @@ FROM EMP;
 |---|---|
 | MySQL, PostgreSQL | `ORDER BY Salary DESC LIMIT 3` |
 | SQL Server | `SELECT TOP 3 Name FROM EMP ORDER BY Salary DESC` |
+| SQL Server 2012 and later | `ORDER BY Salary DESC OFFSET 0 ROWS FETCH NEXT 3 ROWS ONLY` |
 | Oracle 12c, PostgreSQL, standard | `ORDER BY Salary DESC FETCH FIRST 3 ROWS ONLY` |
 | Older Oracle | Sort in a subquery, then `WHERE ROWNUM <= 3` outside |
 

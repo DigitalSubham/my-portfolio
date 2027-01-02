@@ -159,7 +159,7 @@ A data model is a way to describe data and its relationships.
 | Model | Structure | Key point |
 |---|---|---|
 | Hierarchical | Tree | Each child has only **one** parent. Example: IBM's IMS |
-| Network | Graph | A child can have **many** parents. Uses set types with an owner and members. Example: IDS |
+| Network | Graph | A child can have **many** parents. Uses set types with an owner and members. Example: IDS (the CODASYL DBTG standard) |
 | Relational | Tables | Proposed by **E. F. Codd in 1970** |
 | Entity-Relationship | Diagram | Used for design |
 | Object-oriented | Objects | Data and methods together |

@@ -12,7 +12,7 @@ From fastest and costliest to slowest and cheapest:
 |---|---|---|
 | Primary | Cache, main memory | |
 | Secondary | Flash, magnetic disk | Online storage |
-| Tertiary | Optical disc, tape | Offline storage |
+| Tertiary | Optical-disc jukebox, tape | Offline storage |
 
 - **Volatile** (lost when power goes): cache and main memory.
 - **Non-volatile** (stays): flash, disk, optical disc and tape.
@@ -82,10 +82,11 @@ The **buffer** is a part of main memory that holds copies of disk blocks.
 
 | Term | Meaning |
 |---|---|
-| Pinned block | Must **not** be removed from memory now, because it is in use |
+| Pinned block | Must **not be written back to disk** now, for example while an update on it is going on |
 | Forced output | A block is written to disk even though its space is not needed, for safety after a crash |
 | LRU | Removes the block **least recently used** |
 | MRU | Removes the block **most recently used** |
+| Toss-immediate | Frees a block as soon as its last row has been used |
 
 For repeated scanning of the inner table in a **nested-loop join**, **MRU** is best. The block just used will be needed again only after all the others.
 
@@ -218,7 +219,7 @@ XML stores data with your own tags. It is **semi-structured**.
 **Well-formed XML** follows the basic grammar:
 
 - Exactly **one root** element
-- Every start tag has an end tag
+- Every start tag has an end tag (an empty element can be written as `<br/>`)
 - Tags are properly nested and case-sensitive
 - Attribute values are in quotes
 

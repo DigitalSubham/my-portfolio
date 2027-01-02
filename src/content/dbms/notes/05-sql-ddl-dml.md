@@ -239,6 +239,7 @@ Objects are arranged as **catalog → schema → table**. The top level has **ca
 | ROLLBACK | Cancels the changes and ends the transaction |
 | SAVEPOINT s1 | Marks a point inside the transaction |
 | ROLLBACK TO s1 | Cancels only the work done **after** s1. The transaction **continues** |
+| RELEASE SAVEPOINT s1 | Removes only the marker. It saves nothing and cancels nothing |
 
 **Worked example.** The table already has committed rows 1 and 2.
 
