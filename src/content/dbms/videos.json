@@ -1,22 +1,29 @@
 [
   { "key": "basics", "title": "DBMS fundamentals and architecture", "videos": [
     {"id": "3EJlovevfcA", "title": "Introduction to DBMS", "channel": "Gate Smashers", "seconds": 720},
+    {"id": "848LY-TsI70", "title": "Data, information and metadata", "channel": "CS Concepts", "seconds": 567},
     {"id": "ZtVw2iuFI2w", "title": "File system vs DBMS", "channel": "Gate Smashers", "seconds": 780},
+    {"id": "Q7t5guleBVw", "title": "Database users and the DBA", "channel": "Shanu Kuttan CSE Classes", "seconds": 598},
     {"id": "VyvTabQHevw", "title": "Two-tier and three-tier architecture", "channel": "Gate Smashers", "seconds": 777},
     {"id": "pDX4NR4eY3A", "title": "What is a schema?", "channel": "Gate Smashers", "seconds": 274},
     {"id": "5fs1ldO6B5c", "title": "Three-schema architecture", "channel": "Gate Smashers", "seconds": 925},
-    {"id": "upUSGUSK5k0", "title": "Logical and physical data independence", "channel": "Gate Smashers", "seconds": 622}
+    {"id": "upUSGUSK5k0", "title": "Logical and physical data independence", "channel": "Gate Smashers", "seconds": 622},
+    {"id": "b-D1D35R4io", "title": "Data models", "channel": "Shanu Kuttan CSE Classes", "seconds": 1486},
+    {"id": "b_zSq3bEX3s", "title": "Database languages", "channel": "Shanu Kuttan CSE Classes", "seconds": 992},
+    {"id": "5dRS9mg574c", "title": "DBMS structure and components", "channel": "CS Engineering Gyan", "seconds": 573}
   ] },
   { "key": "keys", "title": "Relational model, keys and constraints", "videos": [
     {"id": "Az0zcPsApa8", "title": "Relational model: the basic idea", "channel": "CS Engineering Gyan", "seconds": 305},
     {"id": "OHgMObnemNU", "title": "Relation, tuple, attribute, degree and cardinality", "channel": "5 Minutes Engineering", "seconds": 379},
     {"id": "mMxjKFiIKxs", "title": "Candidate key and primary key", "channel": "Gate Smashers", "seconds": 312},
     {"id": "Tp37HXfekNo", "title": "Primary key in detail", "channel": "Gate Smashers", "seconds": 691},
+    {"id": "J24tNNGiM4Y", "title": "Primary key vs unique key", "channel": "WorldGyan", "seconds": 262},
     {"id": "QQqGfScdlzA", "title": "Super key and counting super keys", "channel": "Gate Smashers", "seconds": 582},
     {"id": "UyqpQ3D2yCw", "title": "Foreign key", "channel": "Gate Smashers", "seconds": 523},
     {"id": "DM2lAomoDrg", "title": "Referential integrity: insert, update, delete", "channel": "Gate Smashers", "seconds": 1099},
     {"id": "KknAgz0xGSU", "title": "Foreign key: practice question", "channel": "Gate Smashers", "seconds": 524},
     {"id": "YTJdBA9wZro", "title": "Integrity constraints", "channel": "Gate Smashers", "seconds": 434},
+    {"id": "u2Kdw1raQJ4", "title": "NULL and three-valued logic", "channel": "The SQL Professor", "seconds": 628, "english": true},
     {"id": "CNdKfDDwqQI", "title": "Codd's 12 rules", "channel": "Gate Smashers", "seconds": 822}
   ] },
   { "key": "sql-definition", "title": "SQL: commands, data types and constraints", "videos": [
@@ -27,6 +34,8 @@
     {"id": "Nsv0MX3IDJE", "title": "CREATE command in detail", "channel": "Gate Smashers", "seconds": 657},
     {"id": "NA3b8JRUmww", "title": "ALTER command", "channel": "Gate Smashers", "seconds": 789},
     {"id": "x56CHpL4GBE", "title": "ALTER vs UPDATE", "channel": "Gate Smashers", "seconds": 481},
+    {"id": "j01mTwpyknI", "title": "INSERT INTO command", "channel": "Geeky Shows", "seconds": 597},
+    {"id": "7WGYDnrlMps", "title": "MERGE statement", "channel": "Lotusamaze", "seconds": 695},
     {"id": "_m1aJdD-oD8", "title": "DELETE vs DROP vs TRUNCATE", "channel": "Gate Smashers", "seconds": 619},
     {"id": "PcMr6xoundk", "title": "Constraints in SQL", "channel": "Gate Smashers", "seconds": 721},
     {"id": "Br2FInlVKcs", "title": "ON DELETE CASCADE", "channel": "Gate Smashers", "seconds": 334},
@@ -37,14 +46,17 @@
   { "key": "sql-queries", "title": "SQL queries and functions", "videos": [
     {"id": "_yog7h4BokQ", "title": "SQL queries: part 1", "channel": "Gate Smashers", "seconds": 538},
     {"id": "iug2vvLQ9B8", "title": "LIKE and pattern matching", "channel": "Gate Smashers", "seconds": 642},
+    {"id": "6e1IOK_7mzI", "title": "ORDER BY and top rows", "channel": "Dr. Ritesh Magre", "seconds": 482},
     {"id": "-uVzU8dX_-M", "title": "Single-row and multi-row functions", "channel": "Gate Smashers", "seconds": 344},
     {"id": "Yr4pHPZCshA", "title": "Aggregate functions", "channel": "Gate Smashers", "seconds": 681},
     {"id": "pn9OI3sSKFE", "title": "Aggregates and NULL values", "channel": "Gate Smashers", "seconds": 443},
     {"id": "wsRVuiAmtVs", "title": "Numeric functions", "channel": "CodeEra", "seconds": 509},
     {"id": "NgTITZuT77Q", "title": "Character functions", "channel": "Gate Smashers", "seconds": 630},
+    {"id": "n_0kijUi7IA", "title": "CASE expression", "channel": "Rishabh Mishra", "seconds": 534},
     {"id": "apNmMWgFFRg", "title": "GROUP BY clause", "channel": "Gate Smashers", "seconds": 552},
     {"id": "iPEmGpI3OGU", "title": "HAVING clause", "channel": "Gate Smashers", "seconds": 662},
     {"id": "wP2giPPgwqI", "title": "Order of SQL query execution", "channel": "Gate Smashers", "seconds": 425},
+    {"id": "8v-xJuXz6Hc", "title": "TOP, LIMIT, FETCH FIRST and ROWNUM", "channel": "Neso Academy", "seconds": 422, "english": true},
     {"id": "BKQcn0sLZGM", "title": "SQL basics: three practice questions", "channel": "Gate Smashers", "seconds": 578}
   ] },
   { "key": "sql-advanced", "title": "Joins, subqueries and database objects", "videos": [
@@ -127,6 +139,7 @@
     {"id": "oP8yLMjmszE", "title": "All concurrency problems", "channel": "Gate Smashers", "seconds": 297},
     {"id": "r_oI0jLqlVY", "title": "Dirty read", "channel": "Gate Smashers", "seconds": 504},
     {"id": "vwIeKYGXmjI", "title": "Unrepeatable read", "channel": "Gate Smashers", "seconds": 464},
+    {"id": "8aOAgyOw420", "title": "Isolation levels", "channel": "Riti Kumari", "seconds": 1054},
     {"id": "g2gZKA8E1yA", "title": "Recoverable and irrecoverable schedules", "channel": "Gate Smashers", "seconds": 369},
     {"id": "Fxt1pk5LEBU", "title": "Cascading and cascadeless schedules", "channel": "Gate Smashers", "seconds": 693},
     {"id": "s8QlJoL1G6w", "title": "Introduction to serializability", "channel": "Gate Smashers", "seconds": 557},
@@ -138,9 +151,11 @@
     {"id": "1pUaEDNLWi4", "title": "Two-phase locking", "channel": "Gate Smashers", "seconds": 593},
     {"id": "pZExswIjVsk", "title": "Drawbacks of two-phase locking", "channel": "Gate Smashers", "seconds": 648},
     {"id": "z8Yqn91akV8", "title": "Strict, rigorous and conservative 2PL", "channel": "Gate Smashers", "seconds": 690},
+    {"id": "VVWCHBqsqXo", "title": "Deadlock detection: wait-for graph", "channel": "Easy Engineering Classes", "seconds": 643},
     {"id": "-r734q6sSa0", "title": "Deadlock prevention", "channel": "KnowledgeGATE by Sanchit Sir", "seconds": 834},
     {"id": "27NtGV1vNoY", "title": "Timestamp ordering protocol", "channel": "Gate Smashers", "seconds": 911},
     {"id": "h60vaqrXHO8", "title": "Timestamp ordering: practice question", "channel": "Gate Smashers", "seconds": 758},
+    {"id": "ziXIQHa_t88", "title": "Validation-based protocol", "channel": "TutorialsSpace - Er. Deepak", "seconds": 529},
     {"id": "CmtDqPw91SA", "title": "Multiversion concurrency control", "channel": "TutorialsSpace - Er. Deepak", "seconds": 826},
     {"id": "TgyEG2tvJ1E", "title": "Multiple granularity", "channel": "EasyExamNotes.com", "seconds": 389}
   ] },
@@ -149,18 +164,23 @@
     {"id": "G9ixeTIyg8s", "title": "Projection", "channel": "Gate Smashers", "seconds": 379},
     {"id": "2hUVf17DHVs", "title": "Selection", "channel": "Gate Smashers", "seconds": 393},
     {"id": "F6MBz_h3Uj8", "title": "Cartesian product", "channel": "Gate Smashers", "seconds": 378},
+    {"id": "C1LAD-01-A8", "title": "Theta, equi and natural join", "channel": "Shanu Kuttan CSE Classes", "seconds": 1613},
     {"id": "b0zitqncxP8", "title": "Union", "channel": "Gate Smashers", "seconds": 440},
     {"id": "evDqDiJpw5k", "title": "Set difference", "channel": "Gate Smashers", "seconds": 363},
     {"id": "2Q3B2mrrpAw", "title": "Rename operator", "channel": "Gate Smashers", "seconds": 801},
     {"id": "lbvCaETL2FI", "title": "Division", "channel": "Gate Smashers", "seconds": 883},
     {"id": "AIaGnc2E5xc", "title": "Relational algebra: practice question", "channel": "Gate Smashers", "seconds": 536},
-    {"id": "SnsrohgiPo0", "title": "Tuple relational calculus", "channel": "Gate Smashers", "seconds": 969}
+    {"id": "SnsrohgiPo0", "title": "Tuple relational calculus", "channel": "Gate Smashers", "seconds": 969},
+    {"id": "FKDO42fj5HA", "title": "Domain relational calculus", "channel": "The Crazy Programmer", "seconds": 867}
   ] },
   { "key": "storage", "title": "Recovery, storage and indexing", "videos": [
     {"id": "0YhOYqPeq0g", "title": "Deferred database modification", "channel": "Gate Smashers", "seconds": 630},
     {"id": "47LvbDGD4cc", "title": "Immediate database modification", "channel": "Gate Smashers", "seconds": 379},
+    {"id": "cQHriQKfA_c", "title": "Checkpoints in recovery", "channel": "TutorialsSpace - Er. Deepak", "seconds": 566},
     {"id": "YA0sXVDoHig", "title": "Shadow paging", "channel": "Last moment tuitions", "seconds": 397},
+    {"id": "zwovvWfkuSg", "title": "Memory hierarchy", "channel": "Gate Smashers", "seconds": 452},
     {"id": "sveZw_GG_cs", "title": "Hard disk architecture", "channel": "Gate Smashers", "seconds": 695},
+    {"id": "iGQMHb5aIV4", "title": "Buffer manager", "channel": "The Academician", "seconds": 1394},
     {"id": "-6sA9nHlZDc", "title": "RAID levels", "channel": "Gate Smashers", "seconds": 875},
     {"id": "7qIjQZ6o0BA", "title": "File organization", "channel": "Fly high", "seconds": 546},
     {"id": "E--yzX05_k8", "title": "Why indexing is used", "channel": "Gate Smashers", "seconds": 620},
@@ -177,10 +197,12 @@
     {"id": "V-ayKf1CWQE", "title": "Order of a B+ tree", "channel": "Gate Smashers", "seconds": 602},
     {"id": "B_AtCKnt2tc", "title": "B+ tree insertion", "channel": "Gate Smashers", "seconds": 781},
     {"id": "WeBiqTxgTrk", "title": "Extendible hashing", "channel": "TutorialsPoint", "seconds": 486, "english": true},
+    {"id": "3h1sVtGAKVo", "title": "Linear hashing", "channel": "Bharathi Ghosh", "seconds": 1568},
     {"id": "BfxXryncn4o", "title": "Bitmap index", "channel": "Kartikeya Sharma", "seconds": 240}
   ] },
   { "key": "query-processing", "title": "Query processing", "videos": [
     {"id": "a2kHCqq9NZI", "title": "Query processing and optimization", "channel": "Last moment tuitions", "seconds": 657},
+    {"id": "iq32bkm5n4Q", "title": "Cost of selection: linear and binary search", "channel": "Unacademy Computer Science", "seconds": 481},
     {"id": "TyHUU05XKMY", "title": "SQL query optimization", "channel": "Gate Smashers", "seconds": 585},
     {"id": "AfF6ftMUNwo", "title": "External sort-merge", "channel": "WIT Solapur - Professional Learning Community", "seconds": 628, "english": true},
     {"id": "-htbah3eCYg", "title": "Nested-loop, hash and merge joins", "channel": "Arpit Bhayani", "seconds": 668, "english": true},
@@ -189,6 +211,7 @@
   ] },
   { "key": "modern-databases", "title": "Distributed databases, warehousing and NoSQL", "videos": [
     {"id": "iG2i5g5Cph8", "title": "Distributed databases", "channel": "Learn Coding", "seconds": 366},
+    {"id": "Nl79HyTN9bE", "title": "Two-phase commit", "channel": "Easy Engineering Classes", "seconds": 503},
     {"id": "tFS0qiimHPY", "title": "Parallel database architectures", "channel": "Education 4u", "seconds": 468, "english": true},
     {"id": "NphMcnU8ymU", "title": "Data warehouse", "channel": "Gate Smashers", "seconds": 342},
     {"id": "DeL3dgiy6vk", "title": "OLAP vs OLTP", "channel": "Gate Smashers", "seconds": 460},
@@ -196,11 +219,29 @@
     {"id": "ot-2GXJXYMM", "title": "Star schema", "channel": "Gate Smashers", "seconds": 371},
     {"id": "3LcjuLb3Vy8", "title": "Snowflake schema", "channel": "Gate Smashers", "seconds": 358},
     {"id": "KijNedsQBCs", "title": "What is data mining?", "channel": "Code-yug", "seconds": 385},
+    {"id": "o_hnNBM0jtk", "title": "Apriori algorithm", "channel": "Gate Smashers", "seconds": 778},
     {"id": "VLgchU0iLxY", "title": "SQL vs NoSQL", "channel": "Gate Smashers", "seconds": 333},
     {"id": "HPcQDTtbhNU", "title": "Document databases", "channel": "Gate Smashers", "seconds": 411},
     {"id": "80WsJrgKT70", "title": "Object-oriented databases", "channel": "Unbeaten Learning", "seconds": 209},
     {"id": "skplnGHCbqY", "title": "Big data and data warehouse: practice questions", "channel": "Gate Smashers", "seconds": 617},
     {"id": "GHrge9NdLKE", "title": "DBMS and SQL: 13 revision questions", "channel": "Gate Smashers", "seconds": 788},
-    {"id": "N9Eq3zWhRd0", "title": "DBMS: 30 revision questions", "channel": "Gate Smashers", "seconds": 1556}
+    {"id": "N9Eq3zWhRd0", "title": "DBMS: 30 revision questions", "channel": "Gate Smashers", "seconds": 1556},
+    {"id": "OjwV5X1Ugvs", "title": "XML DTD", "channel": "Easy Engineering Classes", "seconds": 586},
+    {"id": "vIW1XcsakV0", "title": "XML Schema", "channel": "Easy Engineering Classes", "seconds": 693},
+    {"id": "oXJ7_LmOu2w", "title": "Access control: DAC, MAC and RBAC", "channel": "Er. Rashmi Sinha", "seconds": 402},
+    {"id": "I5XuDUahVHM", "title": "SQL injection", "channel": "WsCube Cyber Security", "seconds": 1303}
+  ] },
+  { "key": "db-products", "title": "MySQL, Oracle, SQL Server and Python", "videos": [
+    {"id": "oFiWtHKczVY", "title": "MySQL: CREATE, USE and SHOW", "channel": "TECH Queen", "seconds": 497},
+    {"id": "5zf22JNzdI0", "title": "MySQL: UPDATE, ALTER and DELETE", "channel": "CS Engineering Gyan", "seconds": 507},
+    {"id": "55_UN5gVARs", "title": "String functions in SQL", "channel": "Rishabh Mishra", "seconds": 451},
+    {"id": "bjFy4n_A7M0", "title": "MySQL numeric functions", "channel": "ScoreShala", "seconds": 560},
+    {"id": "OBCs3DxqNHI", "title": "MySQL date functions", "channel": "TECH Queen", "seconds": 777},
+    {"id": "miG0U280oio", "title": "Python: fetchone, fetchmany and fetchall", "channel": "codeitup", "seconds": 644},
+    {"id": "xyFyoOIUanU", "title": "Oracle NVL, NVL2 and COALESCE", "channel": "Badani Sir", "seconds": 564},
+    {"id": "osy_fYosvM4", "title": "Oracle ROWID and ROWNUM", "channel": "Learn Coding", "seconds": 347},
+    {"id": "eOerwbNYHwo", "title": "PL/SQL exception handling", "channel": "Learn Coding", "seconds": 698},
+    {"id": "Kh97zlc5kVY", "title": "SQL Server system databases", "channel": "Learn SSIS", "seconds": 275, "english": true},
+    {"id": "qZzylFyEAQ8", "title": "SQL Server IDENTITY column", "channel": "Vijay Mulsaniya", "seconds": 1218}
   ] }
 ]

@@ -16,13 +16,14 @@ const content = join(root, "src/content/dbms");
 // Each video belongs to one topic: its section's topic, unless its title is listed below.
 const sectionTopics = {
   basics: "fnd", "er-model": "erm", keys: "key", "relational-algebra": "ral", "sql-definition": "sqd", "sql-queries": "sqq",
-  "sql-advanced": "sqj", "query-processing": "qpo", normalization: "nrm", transactions: "txn", storage: "str", "modern-databases": "adb",
+  "sql-advanced": "sqj", "query-processing": "qpo", normalization: "nrm", transactions: "txn", storage: "str", "modern-databases": "adb", "db-products": "prd",
 };
 const videoTopics = {
+  fnd: ["Codd's 12 rules"],
   qpo: ["Recursive queries", "RANK vs DENSE_RANK window functions", "ROLLUP, CUBE and GROUPING SETS"],
   prd: ["Introduction to PL/SQL", "PL/SQL programming: part 1", "PL/SQL loops", "%TYPE and %ROWTYPE", "Python and MySQL connectivity"],
-  adb: ["Hard disk architecture", "RAID levels", "Bitmap index"],
-  str: ["Distributed databases", "SQL vs NoSQL", "Document databases", "Object-oriented databases"],
+  adb: ["Memory hierarchy", "Hard disk architecture", "Buffer manager", "RAID levels", "Bitmap index"],
+  str: ["Distributed databases", "Two-phase commit", "SQL vs NoSQL", "Document databases", "Object-oriented databases"],
   pyq: ["DBMS and SQL: 13 revision questions", "DBMS: 30 revision questions"],
 };
 
