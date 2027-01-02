@@ -4,7 +4,9 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronLeft, LogIn, Save } from "lucide-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { formatTime, letters, percent, quizStats, recordOf, remainingTime, savedQuizSession, sectionGaps, sectionOf, shuffle, topicStatus, type QuizQuestion } from "@/lib/practice-quiz";
+import type { TopicLesson } from "@/lib/practice-lessons";
 import type { PracticeSubject } from "@/lib/practice-subjects";
+import TopicVideos from "./TopicVideos";
 import { useQuiz } from "./useQuiz";
 import styles from "./quiz.module.css";
 
@@ -94,7 +96,7 @@ function Setup({ topic, quiz, close }: { topic: string; quiz: QuizController; cl
   </form>;
 }
 
-function Home({ quiz, open, setOpen }: { quiz: QuizController; open: string | null; setOpen: (value: string | null) => void }) {
+function Home({ quiz, lessons, open, setOpen }: { quiz: QuizController; lessons: TopicLesson[]; open: string | null; setOpen: (value: string | null) => void }) {
   const [confirmReset, setConfirmReset] = useState(false);
   const bank = quiz.loaded!.questions;
   const topics = quiz.subject.topics;
@@ -116,7 +118,7 @@ function Home({ quiz, open, setOpen }: { quiz: QuizController; open: string | nu
   return <>
     <header className="top"><div className="brand"><span className="eyebrow">{quiz.subject.eyebrow}</span><h1>{quiz.subject.title}</h1><p className="muted">{bank.length} questions. {quiz.subject.description}</p></div><SaveControls quiz={quiz} /></header>
     {quiz.subject.notesHref && <nav className="actions" aria-label="Study views"><Link className="btn" href={quiz.subject.notesHref} prefetch={false} target={quiz.subject.notesHref.endsWith(".pdf") ? "_blank" : undefined}>{quiz.subject.notesLabel || "Read Hindi notes"}</Link><span className="chip">Practice questions</span></nav>}
-    {quiz.subject.videosHref && <nav className="actions" aria-label="Video lessons"><Link className="btn" href={quiz.subject.videosHref}>Watch videos</Link></nav>}
+    {quiz.subject.videosHref && <nav className="actions" aria-label="Video lessons"><Link className="btn" href={quiz.subject.videosHref}>{lessons.length ? "All videos in one list" : "Watch videos"}</Link></nav>}
     {quiz.subject.formatNote && <aside className="tip">{quiz.subject.formatNote} <Link href={`${quiz.subject.notesHref}/sources`}>Source notes and corrections</Link></aside>}
     <section className="summary" aria-label="Your progress"><Stat value={all.done}>of {all.total} questions tried</Stat><Stat value={percent(all.acc)}>accuracy overall</Stat><Stat value={`${ready}/${topics.length}`}>topics ready (every sub-topic covered)</Stat><Stat value={all.wrong}>questions to redo</Stat></section>
     <section className="actions"><Button className="btn primary" action="setup" data-key="test" onClick={() => toggle("test")}>Timed test</Button>
@@ -129,6 +131,7 @@ function Home({ quiz, open, setOpen }: { quiz: QuizController; open: string | nu
         const stats = topicStats(t.key), gaps = gapsOf(t.key), status = topicStatus(stats, gaps.length);
         const questions = bank.filter((q) => q.k === t.key);
         const saved = savedQuizSession(quiz.state, t.key);
+        const lesson = lessons.find((entry) => entry.id === t.key);
         const unfinished = saved && !saved.done;
         const count = new Set(questions.map(sectionOf)).size;
         return <article className={`topic${t.key === "pyq" ? " pyq" : ""}`} id={`t-${t.key}`} key={t.key}>
@@ -138,9 +141,10 @@ function Home({ quiz, open, setOpen }: { quiz: QuizController; open: string | nu
             <p className="t-line num"><span>{stats.done} of {stats.total} tried</span><span>{stats.attempts ? `${percent(stats.acc)} correct overall` : ""}</span></p>
             {stats.done > 0 && count > 1 && gaps.length > 0 && <details className="t-meta"><summary>Sub-topics left before Ready ({gaps.length})</summary><p>{gaps.join(" \u00b7 ")}</p></details>}
           </div>
-          <div className="t-side"><span className={`chip ${status.cls}`}>{status.text}</span><div className="t-actions">{unfinished ? <><Button className="btn primary" action="resume-topic" data-key={t.key} onClick={() => quiz.resumeTopic(t.key)}>Continue · {saved.i + 1} / {saved.list.length}</Button><Button action="setup" data-key={t.key} onClick={() => toggle(t.key)}>New practice</Button></> : <Button className="btn primary" action="setup" data-key={t.key} onClick={() => toggle(t.key)}>Practise</Button>}
+          <div className="t-side"><span className={`chip ${status.cls}`}>{status.text}</span><div className="t-actions">{lesson?.hasNotes && <Link className="btn" href={`/practice/${quiz.subject.slug}/notes/${t.key}`} prefetch={false} aria-label={`Read notes: ${t.label}`}>Read notes</Link>}{unfinished ? <><Button className="btn primary" action="resume-topic" data-key={t.key} onClick={() => quiz.resumeTopic(t.key)}>Continue · {saved.i + 1} / {saved.list.length}</Button><Button action="setup" data-key={t.key} onClick={() => toggle(t.key)}>New practice</Button></> : <Button className="btn primary" action="setup" data-key={t.key} onClick={() => toggle(t.key)}>Practise</Button>}
             {stats.wrong > 0 && <Button action="wrong" onClick={() => quiz.start(wrongQuestions(questions), `${t.label} \u00b7 wrong ones`, t.key)}>Wrong ({stats.wrong})</Button>}
           </div></div>
+          {lesson && <TopicVideos subject={quiz.subject.slug} videos={lesson.videos} />}
           {open === t.key && <Setup key={t.key} topic={t.key} quiz={quiz} close={() => setOpen(null)} />}
         </article>;
       })}
@@ -239,7 +243,7 @@ function QuizLoading() {
   </div>;
 }
 
-export default function Quiz({ subject, initialTopic = null }: { subject: PracticeSubject; initialTopic?: string | null }) {
+export default function Quiz({ subject, lessons = [], initialTopic = null }: { subject: PracticeSubject; lessons?: TopicLesson[]; initialTopic?: string | null }) {
   const quiz = useQuiz(subject, initialTopic);
   const returnPath = `/practice/${subject.slug}${initialTopic ? `?topic=${encodeURIComponent(initialTopic)}` : ""}`;
   const [open, setOpen] = useState<string | null>(initialTopic);
@@ -272,7 +276,7 @@ export default function Quiz({ subject, initialTopic = null }: { subject: Practi
   }, [open, quiz.loaded]);
   return <div className={styles.quiz}>
     <main className={`wrap${quiz.state.view === "q" ? " question-view" : ""}`} aria-live="polite">
-      {quiz.error ? <><p role="alert">{quiz.error}</p><Button onClick={() => location.reload()}>Try again</Button></> : !quiz.loaded ? <QuizLoading /> : !quiz.loaded.account ? <><p role="alert">Sign in to continue practising and save your progress.</p><Link className="btn primary" href={`/admin/login?next=${encodeURIComponent(returnPath)}`}>Sign in to practise</Link></> : quiz.state.view === "home" ? <Home quiz={quiz} open={open} setOpen={setOpen} /> : quiz.state.view === "q" ? <Question quiz={quiz} /> : <Results quiz={quiz} setup={setOpen} />}
+      {quiz.error ? <><p role="alert">{quiz.error}</p><Button onClick={() => location.reload()}>Try again</Button></> : !quiz.loaded ? <QuizLoading /> : !quiz.loaded.account ? <><p role="alert">Sign in to continue practising and save your progress.</p><Link className="btn primary" href={`/admin/login?next=${encodeURIComponent(returnPath)}`}>Sign in to practise</Link></> : quiz.state.view === "home" ? <Home quiz={quiz} lessons={lessons} open={open} setOpen={setOpen} /> : quiz.state.view === "q" ? <Question quiz={quiz} /> : <Results quiz={quiz} setup={setOpen} />}
     </main>
   </div>;
 }

@@ -5,6 +5,8 @@ export type PracticeSubject = {
   slug: string; title: string; eyebrow: string; description: string;
   topics: PracticeTopic[]; notesHref?: string; formatNote?: string;
   notesLabel?: string; videosHref?: string; optionsNote?: string; sourceNote?: string;
+  // Videos, notes and questions are listed together under each topic.
+  combined?: boolean;
   questionCount?: number;
 };
 export type PracticeTopicRow = { subject: string; topic: string; count: number | string; position: number; subtopic?: string | null };

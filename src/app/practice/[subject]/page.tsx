@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Quiz from "@/components/practice/Quiz";
+import { getTopicLessons } from "@/lib/practice-lessons";
 import { getPracticeSubject } from "@/lib/practice-subjects";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PracticeQuizPage({ params, searchParams }: Props) {
   const subject = await getPracticeSubject((await params).subject);
   if (!subject) notFound();
+  const lessons = await getTopicLessons(subject.slug);
   const { topic, chapter } = await searchParams;
   const selected = topic ?? chapter;
-  return <Quiz key={subject.slug} subject={subject} initialTopic={subject.topics.some((entry) => entry.key === selected) ? selected : null} />;
+  return <Quiz key={subject.slug} subject={subject} lessons={lessons} initialTopic={subject.topics.some((entry) => entry.key === selected) ? selected : null} />;
 }

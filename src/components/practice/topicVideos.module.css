@@ -1,0 +1,11 @@
+.videos { grid-column: 1 / -1; min-width: 0; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 8px; font-size: 15px; }
+.videos summary { min-height: 44px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+.videos summary span, .videos small { font-size: 13px; font-weight: 400; opacity: .72; }
+.videos summary span { margin-left: 6px; }
+.videos ol { list-style: none; margin: 0; padding: 0; }
+.videos li { display: flex; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.videos label { display: grid; place-items: center; width: 48px; flex-shrink: 0; cursor: pointer; }
+.videos input { width: 20px; height: 20px; }
+.videos a { flex: 1; min-width: 0; padding: 10px 14px 10px 0; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.videos a:hover { text-decoration: underline; }
+.videos small { display: block; }

@@ -6,27 +6,33 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 export type Video = { id: string; title: string; channel: string; seconds: number; english?: boolean };
 export type VideoSection = { key: string; title: string; videos: Video[] };
 
-const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-const totalTime = (videos: Video[]) => {
+export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+export const totalTime = (videos: Video[]) => {
   const minutes = Math.round(videos.reduce((total, video) => total + video.seconds, 0) / 60);
   return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 };
-const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+export const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+const storageKey = (subject: string) => `${subject}-videos-v1`;
+
+export function readWatched(subject: string): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(storageKey(subject)) || "[]");
+    if (Array.isArray(saved)) return saved.filter((id) => typeof id === "string");
+  } catch { /* Start with nothing ticked when storage is unavailable. */ }
+  return [];
+}
+export function writeWatched(subject: string, ids: string[]) {
+  try { localStorage.setItem(storageKey(subject), JSON.stringify(ids)); } catch { /* The tick still shows on this visit. */ }
+}
 
 export default function VideoList({ subject, sections }: { subject: string; sections: VideoSection[] }) {
-  const storageKey = `${subject}-videos-v1`;
   const [watched, setWatched] = useState<string[]>([]);
-  useEffect(() => {
-    try {
-      const saved: unknown = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      if (Array.isArray(saved)) setWatched(saved.filter((id) => typeof id === "string"));
-    } catch { /* Start with nothing ticked when storage is unavailable. */ }
-  }, [storageKey]);
+  useEffect(() => { setWatched(readWatched(subject)); }, [subject]);
 
   function toggle(id: string) {
     const next = watched.includes(id) ? watched.filter((entry) => entry !== id) : [...watched, id];
     setWatched(next);
-    try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* The tick still shows on this visit. */ }
+    writeWatched(subject, next);
   }
 
   const videos = sections.flatMap((section) => section.videos);

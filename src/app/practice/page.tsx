@@ -79,7 +79,7 @@ export default async function PracticePage() {
               >
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400">
                   <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
-                  {subject.notesHref ? "Notes & practice" : subject.videosHref ? "Videos & practice" : "Question bank"}
+                  {subject.combined ? "Videos, notes & practice" : subject.notesHref ? "Notes & practice" : subject.videosHref ? "Videos & practice" : "Question bank"}
                 </p>
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight text-gray-950 dark:text-white">
                   {group.key !== "gs" && <span aria-hidden="true" className="mr-2 text-gray-400 dark:text-gray-500">{index + 1}.</span>}{subject.title}
@@ -90,12 +90,12 @@ export default async function PracticePage() {
                 <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{subject.questionCount} questions · {subject.topics.length} topics</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                 {subject.notesHref && <Link href={subject.notesHref} prefetch={false} target={subject.notesHref.endsWith(".pdf") ? "_blank" : undefined} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 px-5 text-sm font-semibold dark:border-gray-700">Read notes <ArrowRight className="h-4 w-4" /></Link>}
-                {subject.videosHref && <Link href={subject.videosHref} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 px-5 text-sm font-semibold dark:border-gray-700">Watch videos <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+                {subject.videosHref && !subject.combined && <Link href={subject.videosHref} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 px-5 text-sm font-semibold dark:border-gray-700">Watch videos <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
                 <Link
                   href={`/practice/${subject.slug}`}
                   className="inline-flex min-h-11 items-center gap-2 rounded-md bg-gray-950 px-5 text-sm font-semibold text-white dark:bg-white dark:text-gray-950"
                 >
-                  Practise
+                  {subject.combined ? "Open topics" : "Practise"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 </div>

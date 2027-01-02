@@ -1,0 +1,8 @@
+.topic :global(.note-body) { line-height: 1.7; }
+.topic :global(.note-body ol) { padding-left: 26px; list-style: decimal; }
+.topic :global(.note-body ul), .topic :global(.note-body ol) { margin: 0 0 19px; }
+.topic :global(.note-body :not(pre) > code) { font: .9em var(--font-mono), monospace; background: #e8efef; padding: 2px 5px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.topic :global(.note-body aside > p:last-child) { margin-bottom: 0; }
+.topic :global(.table-scroll table) { min-width: 0; line-height: 1.6; }
+.topic :global(.table-scroll th), .topic :global(.table-scroll td) { padding: 10px 12px; overflow-wrap: break-word; }
+.topic :global(.topic-actions) { display: grid; gap: 14px; margin: 0 0 24px; }
