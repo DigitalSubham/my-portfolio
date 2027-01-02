@@ -1,6 +1,6 @@
 # Importing practice banks
 
-DBMS, Computer Fundamentals, Digital Logic and DSA keep each topic's videos and notes together in `practice_notes`, one row per topic, as JSON: `{ videos, notes }`. Edit the notes in `src/content/<subject>/notes` or the list in `videos.json`, then run `npm run db:lessons -- <subject>`. Any subject with rows in this shape shows videos and notes under its topics.
+DBMS, Computer Fundamentals, Digital Logic, DSA and C++ keep each topic's videos and notes together in `practice_notes`, one row per topic, as JSON: `{ videos, notes }`. Edit the notes in `src/content/<subject>/notes` or the list in `videos.json`, then run `npm run db:lessons -- <subject>`. Any subject with rows in this shape shows videos and notes under its topics.
 
 Once the dynamic practice routes are deployed, importing a bank is the only step needed to publish a new practice subject:
 

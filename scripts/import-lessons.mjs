@@ -38,6 +38,10 @@ const sectionTopics = {
     analysis: "analysis", recurrences: "analysis", arrays: "arrays", "linked-lists": "lists", stacks: "stacks", queues: "queues", trees: "trees",
     searching: "sorting", sorting: "sorting", hashing: "hashing", graphs: "graphs", greedy: "paradigms", paradigms: "paradigms",
   },
+  "cpp-oop": Object.fromEntries(Object.entries({
+    basics: "C++ Basics & Data Types", operators: "C++ operators & output", functions: "Functions in C++", classes: "Classes, Objects & Structures",
+    constructors: "Constructors & destructors", inheritance: "Inheritance", polymorphism: "Polymorphism & virtual functions", advanced: "Templates, STL & Modern C++",
+  }).map(([section, name]) => [section, practiceTopicKey(name)])),
 };
 const videoTopics = {
   dbms: {
@@ -56,6 +60,17 @@ const videoTopics = {
       "Bellman-Ford algorithm", "Bellman-Ford time complexity", "All-pairs shortest path", "Floyd-Warshall algorithm", "Floyd-Warshall complexity"],
     paradigms: ["Divide and conquer", "Min-max with divide and conquer", "Strassen's matrix multiplication"],
     pyq: ["C and data structures: 13 revision questions", "Algorithms: 13 revision questions", "DSA: BPSC TRE previous year questions", "Complexities of all data structures"],
+  },
+  "cpp-oop": {
+    [practiceTopicKey("C++ Basics & Data Types")]: ["Type casting", "Reference variables", "Strings"],
+    [practiceTopicKey("C++ operators & output")]: ["Scope resolution operator", "Pointer to member"],
+    [practiceTopicKey("Arrays, Pointers & Dynamic Memory")]: ["Pointers", "Arrays", "Range-based for loop", "Two-dimensional arrays", "Passing arrays to functions", "Pointer arithmetic", "Constant pointer and pointer to constant",
+      "Static and dynamic memory allocation", "new and delete", "malloc, for comparison with new", "Memory leaks", "Dangling pointer", "this pointer", "Smart pointers"],
+    [practiceTopicKey("Functions in C++")]: ["Function overloading"],
+    [practiceTopicKey("Operator overloading")]: ["Operator overloading", "Overloading ++ and --", "Overloading << and >>", "Type conversion between basic types and classes"],
+    [practiceTopicKey("Static, const & friend")]: ["Static members and functions", "const objects and member functions", "mutable keyword", "Friend functions and classes"],
+    [practiceTopicKey("Exceptions & File Handling")]: ["Exception handling", "Rethrowing an exception", "Stack unwinding", "File handling", "File opening modes", "Binary files", "seekg and seekp", "tellg and tellp"],
+    pyq: ["C, C++ and OOP: BPSC TRE previous year questions", "Object-oriented programming: BPSC TRE MCQs"],
   },
 };
 export const lessonSubjects = Object.keys(sectionTopics);

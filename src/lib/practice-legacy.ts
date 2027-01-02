@@ -55,7 +55,7 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   {
     slug: "cpp-oop", title: "C++ / OOP", eyebrow: "BPSC TRE · Computer Science · C++ and OOP",
     description: "C++ basics, classes, inheritance, polymorphism, templates and files, with video lessons in study order.",
-    topics: [], videosHref: "/practice/cpp-oop/videos",
+    topics: [], combined: true,
   },
   {
     slug: "computer-networks", title: "Computer Networks", eyebrow: "BPSC TRE · Computer Science · Computer Networks",

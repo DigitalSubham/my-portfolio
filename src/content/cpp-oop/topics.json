@@ -1,0 +1,15 @@
+[
+  {"name": "C++ Basics & Data Types"},
+  {"name": "C++ operators & output"},
+  {"name": "Functions in C++"},
+  {"name": "Arrays, Pointers & Dynamic Memory"},
+  {"name": "Classes, Objects & Structures"},
+  {"name": "Constructors & destructors"},
+  {"name": "Operator overloading"},
+  {"name": "Inheritance"},
+  {"name": "Polymorphism & virtual functions"},
+  {"name": "Static, const & friend"},
+  {"name": "Templates, STL & Modern C++"},
+  {"name": "Exceptions & File Handling"},
+  {"key": "pyq", "name": "Past Papers (TRE 1-3)"}
+]

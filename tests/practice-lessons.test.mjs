@@ -46,3 +46,8 @@ test("digital-logic lessons use the same topic names as its question groups", ()
 test("dsa lessons use the same keys, names and order as its question groups", () => {
   assert.deepEqual(read("../src/content/dsa/topics.json"), dsaTopics.map(({ key, name }) => ({ key, name })));
 });
+
+test("cpp-oop lessons use the same topic names as its question groups", () => {
+  const subtopics = ["Header files & library functions", "C++ operators & output", "Functions in C++", "Dynamic memory", "Struct, union & enum vs class", "Constructors & destructors", "Operator overloading", "Inheritance", "Polymorphism & virtual functions", "Static, const & friend", "STL & type traits", "File handling"];
+  assert.deepEqual(read("../src/content/cpp-oop/topics.json").slice(0, -1).map((topic) => topic.name), subtopics.map((subtopic) => practiceTopicName("cpp-oop", "C++ / OOP", subtopic)));
+});
