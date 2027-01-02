@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronLeft, LogIn, Save } from "lucide-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { formatTime, letters, percent, quizStats, recordOf, remainingTime, savedQuizSession, sectionOf, shuffle, topicStatus, type QuizQuestion } from "@/lib/practice-quiz";
+import { formatTime, letters, percent, quizStats, recordOf, remainingTime, savedQuizSession, sectionGaps, sectionOf, shuffle, topicStatus, type QuizQuestion } from "@/lib/practice-quiz";
 import type { PracticeSubject } from "@/lib/practice-subjects";
 import { useQuiz } from "./useQuiz";
 import styles from "./quiz.module.css";
@@ -100,7 +100,8 @@ function Home({ quiz, open, setOpen }: { quiz: QuizController; open: string | nu
   const topics = quiz.subject.topics;
   const all = quizStats(quiz.state, bank);
   const topicStats = (key: string) => quizStats(quiz.state, bank.filter((q) => q.k === key), quiz.state.progress[key]?.h || "");
-  const ready = topics.filter((t) => topicStatus(topicStats(t.key)).cls === "ready").length;
+  const gapsOf = (key: string) => sectionGaps(quiz.state, bank.filter((q) => q.k === key));
+  const ready = topics.filter((t) => topicStatus(topicStats(t.key), gapsOf(t.key).length).cls === "ready").length;
   const weak: Record<string, { key: string; section: string; attempts: number; correct: number }> = {};
   for (const q of bank) {
     const r = recordOf(quiz.state, q);
@@ -117,7 +118,7 @@ function Home({ quiz, open, setOpen }: { quiz: QuizController; open: string | nu
     {quiz.subject.notesHref && <nav className="actions" aria-label="Study views"><Link className="btn" href={quiz.subject.notesHref} prefetch={false} target={quiz.subject.notesHref.endsWith(".pdf") ? "_blank" : undefined}>{quiz.subject.notesLabel || "Read Hindi notes"}</Link><span className="chip">Practice questions</span></nav>}
     {quiz.subject.videosHref && <nav className="actions" aria-label="Video lessons"><Link className="btn" href={quiz.subject.videosHref}>Watch videos</Link></nav>}
     {quiz.subject.formatNote && <aside className="tip">{quiz.subject.formatNote} <Link href={`${quiz.subject.notesHref}/sources`}>Source notes and corrections</Link></aside>}
-    <section className="summary" aria-label="Your progress"><Stat value={all.done}>of {all.total} questions tried</Stat><Stat value={percent(all.acc)}>accuracy overall</Stat><Stat value={`${ready}/${topics.length}`}>topics ready (85%+ on last 50)</Stat><Stat value={all.wrong}>questions to redo</Stat></section>
+    <section className="summary" aria-label="Your progress"><Stat value={all.done}>of {all.total} questions tried</Stat><Stat value={percent(all.acc)}>accuracy overall</Stat><Stat value={`${ready}/${topics.length}`}>topics ready (every sub-topic covered)</Stat><Stat value={all.wrong}>questions to redo</Stat></section>
     <section className="actions"><Button className="btn primary" action="setup" data-key="test" onClick={() => toggle("test")}>Timed test</Button>
       {quiz.state.session && !quiz.state.session.done && <Button className="btn primary" action="resume" onClick={quiz.resume}>Continue {quiz.state.session.title} · {quiz.state.session.i + 1} / {quiz.state.session.list.length}</Button>}
       <Button action="redo-all" disabled={!all.wrong} onClick={() => quiz.start(wrongQuestions(bank), "All my wrong answers", null)}>Redo all wrong ({all.wrong})</Button>
@@ -125,16 +126,17 @@ function Home({ quiz, open, setOpen }: { quiz: QuizController; open: string | nu
     {open === "test" && <section className="topic" style={{ display: "block" }}><Setup topic="test" quiz={quiz} close={() => setOpen(null)} /></section>}
     <section className="ledger"><div className="ledger-head"><h2>Topics</h2><span className="muted" style={{ fontSize: 13 }}>Green = right on last try · red = wrong on last try</span></div>
       {topics.map((t) => {
-        const stats = topicStats(t.key), status = topicStatus(stats);
+        const stats = topicStats(t.key), gaps = gapsOf(t.key), status = topicStatus(stats, gaps.length);
         const questions = bank.filter((q) => q.k === t.key);
         const saved = savedQuizSession(quiz.state, t.key);
         const unfinished = saved && !saved.done;
         const count = new Set(questions.map(sectionOf)).size;
         return <article className={`topic${t.key === "pyq" ? " pyq" : ""}`} id={`t-${t.key}`} key={t.key}>
-          <div className="t-main"><div className="t-head"><h3>{t.label}</h3><span className="t-meta num">{stats.total} questions{questions.length > stats.total && ` + ${questions.length - stats.total} review-only`}{t.key !== "pyq" && ` \u00b7 ${count} sub-topics`}</span></div>
+          <div className="t-main"><div className="t-head"><h3>{t.label}</h3><span className="t-meta num">{stats.total} questions{questions.length > stats.total && ` + ${questions.length - stats.total} review-only`}{t.key !== "pyq" && count > 1 && ` \u00b7 ${count} sub-topics`}</span></div>
             {t.note && <p className="t-meta">{t.note}</p>}
             <div className="bar" role="img" aria-label={`${stats.done} of ${stats.total} tried`}><i className="c" style={{ width: `${stats.total ? stats.lastRight / stats.total * 100 : 0}%` }} /><i className="w" style={{ width: `${stats.total ? stats.wrong / stats.total * 100 : 0}%` }} /></div>
             <p className="t-line num"><span>{stats.done} of {stats.total} tried</span><span>{stats.attempts ? `${percent(stats.acc)} correct overall` : ""}</span></p>
+            {stats.done > 0 && count > 1 && gaps.length > 0 && <details className="t-meta"><summary>Sub-topics left before Ready ({gaps.length})</summary><p>{gaps.join(" \u00b7 ")}</p></details>}
           </div>
           <div className="t-side"><span className={`chip ${status.cls}`}>{status.text}</span><div className="t-actions">{unfinished ? <><Button className="btn primary" action="resume-topic" data-key={t.key} onClick={() => quiz.resumeTopic(t.key)}>Continue · {saved.i + 1} / {saved.list.length}</Button><Button action="setup" data-key={t.key} onClick={() => toggle(t.key)}>New practice</Button></> : <Button className="btn primary" action="setup" data-key={t.key} onClick={() => toggle(t.key)}>Practise</Button>}
             {stats.wrong > 0 && <Button action="wrong" onClick={() => quiz.start(wrongQuestions(questions), `${t.label} \u00b7 wrong ones`, t.key)}>Wrong ({stats.wrong})</Button>}
@@ -146,7 +148,7 @@ function Home({ quiz, open, setOpen }: { quiz: QuizController; open: string | nu
     {weakSections.length > 0 && <section className="weak"><h2>Sub-topics to revisit</h2><p className="muted" style={{ fontSize: 14 }}>Below 70% correct, with at least 5 attempts. Revise the concept first, then drill.</p><ul>{weakSections.map((w) => <li key={`${w.key}|${w.section}`}><span className="w-name">{w.section}<small>{topicLabel(quiz, w.key)} · {percent(w.correct / w.attempts)} of {w.attempts} attempts correct</small></span><Button onClick={() => quiz.start(shuffle(bank.filter((q) => q.k === w.key && sectionOf(q) === w.section)).slice(0, 25), `${topicLabel(quiz, w.key)} \u00b7 ${w.section}`, w.key)}>Drill this</Button></li>)}</ul></section>}
     <section className="notes">
       <div><h3>How the options work</h3><p>{quiz.subject.optionsNote || "Every practice question has five options: A-C are content, D is More than one of the above and E is None of the above. Read all three substantive choices before answering."}</p></div>
-      <div><h3>When is a topic ready?</h3><p>A topic turns green once your last 50 answers in it are at least 85% correct. Redo your wrong ones about a week later; a question leaves the redo list when you get it right.</p></div>
+      <div><h3>When is a topic ready?</h3><p>A topic turns green once your last 50 answers in it are at least 85% correct and every sub-topic is covered: at least 10 questions tried (or all, if it has fewer), with 80% of them right on your last try. Past papers need only the 85%. Redo your wrong ones about a week later; a question leaves the redo list when you get it right.</p></div>
       <div><h3>Where the answers come from</h3><p>{quiz.subject.sourceNote || (quiz.subject.slug === "dsa" ? "Every answer was checked twice, the second time by an independent blind solve, and every trace, calculation and code answer was run as code. Each option has its own explanation. Past-paper answers are worked out here, not BPSC's official key; TRE 3 Q94 is ambiguous as printed." : "The supplied history study pack includes chapter explanations and source corrections. Uncertain source items are not scored. These are practice questions, not an official answer key.")}</p></div>
       <div><h3>Keyboard</h3><p><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to answer, <kbd>Enter</kbd> for the next question, <kbd>S</kbd> to skip in a timed test.</p></div>
     </section>

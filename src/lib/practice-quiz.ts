@@ -53,10 +53,25 @@ export function quizStats(state: QuizState, questions: QuizQuestion[], history =
   return { total: questions.length, done, attempts, correct, wrong, lastRight, acc: attempts ? correct / attempts : null, history };
 }
 
-export function topicStatus(stats: ReturnType<typeof quizStats>) {
+// Sub-topics still blocking "Ready": too few tried, or under 80% right on the last try.
+// Past papers are exempt because nearly every question there has its own sub-topic.
+export function sectionGaps(state: QuizState, questions: QuizQuestion[]): string[] {
+  const sections = new Map<string, QuizQuestion[]>();
+  for (const q of questions) {
+    if (q.unscored || q.k === "pyq" || q.topic?.startsWith("Past Papers")) continue;
+    const section = sectionOf(q);
+    sections.set(section, [...(sections.get(section) || []), q]);
+  }
+  return [...sections].filter(([, list]) => {
+    const stats = quizStats(state, list);
+    return stats.done < Math.min(10, stats.total) || stats.lastRight / stats.done < 0.8;
+  }).map(([section]) => section);
+}
+
+export function topicStatus(stats: ReturnType<typeof quizStats>, gaps = 0) {
   const recent = stats.history.length ? [...stats.history].filter((v) => v === "1").length / stats.history.length : null;
   if (!stats.done) return { cls: "", text: "Not started" };
-  if (stats.history.length >= Math.min(50, stats.total) && recent !== null && recent >= 0.85) return { cls: "ready", text: `Ready \u00b7 last ${stats.history.length}: ${percent(recent)}` };
+  if (stats.history.length >= Math.min(50, stats.total) && recent !== null && recent >= 0.85) return gaps ? { cls: "work", text: `Almost \u00b7 ${gaps} sub-topic${gaps === 1 ? "" : "s"} left` } : { cls: "ready", text: `Ready \u00b7 last ${stats.history.length}: ${percent(recent)}` };
   if (stats.history.length >= 20 && recent !== null && recent < 0.7) return { cls: "low", text: `Needs work \u00b7 last ${stats.history.length}: ${percent(recent)}` };
   return { cls: "work", text: `In progress \u00b7 last ${stats.history.length}: ${percent(recent)}` };
 }

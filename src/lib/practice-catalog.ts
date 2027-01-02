@@ -7,7 +7,7 @@ export type PracticeSubject = {
   notesLabel?: string; videosHref?: string; optionsNote?: string; sourceNote?: string;
   questionCount?: number;
 };
-export type PracticeTopicRow = { subject: string; topic: string; count: number | string; position: number };
+export type PracticeTopicRow = { subject: string; topic: string; count: number | string; position: number; subtopic?: string | null };
 
 export function isPracticeSubjectSlug(value: string): boolean {
   return value.length <= 80 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.exec(value)?.[0] === value;
@@ -18,6 +18,52 @@ export function practiceTopicKey(name: string): string {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "topic";
   // The suffix keeps keys stable when different names have the same slug.
   return `${slug}-${createHash("sha256").update(name).digest("hex").slice(0, 12)}`;
+}
+
+// These banks were imported with one topic for the whole subject. Their sub-topics become the
+// topics here; small ones are grouped. A sub-topic missing from a group is a topic by itself.
+const topicGroups: Record<string, Record<string, string[]>> = {
+  "computer-networks": {}, "computer-organisation": {}, java: {}, "operating-system": {}, "software-engineering": {},
+  "c-language": {
+    "C Basics, Data Types & Input/Output": ["History, features & program structure", "Tokens, keywords, identifiers & constants", "Data types, sizes, ranges & format specifiers", "Basic input/output"],
+    "Operators & Type Conversion": ["Operators", "Precedence & associativity", "Type conversion & casting"],
+    "Decisions & Loops": ["Decision making", "Loops & jump statements"],
+    "Functions, Recursion & Storage Classes": ["Functions & recursion", "Storage classes, scope & lifetime"],
+    "Preprocessor & Library Functions": ["Preprocessor & macros", "Header files & library functions"],
+    "Arrays & Strings": ["Arrays", "Multidimensional arrays", "Strings"],
+    "Pointers": ["Pointer basics", "Advanced pointers"],
+    "Dynamic Memory & Memory Layout": ["Dynamic memory allocation", "Memory layout"],
+    "Structures, Unions & Enumerations": ["Structures", "Unions", "Enumerations & typedef", "Bit fields"],
+    "Files & Command-Line Arguments": ["File handling", "Command-line arguments"],
+    "Errors, Standards & Mixed Practice": ["Errors & program behaviour", "C vs C++ & C standards", "Mixed tricky practice"],
+  },
+  "computer-fundamentals": {
+    "History, Generations & Types of Computers": ["History & pioneers", "Generations of computers", "Language & OS creators", "Types of computers & supercomputers", "Analog vs digital signals"],
+    "CPU, Buses & Instruction Cycle": ["CPU, ALU, CU and registers", "Buses, instruction cycle & architecture"],
+    "Memory & Storage": ["Memory hierarchy, cache & RAM", "ROM types", "Secondary storage & capacities", "Memory units & conversions"],
+    "Input, Output & Ports": ["Input devices & special readers", "Output devices: printers & monitors", "Ports, keyboard & I/O both ways"],
+    "Software & Operating Systems": ["Software types", "Software licences", "Operating system basics"],
+    "Programming Languages & Algorithms": ["Translators & program flow", "Language generations & levels", "Algorithms & flowcharts"],
+    "Internet, Security & File Formats": ["Internet & web basics", "Security & malware", "File formats & abbreviations"],
+  },
+  "cpp-oop": {
+    "C++ Basics & Data Types": ["C++ basics & C vs C++", "Data types, references & strings", "Header files & library functions"],
+    "Arrays, Pointers & Dynamic Memory": ["Arrays, strings, pointers & this", "Dynamic memory", "Structures, pointers & 2-D arrays in C++"],
+    "Classes, Objects & Structures": ["OOP concepts, classes & objects", "Struct, union & enum vs class"],
+    "Templates, STL & Modern C++": ["Templates", "STL & type traits", "Modern C++ (C++11 and later)", "Data structures in C++"],
+    "Exceptions & File Handling": ["Exception handling", "File handling"],
+  },
+  "digital-logic": {
+    "Counters, Registers & Sequential Design": ["Counters & registers", "Sequential circuit design", "Hazards & timing"],
+    "Memory, Logic Families & Converters": ["Memory & programmable logic", "Logic families", "ADC & DAC", "Multivibrators & 555 timer"],
+  },
+};
+
+export function practiceTopicName(subject: string, topic: string, subtopic?: string | null): string {
+  if (!subtopic || topic.startsWith("Past Papers")) return topic;
+  if (subject === "general-science") return `${topic}: ${subtopic}`;
+  if (!Object.hasOwn(topicGroups, subject)) return topic;
+  return Object.entries(topicGroups[subject]).find(([, subtopics]) => subtopics.includes(subtopic))?.[0] ?? subtopic;
 }
 
 export function buildPracticeCatalog(rows: PracticeTopicRow[], legacy: readonly PracticeSubject[] = []): PracticeSubject[] {
@@ -37,8 +83,10 @@ export function buildPracticeCatalog(rows: PracticeTopicRow[], legacy: readonly 
       };
       subjects.set(row.subject, subject);
     }
-    const existing = previous?.topics.find((topic) => topic.name === row.topic);
-    subject.topics.push({ key: practiceTopicKey(row.topic), name: row.topic, label: row.topic, ...existing, count });
+    const name = practiceTopicName(row.subject, row.topic, row.subtopic);
+    const added = subject.topics.find((topic) => topic.name === name);
+    if (added) added.count! += count;
+    else subject.topics.push({ key: practiceTopicKey(name), name, label: name, ...previous?.topics.find((topic) => topic.name === name), count });
     subject.questionCount! += count;
   }
   return [...subjects.values()].map((subject) => ({

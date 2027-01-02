@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { buildPracticeCatalog } from "../src/lib/practice-catalog.ts";
+import { buildPracticeCatalog, practiceTopicName } from "../src/lib/practice-catalog.ts";
 import { validatePracticeSnapshot } from "../src/lib/practice-state.ts";
 import { validateQuestionBank } from "../scripts/import-practice.mjs";
 
@@ -31,4 +31,30 @@ test("discovered topic keys support position-preserving account saves and subjec
   const invalid = structuredClone(snapshot);
   invalid.session.list[0] = "HIST01-001";
   assert.throws(() => validatePracticeSnapshot(invalid, bank, subject.topics), /Invalid practice save/);
+});
+
+test("one large topic is split by sub-topic and older saves move without losing answers", () => {
+  const split = bank.map((q) => ({ ...q, topic: practiceTopicName("computer-fundamentals", q.topic, q.subtopic) }));
+  const [current] = buildPracticeCatalog(bank.map((q, position) => ({ subject: "computer-fundamentals", topic: q.topic, subtopic: q.subtopic, position, count: 1 })));
+  assert.equal(current.topics.length, 8);
+  assert.equal(current.topics.reduce((total, topic) => total + topic.count, 0), 282);
+  const oldKey = subject.topics.find((topic) => topic.key !== "pyq").key;
+  const tried = bank.filter((q) => q.topic === "Computer Fundamentals");
+  const session = (key, list, done = false) => ({ kind: "practice", title: "Saved", list: list.map((q) => q.id), i: 3, picks: { [list[0].id]: 1 }, key, done });
+  const old = {
+    version: 1, view: "q", session: session(oldKey, tried),
+    progress: { [oldKey]: { r: Object.fromEntries(tried.map((q, i) => [q.id, [2, 1, i % 2]])), h: "01" } },
+    sessions: { [oldKey]: session(oldKey, tried), $review: session(null, tried.slice(0, 5), true) },
+  };
+  const moved = validatePracticeSnapshot(old, split, current.topics);
+  assert.deepEqual(Object.assign({}, ...Object.values(moved.progress).map((entry) => entry.r)), old.progress[oldKey].r);
+  assert.equal(Object.keys(moved.progress).length, 7);
+  assert.deepEqual(moved.session, { ...old.session, key: null });
+  assert.deepEqual(moved.sessions, { $review: moved.session });
+  assert.deepEqual(validatePracticeSnapshot(moved, split, current.topics), moved);
+  const single = session(oldKey, tried.slice(0, 5));
+  const kept = validatePracticeSnapshot({ ...old, session: single, sessions: { [oldKey]: single } }, split, current.topics);
+  assert.equal(kept.session.key, current.topics[0].key);
+  old.progress[oldKey].r["HIST01-001"] = [1, 1, 1];
+  assert.throws(() => validatePracticeSnapshot(old, split, current.topics), /Invalid practice save/);
 });

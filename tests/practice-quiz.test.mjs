@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { emptyQuiz, quizSnapshot, quizStats, recordAnswer, remainingTime, restoreQuiz, savedQuizSession, switchQuizSession, topics, topicStatus } from "../src/lib/practice-quiz.ts";
+import { emptyQuiz, quizSnapshot, quizStats, recordAnswer, remainingTime, restoreQuiz, savedQuizSession, sectionGaps, switchQuizSession, topics, topicStatus } from "../src/lib/practice-quiz.ts";
 import { validatePracticeSnapshot } from "../src/lib/practice-state.ts";
 
 const bank = JSON.parse(readFileSync(new URL("../db/seeds/dsa-questions.json", import.meta.url), "utf8"));
@@ -49,6 +49,22 @@ test("readiness continues to use the last 50 attempts at the 85 percent threshol
   const stats = quizStats(state, questions.filter((q) => q.k === "pyq"), state.progress.pyq.h);
   assert.equal(topicStatus(stats).cls, "ready");
   assert.equal(topicStatus(quizStats(emptyQuiz(), questions)).text, "Not started");
+});
+
+test("a topic is ready only when every sub-topic is covered", () => {
+  const bank = ["A", "B"].flatMap((subtopic) => Array.from({ length: 60 }, (_, i) => ({ id: `${subtopic}${i}`, k: "os", subtopic })));
+  const status = (state) => topicStatus(quizStats(state, bank, state.progress.os.h), sectionGaps(state, bank).length);
+  let state = emptyQuiz();
+  for (const q of bank.slice(0, 50)) state = recordAnswer(state, q, true);
+  assert.equal(status(state).cls, "work");
+  assert.deepEqual(sectionGaps(state, bank), ["B"]);
+  for (const q of bank.slice(60, 69)) state = recordAnswer(state, q, true);
+  assert.deepEqual(sectionGaps(state, bank), ["B"]);
+  state = recordAnswer(state, bank[69], true);
+  assert.equal(status(state).cls, "ready");
+  for (const q of bank.slice(60, 63)) state = recordAnswer(state, q, false);
+  assert.deepEqual(sectionGaps(state, bank), ["B"]);
+  assert.deepEqual(sectionGaps(emptyQuiz(), [{ ...bank[0], k: "pyq" }, { ...bank[1], unscored: true }, { ...bank[2], topic: "Past Papers (TRE)" }]), []);
 });
 
 const topicSession = (key, size = 50) => ({

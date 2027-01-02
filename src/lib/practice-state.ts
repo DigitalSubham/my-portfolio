@@ -50,13 +50,53 @@ function object(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
+// Saves made before a large topic was split use its old key. Move each answer to its question's
+// current topic. Anything that cannot be matched is left as it is, so validation still rejects it.
+function regroupSnapshot(value: Record<string, unknown>, byId: Map<string, PracticeQuestion>, keyByName: Map<string, string>): Record<string, unknown> {
+  const keys = new Set(keyByName.values());
+  const stale = (key: unknown) => typeof key === "string" && !keys.has(key) && !key.startsWith("$");
+  const keyOf = (id: unknown) => keyByName.get(byId.get(String(id))?.topic ?? "");
+  const progress = { ...value.progress as Record<string, unknown> };
+  for (const [key, entry] of Object.entries(progress)) {
+    if (!stale(key) || !object(entry) || !object(entry.r) || typeof entry.h !== "string" || !/^[01]{0,50}$/.test(entry.h)) continue;
+    const records = Object.entries(entry.r);
+    if (!records.every(([id, record]) => keyOf(id) && Array.isArray(record))) continue;
+    delete progress[key];
+    for (const [id, record] of records) {
+      const target = keyOf(id)!, current = progress[target];
+      const before = object(current) && object(current.r) ? { r: current.r, h: String(current.h) } : { r: {}, h: "" };
+      if (Object.hasOwn(before.r, id)) continue;
+      // The old history did not say which question each result was for, so rebuild it from last tries.
+      progress[target] = { r: { ...before.r, [id]: record }, h: (before.h + ((record as unknown[])[2] ? "1" : "0")).slice(-50) };
+    }
+  }
+  const move = (saved: unknown) => {
+    if (!object(saved) || saved.kind !== "practice" || !stale(saved.key) || !Array.isArray(saved.list) || !saved.list.every(keyOf)) return saved;
+    const targets = new Set(saved.list.map(keyOf));
+    return { ...saved, key: targets.size === 1 ? [...targets][0] : null };
+  };
+  const session = move(value.session);
+  if (!object(value.sessions)) return { ...value, progress, session };
+  const sessions: Record<string, unknown> = {};
+  const slot = (saved: unknown, key: string) => object(saved) && stale(key) ? String(saved.key ?? "$review") : key;
+  // Current keys first; a moved session only replaces one that is finished.
+  for (const [key, saved] of Object.entries(value.sessions).sort(([a], [b]) => Number(stale(a)) - Number(stale(b)))) {
+    const moved = move(saved), target = slot(moved, key), existing = sessions[target];
+    if (!object(existing) || existing.done && object(moved) && !moved.done) sessions[target] = moved;
+  }
+  if (session !== value.session && object(session)) sessions[String(session.key ?? "$review")] = session;
+  return { ...value, progress, session, sessions };
+}
+
 export function validatePracticeSnapshot(value: unknown, questions: PracticeQuestion[], allowedTopics?: readonly { key: string; name: string }[]): PracticeSnapshot {
   const fail = (): never => { throw new Error("Invalid practice save. Reload the quiz and try again."); };
   if (!object(value) || value.version !== 1 || !object(value.progress) || !["home", "q", "done"].includes(String(value.view))) return fail();
   const byId = new Map(questions.map((question) => [question.id, question]));
-  const progress: PracticeSnapshot["progress"] = {};
   const topicKeys = new Set(allowedTopics ? allowedTopics.map((topic) => topic.key) : ["pyq", "arrays", "lists", "stacks", "queues", "trees", "sorting", "graphs", "hashing", "analysis", "paradigms"]);
   const keyByName = allowedTopics ? new Map(allowedTopics.map((topic) => [topic.name, topic.key])) : null;
+  if (keyByName) value = regroupSnapshot(value, byId, keyByName);
+  if (!object(value) || !object(value.progress)) return fail();
+  const progress: PracticeSnapshot["progress"] = {};
   for (const [key, entry] of Object.entries(value.progress)) {
     if (!topicKeys.has(key) || !object(entry) || !object(entry.r) || typeof entry.h !== "string" || !/^[01]{0,50}$/.test(entry.h)) return fail();
     const records: Record<string, [number, number, number]> = {};
