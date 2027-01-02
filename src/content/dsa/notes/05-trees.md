@@ -1,8 +1,12 @@
 # Trees
 
+**Our story.** Sunrise School has a principal. Under the principal there are teachers, and under each teacher there are class monitors. Imran draws this on the board, and it looks like a tree upside down: the root is at the top and the leaves are at the bottom.
+
 A **tree** is a non-linear structure that shows a **hierarchy**. It has one root and **no cycle**.
 
 ## Words to know
+
+![A is the root. B and C are siblings. D, E and F are leaves.](img/tree-words.svg)
 
 | Word | Meaning |
 |---|---|
@@ -22,7 +26,21 @@ A **tree** is a non-linear structure that shows a **hierarchy**. It has one root
 
 > **Exam trap:** Some questions start the root at level **1**. Then level i has at most 2ⁱ⁻¹ nodes. Always read the question.
 
+> Q: A tree has 25 nodes. How many edges?
+>
+> **24.**
+
+> Q: B has children D, E and F. What is the degree of B?
+>
+> **3.**
+
+> Q: What is the height of a tree that has only the root?
+>
+> **0**, when we count edges.
+
 ## Binary tree
+
+![Level 0 has 1 node, level 1 has 2 and level 2 has 4. In all there are 7 nodes.](img/tree-levels.svg)
 
 Each node has **at most 2** children. Here height is counted in edges.
 
@@ -41,6 +59,8 @@ Each node has **at most 2** children. Here height is counted in edges.
 
 ### Types of binary tree
 
+![Four small trees: full, complete, perfect and skewed.](img/tree-types.svg)
+
 | Type | Meaning |
 |---|---|
 | **Full / strict / proper** | Every node has **0 or 2** children |
@@ -54,7 +74,23 @@ Each node has **at most 2** children. Here height is counted in edges.
 
 **m-ary tree** (every internal node has m children): leaves = **(m − 1) × internal + 1**.
 
+> Q: What is the most number of nodes in a binary tree of height 3?
+>
+> 2⁴ − 1 = **15**.
+
+> Q: A tree has 8 leaves. How many nodes have two children?
+>
+> **7.**
+
+> Q: A strict binary tree has 10 leaves. How many nodes in all?
+>
+> 2 × 10 − 1 = **19**.
+
 ### Storing a tree in an array
+
+**Problem:** A tree has arrows, but an array has only places. How do we find the children without arrows? By a small sum.
+
+![The tree A B C D E F is kept in places 0 to 5. The children of place 1 are in places 3 and 4.](img/tree-array.svg)
 
 | | Index starts at 0 | Index starts at 1 |
 |---|---|---|
@@ -64,7 +100,17 @@ Each node has **at most 2** children. Here height is counted in edges.
 
 A **complete** tree wastes no space. A right-skewed tree of n nodes needs 2ⁿ − 1 places.
 
+> Q: Index starts at 0. Where are the children of place 4?
+>
+> Places **9** and **10**.
+
+> Q: Index starts at 1. Where is the parent of place 11?
+>
+> Place **5**.
+
 ## Traversals
+
+**Problem:** The principal wants to visit every room of the school once. In which order should the rooms be visited?
 
 | Name | Order |
 |---|---|
@@ -80,11 +126,17 @@ A **complete** tree wastes no space. A right-skewed tree of n nodes needs 2ⁿ �
 - Postorder: 20 40 30 60 80 70 50
 - Level order: 50 30 70 20 40 60 80
 
+![The same tree in three orders. Preorder has the root first, inorder in the middle and postorder last.](img/traversals.svg)
+
+![Level order goes floor by floor: 50, then 30 70, then 20 40 60 80.](img/level-order.svg)
+
 The first three use a **stack** (or recursion). Level order uses a **queue**. All take O(n).
 
 > **Past paper (TRE 1, 2):** "**Randomized traversal**" is not a binary tree technique. Preorder, inorder and postorder all are.
 
 ### Making the tree from traversals
+
+![A is the root. D B E are on its left and C F are on its right.](img/build-tree.svg)
 
 - **Inorder + preorder**, or **inorder + postorder** → one fixed tree.
 - **Preorder + postorder** → not fixed, except for a **strict** tree.
@@ -96,7 +148,23 @@ The first three use a **stack** (or recursion). Level order uses a **queue**. Al
 3. Left: root B with D and E. Right: root C with right child F.
 4. Postorder = **D E B F C A**.
 
+> Q: Preorder is 1 2 3 and inorder is 2 1 3. What is the postorder?
+>
+> Root 1, left 2, right 3 → **2 3 1**.
+
+> Q: In postorder, where is the root?
+>
+> It is the **last** one.
+
+> Q: Preorder and postorder are given. Can we always make one tree?
+>
+> **No**, only if the tree is strict.
+
 ## Binary search tree (BST)
+
+**Problem:** Mr. Das keeps the roll numbers so that he can throw away half of them at every question: smaller to the left, larger to the right.
+
+![50 is the root. Smaller keys are on the left and larger keys on the right.](img/bst.svg)
 
 **Left is smaller, right is larger**, at every node.
 
@@ -105,11 +173,15 @@ The first three use a **stack** (or recursion). Level order uses a **queue**. Al
 - **Only preorder** (or only postorder) is enough to build a BST, because inorder is the sorted list.
 - Search, insert and delete take **O(height)**: average **O(log n)**, worst **O(n)**. Inserting sorted keys makes a chain.
 
+![30 20 40 10 makes a good tree, but 10 20 30 40 makes a chain.](img/bst-chain.svg)
+
 **Deletion:**
 
 1. Leaf → just remove it.
 2. One child → the child takes its place.
 3. Two children → replace it with the **inorder successor** (smallest on the right) or the **inorder predecessor** (largest on the left).
+
+![50 is deleted. The smallest key on its right side, 60, takes its place.](img/bst-delete.svg)
 
 **Search path check:** after going right from 50, every later key must be more than 50. So 50, 80, 60, **45** is not possible.
 
@@ -117,17 +189,39 @@ The first three use a **stack** (or recursion). Level order uses a **queue**. Al
 
 ### How many trees?
 
+![The five shapes that three nodes can make.](img/five-shapes.svg)
+
 With n nodes: **C(2n, n)/(n + 1)** (Catalan): 1, 2, 5, **14**, **42** for n = 1 to 5.
 
 - This is the number of binary tree **shapes**, and also of BSTs with n different keys. For 4 keys: **14** (TRE 3).
 - Binary trees with **labels**: Catalan × n!. For 3 nodes: 5 × 6 = 30.
 - BSTs with a **fixed root**: (ways on the left) × (ways on the right).
 
+> Q: Insert 40, 20, 60, 10, 30 in a BST. What is the inorder?
+>
+> **10 20 30 40 60.** It is always sorted.
+
+> Q: In the same tree, 40 is deleted. Which key can replace it?
+>
+> Successor **60** or predecessor **30**.
+
+> Q: How many BSTs can be made with 3 different keys?
+>
+> **5.**
+
+> Q: Keys 1 to 5 and the root must be 3. How many BSTs?
+>
+> 2 on the left × 2 on the right = **4**.
+
 ## AVL tree
+
+**Problem:** The chain is a problem, because search becomes slow. Can the tree repair itself each time it starts to lean?
 
 An **AVL tree** is a BST that stays **balanced**. Made by Adelson-Velsky and Landis (1962).
 
 **Balance factor = height of left − height of right**. It must be **−1, 0 or +1**.
+
+![Each node shows its balance factor. All are 0 or −1, so the tree is AVL.](img/balance-factor.svg)
 
 | Case | New key is in | Fix |
 |---|---|---|
@@ -138,18 +232,38 @@ An **AVL tree** is a BST that stays **balanced**. Made by Adelson-Velsky and Lan
 
 *Examples:* insert 30, 20, 10 → LL → root 20. Insert 30, 10, 20 → LR → root **20** (the middle value).
 
+![30, 20, 10 stand in a straight line. One right rotation makes 20 the root.](img/avl-ll.svg)
+
+![30, 10, 20 make a bend. Two rotations make 20 the root.](img/avl-lr.svg)
+
 - Search, insert and delete: **O(log n)** in the worst case.
 - Insertion needs at most **2** single rotations. Deletion can need up to **O(log n)**.
 - **Least nodes** for height h: N(h) = N(h − 1) + N(h − 2) + 1 → **1, 2, 4, 7, 12, 20, 33** for h = 0 to 6.
 - Most height ≈ **1.44 log₂ n**.
 
+> Q: Insert 10, 20, 30. Which case is it, and which rotation?
+>
+> **RR**, one **left** rotation. The root becomes 20.
+
+> Q: Insert 10, 30, 20. Which case is it?
+>
+> **RL.** The root becomes 20.
+
+> Q: The left height is 3 and the right height is 1. Is this allowed in AVL?
+>
+> 3 − 1 = **+2**, so **no**.
+
 ## Red-black tree
+
+**Problem:** AVL repairs very often. For a list that changes all day, Imran wants a tree that is a little less strict.
 
 A BST where each node is red or black:
 
 1. The **root is black**. All NIL leaves are black.
 2. A **red node cannot have a red child**.
 3. Every path from a node to NIL has the **same number of black nodes** (black height).
+
+![40 is black at the root. 20 is red with black children. 60 is black with a red child.](img/red-black.svg)
 
 A new node is inserted **red**. If it is the root, it becomes **black** (TRE 2).
 
@@ -158,6 +272,8 @@ A new node is inserted **red**. If it is the root, it becomes **black** (TRE 2).
 | Parent is black | Nothing |
 | Parent red, **uncle red** | **Recolour**: parent and uncle black, grandparent red. Check again from the grandparent |
 | Parent red, **uncle black** | **Rotate** and recolour |
+
+![If the uncle is red, we only change colours. If the uncle is black, we rotate.](img/red-black-fix.svg)
 
 - Height ≤ **2 log₂(n + 1)**. Longest path ≤ 2 × shortest path.
 - Black height b → at least **2ᵇ − 1** keys.
@@ -170,7 +286,23 @@ A new node is inserted **red**. If it is the root, it becomes **black** (TRE 2).
 | Better for **many searches** | Better for **many inserts and deletes** |
 | More rotations | Fewer rotations |
 
+> Q: Which colour does a new node get?
+>
+> **Red.** If it is the root, it becomes black.
+
+> Q: Parent is red and uncle is also red. What is the fix?
+>
+> **Recolour.**
+
+> Q: There are many searches and few changes. AVL or red-black?
+>
+> **AVL.**
+
 ## Binary heap
+
+**Problem:** The school wants to know only one thing again and again: who has the highest marks now? Full sorting is too much work for this.
+
+![A max-heap with 12 at the root. In the array it is 12 10 8 4 5 3.](img/heap-max.svg)
 
 A heap is a **complete binary tree**, usually kept in an array.
 
@@ -191,9 +323,31 @@ A heap is a **complete binary tree**, usually kept in an array.
 - **Build:** start from the last internal node (index ⌊n/2⌋ − 1, from 0) and move each down.
 - Leaves = ⌈n/2⌉. Height = ⌊log₂ n⌋.
 
+![The array 4 10 3 5 1 becomes the heap 10 5 3 4 1.](img/heap-build.svg)
+
+![12 is put at the end and goes up two times, to the root.](img/heap-insert.svg)
+
+![12 leaves. The last element 3 goes to the root and then down.](img/heap-delete.svg)
+
 *Example:* build from [4, 10, 3, 5, 1] → **[10, 5, 3, 4, 1]**. Insert 12 → **[12, 5, 10, 4, 1, 3]**. Delete max → [10, 5, 3, 4, 1].
 
+> Q: Is [20, 15, 18, 8, 16] a max-heap?
+>
+> **No.** 15 has the child 16, which is bigger.
+
+> Q: A heap has 9 elements. How many are leaves?
+>
+> ⌈9/2⌉ = **5**.
+
+> Q: Where is the smallest element of a max-heap?
+>
+> In one of the **leaves**.
+
 ## B-tree and B+ tree
+
+**Problem:** The data of lakhs of students is on the disk, and each disk read is slow. So each node should hold many keys, and the tree should be short.
+
+![A node with 10 20 30 is too full. 20 goes up, and 10 and 30 become two leaves.](img/btree-split.svg)
 
 These are search trees with **many keys in one node**. They are short, so they need **fewer disk reads**. Databases use them.
 
@@ -216,6 +370,20 @@ These are search trees with **many keys in one node**. They are short, so they n
 | Search may stop early | Search always goes to a leaf |
 | Leaves not linked | **Leaves are linked**, so range search is fast |
 
+![All data is in the leaves, and each leaf has a link to the next leaf.](img/bplus-leaves.svg)
+
+> Q: What is the most number of keys in a node of a B-tree of order 5?
+>
+> **4.**
+
+> Q: And the least number of children of an inner node (not the root) of order 5?
+>
+> ⌈5/2⌉ = **3**.
+
+> Q: Find all roll numbers from 100 to 200. B-tree or B+ tree?
+>
+> **B+ tree**, because the leaves are linked.
+
 ## Other trees
 
 - **Expression tree:** operands are leaves, operators are inside. Inorder gives infix, preorder gives prefix, postorder gives postfix.
@@ -224,7 +392,27 @@ These are search trees with **many keys in one node**. They are short, so they n
 - **Trie (prefix tree):** one letter per step. Searching a word of length L takes **O(L)**. Used in autocomplete, dictionaries and IP routing (longest prefix match).
 - **Huffman tree:** joins the two **smallest** frequencies again and again. Used in data compression.
 
+![The tree of (a + b) * (c − d). The signs are inside and the letters are leaves.](img/expression-tree.svg)
+
+![Dotted threads go from 20 to 30 and from 40 to 50, the next keys in inorder.](img/threaded-tree.svg)
+
+![A has children B, C, D. In the binary tree, B is on the left and C and D follow on the right.](img/general-binary.svg)
+
+![The words CAT, CAR and DOG in a trie. CAT and CAR share C and A.](img/trie.svg)
+
 **Uses of trees:** file systems, syntax trees in compilers, routing tables, database indexes, priority queues.
+
+> Q: Which traversal of an expression tree gives postfix?
+>
+> **Postorder.**
+
+> Q: You type "ca" and the phone shows "cat" and "car". Which tree is this?
+>
+> A **trie**.
+
+> Q: In a threaded tree, where does an empty right link point?
+>
+> To the **inorder successor**.
 
 ## Time of all trees
 
@@ -233,6 +421,10 @@ These are search trees with **many keys in one node**. They are short, so they n
 | Binary tree | O(n) | O(n) |
 | BST | O(log n) | **O(n)** |
 | AVL, red-black, B-tree | O(log n) | O(log n) |
+
+> Q: In which search tree can the worst search be O(n)?
+>
+> A simple **BST**, when it becomes a chain.
 
 ## Quick revision
 
