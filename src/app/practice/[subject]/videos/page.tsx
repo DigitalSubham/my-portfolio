@@ -3,22 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import VideoList, { type VideoSection } from "@/components/practice/VideoList";
-import computerFundamentals from "@/content/computer-fundamentals/videos.json";
 import computerNetworks from "@/content/computer-networks/videos.json";
 import computerOrganisation from "@/content/computer-organisation/videos.json";
 import cppOop from "@/content/cpp-oop/videos.json";
-import dbms from "@/content/dbms/videos.json";
 import digitalLogic from "@/content/digital-logic/videos.json";
 import dsa from "@/content/dsa/videos.json";
 import generalStudies from "@/content/general-studies/videos.json";
 
 const courses = new Map<string, { title: string; sections: VideoSection[]; note?: string; intro?: string; practiceHref?: string }>([
-  ["computer-fundamentals", { title: "Computer Fundamentals", sections: computerFundamentals }],
   ["digital-logic", { title: "Digital Logic", sections: digitalLogic }],
   ["computer-organisation", { title: "Computer Organisation", sections: computerOrganisation, note: "Finish Digital Logic first." }],
   ["cpp-oop", { title: "C++ and OOP", sections: cppOop }],
   ["dsa", { title: "Data Structures and Algorithms", sections: dsa }],
-  ["dbms", { title: "DBMS", sections: dbms }],
   ["computer-networks", { title: "Computer Networks", sections: computerNetworks }],
   ["general-studies", { title: "General Studies", sections: generalStudies, practiceHref: "/practice#gs-subjects", intro: "Use the General Science and Bihar History question banks for the other GS topics." }],
 ]);

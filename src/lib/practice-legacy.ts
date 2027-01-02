@@ -9,7 +9,7 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   {
     slug: "dbms", title: "TRE DBMS Question Bank", eyebrow: "BPSC TRE · Computer Science · Database Management Systems",
     description: "Database fundamentals, SQL, normalization, transactions, indexing and more, including 45 past-paper questions.",
-    topics: dbmsTopics, videosHref: "/practice/dbms/videos", combined: true,
+    topics: dbmsTopics, combined: true,
     sourceNote: "Questions, answers and explanations are preserved from the supplied DBMS question bank. Past-paper labels follow that file; this is a practice resource, not an official answer key.",
   },
   {
@@ -50,7 +50,7 @@ export const legacyPracticeSubjects: PracticeSubject[] = [
   {
     slug: "computer-fundamentals", title: "Computer Fundamentals", eyebrow: "BPSC TRE · Computer Science · Computer Fundamentals",
     description: "History, hardware, memory, software and the internet, with video lessons in study order.",
-    topics: [], videosHref: "/practice/computer-fundamentals/videos", combined: true,
+    topics: [], combined: true,
   },
   {
     slug: "cpp-oop", title: "C++ / OOP", eyebrow: "BPSC TRE · Computer Science · C++ and OOP",

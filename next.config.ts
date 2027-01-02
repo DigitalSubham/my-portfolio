@@ -25,7 +25,11 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return [{ source: "/dsa-practice.html", destination: "/practice/dsa", permanent: true }];
+    return [
+      { source: "/dsa-practice.html", destination: "/practice/dsa", permanent: true },
+      // These subjects show their videos under each topic.
+      { source: "/practice/:subject(dbms|computer-fundamentals)/videos", destination: "/practice/:subject", permanent: true },
+    ];
   },
   async headers() {
     return [

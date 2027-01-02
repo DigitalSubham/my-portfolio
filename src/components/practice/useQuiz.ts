@@ -8,9 +8,10 @@ import type { PracticeSubject } from "@/lib/practice-subjects";
 type AccountSave = { owner: string; revision: number; snapshot: PracticeSnapshot | null };
 type Loaded = { questions: QuizQuestion[]; account: AccountSave | null; accountError: string };
 
-async function loadQuiz(subject: PracticeSubject): Promise<Loaded> {
+async function loadQuiz(subject: PracticeSubject, cache: RequestCache = "default"): Promise<Loaded> {
+  // The count in the URL skips a browser copy that is missing newly added questions.
   const [bankResponse, saveResponse] = await Promise.all([
-    fetch(`/api/practice/${subject.slug}/questions`, { cache: "no-store" }),
+    fetch(`/api/practice/${subject.slug}/questions?v=${subject.questionCount}`, { cache }),
     fetch(`/api/practice/${subject.slug}/progress`, { cache: "no-store" }).catch(() => null),
   ]);
   if (bankResponse.status === 401 || saveResponse?.status === 401) {
@@ -21,6 +22,8 @@ async function loadQuiz(subject: PracticeSubject): Promise<Loaded> {
   const bank = await bankResponse.json() as { questions: PracticeQuestion[] };
   if (!bankResponse.ok || !Array.isArray(bank.questions) || !bank.questions.length) throw new Error("Questions could not be loaded. Please check your connection.");
   const questions = bank.questions.map((q) => ({ ...q, k: subject.topics.find((t) => t.name === q.topic)?.key || "" }));
+  // Topics were regrouped after this browser kept its copy of the questions.
+  if (cache === "default" && questions.some((q) => !q.k)) return loadQuiz(subject, "reload");
   if (questions.some((q) => !q.k)) throw new Error("The question bank contains an unknown topic.");
   return {
     questions,
